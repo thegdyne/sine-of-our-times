@@ -5,13 +5,33 @@ edits this file (CONTRIBUTING.md).
 
 ## What it is
 
+A drone instrument with the look of old laboratory equipment. Three tones ring a tube of air, and a grid lets anything that
+moves in it move almost any control. It sounds with nothing coming in; what does come in goes into the tube.
+
 ## Targets
+
+Logic Pro on a Mac first (AU), VST3 and a standalone app with it. Played from a Faderfox UC4 on its setup 15.
 
 ## Fixed identifiers
 
+Name Sine of Our Times, bundle `com.ruminationlab.sineofourtimes`, codes `Sine` and `Rmlb`. Fixed once released.
+
 ## Parameters
 
+`Parameters.h`, listed in [CONTROLS.md](CONTROLS.md). Strike, Damp, the Resets, Example, the patch buttons and Fine aren't saved.
+
 ## Signal path
+
+1. Input and Mute.
+2. Three tones (Pitch, Interval, Beat), then Fold.
+3. The tones (From tones), the input (From input) and Strike go into the tube: a two-way waveguide with a fold inside it (Strain).
+4. Tones and Tube levels, then Sift, which keeps the overtones nearest the loudest one.
+5. A room, crossing over in half a second when it changes; Volume; a ceiling just under 0 dB.
+
+The grid: four columns, each following one of seven sources, into five rows, each moving one of twenty controls. Coupling is how
+much of it is at work, and at None nothing moves. Columns on the same source are spread round the circle.
+
+It is 4224 samples late (Sift's 4096, and a block of 128).
 
 ## MIDI control
 

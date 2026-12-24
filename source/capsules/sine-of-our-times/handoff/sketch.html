@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  RUMINATION LAB SKETCH. A pedal tried out in a browser. Change this file; nothing else is needed.
+
+  IF YOU ARE AN AI AND SOMEONE GAVE YOU THIS FILE:
+  Your job is to turn their idea for an audio effect into a working version of this file, which they open in
+  Chrome and play. Later it is turned into a real plugin (C++), so what is here has to be complete and exact.
+  1. If they haven't said what the pedal does, ask. Ask at most three short questions, then build it.
+  2. The pedal below (drive, delay, reverb) is only an example. Replace its panel, controls, wiring and sound.
+     Put the pedal's name in the title and the nameplate.
+  3. Always reply with the whole file, ready to save as .html and open. Never a fragment, and never "the rest is
+     unchanged". Keep this comment and the nine library links in the head exactly as they are.
+  4. Then say in a few lines what you changed and what to listen for.
+  5. Change only what they ask for. Keep every other control, id, range and cc as it was.
+  6. If a red error shows in the bar at the top of the page, ask them to paste it, and fix that.
+  7. When they say it is finished, fill in NOTES at the end of the file.
+
+  Rules for whoever edits it, people or AI:
+  - Keep it one file with these sections, in order: PANEL, CONTROLS, WIRING, SOUND, NOTES.
+  - Every control is one line in CONTROLS. Its id never changes once used. Give each a range, a default and a cc.
+    ids are lower_case_with_underscores. The defaults should sound good as soon as the page is opened: the effect
+    is heard at once, and the amounts that shape it (feedback, ping-pong, attenuverters) start at 0, so each one
+    is brought in to taste and its difference is felt.
+  - Take each cc from CONTROLLER below, and use each one once.
+  - A choice has 2 to 11 labels. Names are short: they have to fit under a knob.
+  - The panel can be any size: set its width on the panel element. Group controls by what they do, in plates and
+    wells, with the ones used while playing the biggest. Everything shows at once: no tabs, menus or pages.
+  - The controls come from Lab and Vintage. Don't draw your own knobs, faders or buttons, or restyle these.
+  - All the sound is in SOUND. It can't see the page: it reads controls from c, and shows things with lab.show().
+  - Use the ready-made blocks for reverb, delay, pitch and looping. Write new code only for what is new.
+  - Don't edit, copy in or replace the library files loaded from the web below. Load nothing else from the web.
+  - The page's bar already has a test sound, an audio file, the microphone and MIDI. Don't add your own. For a pedal
+    that catches or follows the beat, Lab.sketch(c, show, { test: "drums" }) makes the test sound a breakbeat;
+    { test: ["riff", "drums"] } gives a button for each.
+  STANDARD ON EVERY PEDAL. Keep these, whatever the pedal is:
+  - Modulation. The control list is wrapped in Lab.withMods(...), which gives every knob and fader an attenuverter
+    (<id>_mod, no cc), except Input, Mix and Output and any ids in its except. Lab.knob and Lab.fader draw it
+    beside the control with its phase tag, and a dot and line where the modulation has taken it. In SOUND, make
+    lab.modulation() in setup() and read every modulated control from its run(): v.time, not c.time. One Lorenz
+    moves them all, each at a different phase of it (k/n of a turn: four controls are 0, 90, 180, 270 degrees).
+    Its speed is a control the modulation doesn't move (Drift here, in except).
+  - Input stage. input_level (-24 to 12 dB) and input_mute (a toggle) in the controls, and Lab.input(c) in the
+    header. What reaches process() has already been through them, and the strip's meter fills by itself.
+  - Reset buttons. Every section with knobs has a Reset, and a Reset Mod for its attenuverters (Lab.resets). Give
+    them buttons from the second group, 101 up, in panel order.
+  - Mix. A pedal that adds a wet sound has a Mix on the big fader (59): equal power, the bottom only the dry sound,
+    the top only the wet. The wet never has the dry in it, so Mix at the top with the effects down is silent.
+  - The sketch has no host, so no host tempo. If the pedal should follow it, add a Tempo control and say so in NOTES.
+
+  CONTROLLER. The sketch is played from a MIDI controller that is already set up, and never changes, so a
+  control's cc decides which knob, fader or button under the hands moves it. The last digit is the position, 1 to 8
+  from the left.
+                        first group     second group
+    encoders (knobs)    21 to 28        41 to 48
+    faders              51 to 58        71 to 78        and the one big fader: 59
+    buttons             81 to 87        101 to 107
+    encoder pushes      111 to 118      91 to 98
+  - Use the first group for what is played, then the second. Go in the panel's order, left to right then down, with
+    no gaps: five knobs are 21, 22, 23, 24, 25.
+  - Lab.knob takes an encoder, Lab.fader a fader, Lab.button and Lab.choice a button. The big fader suits the main mix.
+  - A button that belongs to a knob can be that encoder's push: the same last digit (knob 23, push 113).
+  - Use no other numbers. 99 is FINE: keep the template's fine control and its button in the header. While it is
+    held (or Shift), knobs from the controller move 12 times less, as in the plugin. If these run out, leave cc out of
+    the least important ones.
+  - Once a control has its cc it keeps it. A new control takes the next free one.
+
+  PANEL pieces (CSS classes):
+    panel (set its width), panel-row (side by side), plate (dark metal with screws), well (cut into the wood),
+    display (black glass, brass frame; put a canvas in it), controls (a spaced row), controls faders (for faders), controls big (large buttons),
+    section-label, hairline, nameplate, subbrand.
+
+  CONTROLS fields: id, name, min, max, def, unit ("%", "ms", "Hz", "st", "dB", ""), cc, help (a line on what it is for,
+    shown when the pointer rests on it; give every control one),
+    skew (0.3 gives the low end more travel), labels: [...] for a choice, kind: "toggle" or "trigger" for a button.
+
+  WIRING parts (each gives { el }):
+    Lab.knob(c.x, { colour })   Lab.fader(c.x)   with an attenuverter beside them when c.x has one (withMods)
+    Lab.input(c)  the input strip: Input, Mute and its meter, on the header's left
+    Lab.output()  the output meter, labelled OUTPUT, on the header's right; .hit(peak.out)
+    Lab.amount(c.x, { tag: "Q1", tagClass: "q1" })  a small knob, -1 to 1, on its own
+    Lab.resets(c, [{ id, knobs: [ids] }, { id, knobs: [ids], toZero: true }])  a section's Reset buttons, put in its section-label.
+    Every section with knobs has a Reset (its knobs back to def); one with attenuverters also a Reset Mod (them to 0).
+    Each is a control with kind: "trigger", named "Reset" or "Reset Mod". Switches and choices are left alone.
+    Lab.button(c.x)  toggle, trigger, or step through labels    Lab.choice(c.x)  a button for each label
+    Lab.crossfader(element, c.x)    Lab.capacitor({ name, colour }) with show(charge, burst)
+    Lab.lorenz(canvas) returns draw(x, z, stir)    Lab.reading(name, colour) with show(-1 to 1)
+    Lab.meter(element, 2) returns hit([left, right])
+    A knob or fader also has ghost(0 to 1), which shows where modulation has moved it.
+    Lab.moved(c.x, c.y, { tag, tagClass, live }), Lab.movedFader(...)  what Lab.knob and Lab.fader use for an
+                  attenuverter; only for one that isn't from withMods.
+    Lab.waveBox(ctx, { x, y, w, h }, { wave, begin, size, head, on, colour, bars })  a buffer's peaks on a canvas, with the
+                  loop box. Several loops on one buffer: draw the first, then the others with bars: false and colour "r, g, b"
+
+  OTHER LOOKS, when they ask for a different feel, or to set one job apart from another. Without that, keep the usual look.
+    Surfaces: a section with class "pane cream", "pane brown", "pane white" (enamel), "pane metal" (brushed aluminium) or
+                  "pane dark", or "pane" alone for bare walnut, holding an <h2> title and a <div class="pane-row">. In place of a plate:
+                  give each job its own. Vintage.screws(pane) puts a screw in each corner.
+    Knobs that keep their attenuverter: Lab.look({ knob: "vintage_knob_spun", knobSize: 60 }) before making them, then Lab.knob as
+                  usual, and Lab.look({ knob: null, knobSize: undefined }) to go back. knob can be vintage_knob (burgundy, brass cap),
+                  vintage_knob_spun, vintage_knob_scallop, vintage_knob_split, vintage_knob_bar or vintage_knob_mini (all black),
+                  or knob_deck (nickel).
+    Drawn without an attenuverter, so only for controls in withMods' except, and for choices and buttons. Each gives { el }:
+    Vintage.dial(c.x, { size, kind })  a knob on a 0 to 10 dial: burgundy on cream, or kind "bar", black
+    Vintage.knob(c.x, { size, kind: "amp" })  a guitar amplifier's: its numbers turn, read against a mark above it
+    Vintage.slide(c.x)  a slide switch, for a choice of 2, 3, 4, 5 or 7 labels    Vintage.rocker(c.x)  for 3 labels
+    Vintage.toggle(c.x)  a toggle switch, for a choice of 2 or 3 labels
+    Vintage.button(c.x, { symbol })  "rec", "play" or "stop", for a toggle or a trigger
+    Vintage.matrix(sends, { ins: [names], outs: [names] })  a grid of small knobs, inputs along the bottom, outputs on the right;
+                  sends[in][out] are controls from 0 to 1. A socket is lit when something is sent from it or to it.
+    Vintage.meter({ size, name, help })  a needle on a scale from - to +, 0 in the middle, for how far something is being pushed.
+                  Not a control: call its show(-1 to 1) from Lab.sketch's show. One big one on a panel, not a row of them.
+    Vintage.neon({ height, name, help })  a neon bar tube, show(-1 to 1), half lit at 0. Good in a row: 128 to 150 high.
+    Vintage.eye({ size, name, help })  a green magic eye, show(0 to 1).  Vintage.valve({ height, name, help })  a clear valve, show(0 to 1).
+    Vintage.pins(sends, { ins, outs, cell })  the same sends as a matrix, set with coloured pins: none, a third, two thirds, full.
+    Vintage.matrix's sources: [elements] stand at the foot of its columns in place of the sockets, such as neon bars' els.
+    Vintage.dial(c.x, { moves: true })  has a slot round it that lights to where modulation has taken it: call its moved(0 to 1).
+
+  SOUND blocks, made once in setup(lab, rate). Each run() takes and gives { left, right }, n samples long:
+    lab.reverb()  set({ size 0.5-2, decay 0.5-2, preDelayMs (-1 the type's own), brightness 0-1 (0.5 the type's own),
+                  shimmer 0-1, freeze, type 1 Room 2 Chamber 3 Hall 4 Plate 5 Spring 6 Shimmer 7 Space; 0 Pedal is
+                  Time Looper's old reverb, kept for what already uses it: a new pedal's buttons start at Room })
+                  Stereo in: a sound from one side is answered from that side first, then spreads. Each type is voiced to measure like its space: Room 0.5 s, Chamber 1.6 s, Hall 2.1 s with longer lows,
+                  Plate 2.4 s instant and metallic, highs first, Spring a dripping, jangling tank, Shimmer a long tail whose
+                  octaves climb over the note (shimmer 0-1: how fast), Space a wide wash that swells in through long echoes and hangs for 18 s. Brightness 0 is muffled, 1 fully open with 12 dB of air.
+    lab.echo()    set({ seconds 0.002-3, feedback 0-1.1, pingPong 0-1, tone 0-1, flutter 0-1, hold })
+                  feedback 1 repeats for ever; past 1 it builds up and its soft clip holds it there, a delay's top.
+    lab.slip()    set({ seconds 0.003-0.5, feedback 0-0.95, semitones, tone 0-1, harmony 0-1, hold,
+                  direction 0 forward 1 both 2 reverse, interval 0 Oct Dn 1 Min 3rd 2 Maj 3rd 3 4th 4 5th 5 Oct Up 6 Detune })
+                  Use them as: const wet = s.echo.set({ seconds: 0.3 }).run(input);
+    lab.modulation()  const m = s.mod.run(c, speed 0.001-4, on = true); m.value.<id> is each modulated control where
+                  the modulation has taken it, in its own units. m.q[0] to m.q[3] and m.x, m.z are its Lorenz, to draw.
+                  lab.modulation("rossler") moves them with a Rossler instead: one smooth loop, no jumps; m.x, m.y draw it.
+    lab.lorenz()  const l = s.lorenz.run(speed 0.001-4, stir = 0); then l.q[0] to l.q[3] are -1 to 1, and l.x, l.z draw it
+    lab.looper()  const loop = s.looper.run(input, { record, clear, heads: [four of { position, size -1 to 1 (minus is
+                  backwards), semitones, level 0-1, loop, trigger, pan -1 to 1 }] }, capacitors);
+                  position is where a head's window starts, size grows it to the right.
+                  record on starts, off sets the loop, on again overdubs. Gives left, right, state (0 empty, 1 recording,
+                  2 playing, 3 overdubbing), seconds, at[4] (0 to 1), on[4], wave (280 peaks)
+    lab.capacitors()  const caps = s.caps.run(s.lorenz, { fire: [four], reset, mix }); pass s.caps to looper.run.
+                  Gives charge[4], burst[4], stir (for lorenz.run), thrown[4] of { position, size, semitones, pan } to add to the heads
+
+    lab.freeze({ seconds: 4, stereo: false })  always recording the last seconds; frozen, loops a part of them.
+                  const f = s.freeze.run(input, { on, position 0-1 (0 oldest), length seconds, semitones, snap (start on
+                  the nearest hit), sensitivity 0-1 (to hits), restart (playhead back to the start), fromNewest (Position 0 is the
+                  newest sound, reaching back only as far as the loop can go) },
+                  { position, octaves, semitones } of modulation, added on). Gives left, right (the loop only, silent
+                  when not frozen), on, where modulation took position, length and semitones, and begin, size, head
+                  and hit (a hit was heard this block). About 30 times a second, wave (the whole buffer in 800 peaks) for
+                  Lab.waveBox, and zoom (800 peaks, from the sound itself) from zoomFrom to zoomTo of the buffer: closeUp
+                  [from, to], or around the loop, for a second Lab.waveBox. sizeOfRoom: length is 0 to 1, the part of
+                  what lies from Position to the newest sound, so Size is never dead. Moving it never bends the pitch;
+                  joins are 20 ms. clear: true for one block empties it; a loop playing fades out, and it stays unfrozen
+                  until on is false again.
+    lab.buffer({ seconds: 600, stereo: true })  one buffer, always recording up to 10 minutes, and windows into it played
+                  in grains, so speed and pitch are apart. s.buffer.run(input, { on, clear }) each block, then for each
+                  window (made once: s.w = s.buffer.window()) s.w.run({ position 0-1, size 0-1 (of what lies from Position to
+                  the newest sound), semitones, speed -2 to 2 (1 as recorded, 0 holds a spot, below 0 backwards), grain
+                  seconds 0.01-0.5, playing (its transport: off fades out, on again starts from its start), engine
+                  (0 Clean: sounds like the sound, only slower or faster, hits once and sharp; 1 Grain: grains of
+                  grain's length) }): its left, right, begin, size, head. s.buffer.pictures([from, to], [wholeFrom, wholeTo])
+                  about 30 times a second: wave, zoom (800 peaks each), on, recorded (seconds).
+                  A window is a loop of exactly its length: nothing past its end is heard, and the join is a 10 ms
+                  crossfade, so it never clicks. Use it for any buffer played in grains; don't write another.
+    lab.sloths(seed)  three slow chaotic double scrolls: const m = s.sloths.run(speed 0.1-5); m.x[k], m.y[k], m.z[k]
+                  are -1 to 1 for k 0 to 2; s.sloths.kick() throws them to the other side. For modulating many
+                  controls, give each kind of control all three in a different order and from a different side.
+    lab.breakup() set({ ms }) what a PT2399 does to a delay ms long: clean up to 1200 ms, then rougher and noisier.
+
+  In process(), n is always 128. Keep anything that lasts between calls in the object setup() returns.
+  Don't make arrays or objects per sample. Each block's output is reused, so copy it if you need it later.
+-->
+<head>
+<meta charset="UTF-8">
+<title>Sine of Our Times</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/page/lab.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/sketch/sketch.css">
+<script src="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/page/parts/strips.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/page/lab.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/sketch/sound.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/sketch/lab-sketch.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/vintage/vintage.css">
+<script src="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/vintage/strips.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/thegdyne/open-starter@dcef9bf342188a4720cc24213e1969e05fd54b6f/source/library/rumination-lab/vintage/vintage.js"></script>
+</head>
+<body>
+<style>
+  /* Where things go, and the size of the print. Every control is the library's. */
+  .bench { display: grid; grid-template-columns: 884px 556px; gap: 16px; }
+  .side { display: flex; flex-direction: column; gap: 16px; }
+  .pair { display: grid; grid-template-columns: 482px 386px; gap: 16px; }
+  .side:last-child > .pane:last-child { flex: 1; }
+  .pane { padding: 12px 30px 14px; gap: 10px; }
+  .pane-row { gap: 18px; }
+  #tones { gap: 13px; } #tube { gap: 12px; }
+  #tubePane { padding-left: 26px; padding-right: 26px; }
+  .pane .head { min-width: 0; display: flex; align-items: center; justify-content: space-between; min-height: 26px; }
+  .pane h2 { text-align: left; }
+  /* The grid, and beside it how loud it all is. */
+  .top { display: grid; grid-template-columns: 372px 168px; gap: 16px; }
+  #volumePane { padding-left: 12px; padding-right: 12px; }
+  #volumePane h2 { text-align: center; width: 100%; }
+  #volume { flex: 1; flex-direction: column; justify-content: space-evenly; gap: 10px; }
+  .under { text-align: center; font: 600 16px/18px "Barlow Semi Condensed", sans-serif; letter-spacing: 0.05em; margin-top: -10px; }
+  /* The grid's names: whose it is, with that section's own colour, then which control or what of it. */
+  #web .v-name { display: block; text-align: left; line-height: 17px; }
+  #web .v-in .v-name { text-align: center; padding-top: 6px; }
+  #web .v-in .v-name i { display: block; margin: 0 auto 1px; width: 30px; height: 5px; }
+  #coupling { flex: 1; }
+  #web .v-name small { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+  #web .v-name i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(20,10,4,0.7); }
+  .tip { position: fixed; z-index: 2000; max-width: 310px; padding: 10px 13px; border-radius: 6px; pointer-events: none; background: #14130f; color: #f2ebd9; border: 1px solid #a3834c;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.7); font: 500 15px/20px "Barlow Semi Condensed", sans-serif; opacity: 0; transition: opacity 0.12s; }
+  .tip.on { opacity: 1; } .tip b { color: #ffb53a; font-weight: 600; } .tip em { font-style: normal; float: right; margin-left: 16px; color: #6fcfe6; } .tip div { margin-top: 3px; } .tip small { display: block; margin-top: 4px; font-size: 13px; opacity: 0.65; }
+  .ends { display: flex; align-items: center; gap: 12px; font: 600 16px/18px "Barlow Semi Condensed", sans-serif; letter-spacing: 0.05em; }
+  .buttons { display: flex; flex-direction: column; gap: 8px; }
+  #web { align-items: flex-start; justify-content: flex-start; gap: 0; margin-top: 4px; }
+  /* A row's name is what it moves and a column's is what moves it. Both are buttons: press one, then what to patch it to. */
+  #web .v-in .v-name { width: 52px; margin-top: 5px; padding: 4px 0 3px !important; border-radius: 5px; cursor: pointer; letter-spacing: 0; font-size: 14px; border: 1px solid rgba(58,40,20,0.55); background: rgba(255,252,240,0.5); box-shadow: 0 1px 2px rgba(20,10,0,0.35), inset 0 1px 0 rgba(255,255,255,0.6); }
+  #web .v-foot > * { transition: opacity 0.3s; } #web .v-foot.deaf > * { opacity: 0.4; }
+  #web .v-out .v-name { margin-left: 5px; width: 91px; padding: 4px 4px 4px 8px; border-radius: 5px; cursor: pointer; border: 1px solid rgba(58,40,20,0.55); background: rgba(255,252,240,0.5); box-shadow: 0 1px 2px rgba(20,10,0,0.35), inset 0 1px 0 rgba(255,255,255,0.6); }
+  #web .v-out .v-name:hover, #web .v-in .v-name:hover { background: rgba(255,252,240,0.85); }
+  #web .v-out .v-name.on, #web .v-in .v-name.on { background: #ffb53a; box-shadow: 0 0 12px 3px rgba(255,150,40,0.85); }
+  .v-moves { display: none; } .patched .v-moves { display: block; }
+  .fader-ctrl .fader-cap.mod-ghost { opacity: 0; } .fader-ctrl.patched .fader-cap.mod-ghost { opacity: 0.75; box-shadow: 0 0 0 2px #ff7a2e, 0 0 8px 2px rgba(255,90,24,0.7); }
+  .patching [data-target] { cursor: crosshair; } .patching [data-target] * { cursor: crosshair !important; }
+  .patching [data-target] .v-face:has(.v-moves), .patching .fader-ctrl[data-target] .fader-track { box-shadow: 0 0 0 3px #ffb53a, 0 0 16px 5px rgba(255,150,40,0.9); }
+  .patching .v-face:has(.v-moves) { border-radius: 50%; }
+  /* The four that aren't dials: Strike and Damp glow as they are worked, Room lights the name it has gone to, Coupling has a bar. */
+  .patching .glows { box-shadow: 0 0 0 3px #ffb53a, 0 0 16px 5px rgba(255,150,40,0.9); }
+  .patched .went { color: #ff7a2e !important; opacity: 1 !important; }
+  .went-bar { position: absolute; top: 50%; width: 5px; height: 24px; margin: -12px 0 0 -2px; border-radius: 3px; background: #ff7a2e; box-shadow: 0 0 8px 2px rgba(255,90,24,0.8); display: none; pointer-events: none; } .patched .went-bar { display: block; }
+  .pane .resets .pill-btn { font-size: 14.2px; height: 25px; }
+  .input-strip .input-db { font-size: 14px; width: 66px; }
+  .input-strip, .input-strip span, .output-strip, .output-strip span { font-size: 14px; }
+  .levels { width: 206px; height: 134px; }
+  .controls.levels { gap: 0; width: 192px; }
+  .levels .fader-ctrl { min-width: 0; flex: 1; }
+  .panel-header .pill-btn { font-size: 14.2px; }
+  .levels .ctrl-label { font: 600 15px/18px "Barlow Semi Condensed", sans-serif !important; height: 18px !important; text-transform: none; }
+</style>
+
+<!-- ===== PANEL ===== -->
+<div class="panel" id="panel" style="width: 1556px;">
+  <div class="panel-header">
+    <div id="input"></div>
+    <div class="nameplate">Sine of Our Times</div>
+    <div style="gap:28px;"><div class="subbrand">Rumination Lab</div><div id="fineButton" style="display:flex;gap:10px;"></div><div id="output"></div></div>
+  </div>
+
+  <div class="bench">
+    <div class="side">
+      <div class="display" style="flex: 1; min-height: 250px;"><canvas id="screen" width="1740" height="540"></canvas></div>
+      <div class="pair">
+        <section class="pane cream"><div class="head" id="tonesHead"><h2>Tones</h2></div><div class="pane-row" id="tones"></div></section>
+        <section class="pane brown"><div class="head" id="stepsHead"><h2>Memory</h2></div><div class="pane-row" id="steps"></div></section>
+      </div>
+      <section class="pane metal" id="tubePane"><div class="head" id="tubeHead"><h2>Tube</h2></div><div class="pane-row" id="tube"></div></section>
+    </div>
+    <div class="side">
+      <div class="top">
+      <section class="pane white"><div class="head" id="webHead"><h2>Modulation</h2></div>
+        <div class="pane-row" id="web"></div>
+        <div class="ends"><span>None</span><div id="coupling"></div><span>All</span></div>
+        <div class="under">Coupling</div>
+      </section>
+      <section class="pane metal" id="volumePane"><div class="head"><h2>Level</h2></div><div class="pane-row" id="volume"></div></section>
+      </div>
+      <section class="pane dark"><div class="head" id="heardHead"><h2>Output</h2></div><div class="pane-row" id="heard"></div></section>
+    </div>
+  </div>
+</div>
+
+<!-- The library comes from the web. A script that didn't arrive is asked for again, twice, before anything is built. -->
+<script>
+const libraryMissing = () => !window.Lab?.sketch || !window.RUMINATION_SOUND || !window.RUMINATION_STRIPS?.vintage_neon_bar || !window.Vintage?.neon;
+const askAgain = time => {
+  if (!libraryMissing()) return;
+  // Each needs the ones before it, so what comes after a missing one is asked for as well.
+  const pictures = !window.RUMINATION_STRIPS, lab = pictures || !window.Lab;
+  const wants = [[/page\/parts\/strips/, pictures], [/page\/lab\.js/, lab], [/sound\.js/, !window.RUMINATION_SOUND], [/lab-sketch/, lab || !window.Lab?.sketch],
+    [/vintage\/strips/, pictures || !window.RUMINATION_STRIPS?.vintage_neon_bar], [/vintage\/vintage\.js/, pictures || !window.Vintage?.neon]];
+  for (const { src } of [...document.head.querySelectorAll("script[src]")]) if (wants.some(([name, missing]) => missing && name.test(src))) document.write(`<script src="${src}?again=${time}"><\/script>`);
+};
+askAgain(1);
+</script>
+<script>askAgain(2);</script>
+<script>
+if (libraryMissing()) document.body.insertAdjacentHTML("afterbegin", `<div style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:3000;background:#7a1c10;color:#fff;padding:12px 18px;border-radius:6px;font:16px sans-serif;">Part of the library didn't arrive from the web. Check the connection, then reload the page.</div>`);
+</script>
+
+<!-- ===== CONTROLS ===== -->
+<script>
+// What a column can be patched to: everything that moves by itself, each with its display on the screen. In the sound's
+// order: see `sending` there. id, section, what of it, and that said in full.
+const sources = [["beat", "Tones", "beating", "The first two tones swelling and fading against each other, as often as the Beat dial says"],
+  ["tube", "Tube", "level", "The tube ringing louder, or softer, than it has been for the last few seconds"],
+  ["overtones", "Overtones", "bright", "The whole sound getting brighter, or duller, than it has been for the last few seconds"],
+  ["drift", "Drift", "wander", "Slow chaos: it wanders for ever and never repeats, with nothing to set it off"],
+  ["steps", "Memory", "steps", "The level the memory is on: one of eight, a new one each step"],
+  ["loud", "Input", "level", "How loud the sound coming in is. It only works with something coming in"],
+  ["bright", "Input", "bright", "What the sound coming in is like: up for hiss and s, down for vowels and low notes. It only works with something coming in"]];
+const cols = ["beat", "tube", "steps", "drift"];   // what the four start on: none needs anything coming in
+// What a row can be patched to, by section. In the sound's order: see TARGETS there.
+const targets = [["pitch", "Tones"], ["interval", "Tones"], ["beat", "Tones"], ["fold", "Tones"], ["drive", "Tube"], ["tube_input", "Tube"], ["length", "Tube"], ["place", "Tube"], ["ring", "Tube"], ["strain", "Tube"],
+  ["rate", "Memory"], ["hold", "Memory"], ["sift", "Output"], ["tones_level", "Output"], ["tube_level", "Output"], ["space_level", "Output"], ["coupling", "Grid"], ["space", "Output"], ["strike", "Tube"], ["damp", "Tube"]];
+const rows = ["pitch", "fold", "length", "strain", "sift"];   // what the five start on
+// The grid starts at 0. This is what the Example button sets it to.
+const example = [[0, 0, 0, 0.5, 0], [0.25, 0, 0, 0, 0.5], [0, 0, 0.45, 0, 0.3], [0, 0, 0.3, 0.5, 0]];   // a row of it for each column
+
+const c = Lab.controls([
+  { id: "input_level", name: "Input", min: -24, max: 12, def: 0, unit: "dB", cc: 43 },
+  { id: "input_mute",  name: "Mute",  kind: "toggle", cc: 86, help: "Shuts the input off. The tones and the tube carry on" },
+
+  { id: "pitch",    name: "Pitch",    min: 32, max: 440, def: 82.4, unit: "Hz", cc: 21, skew: 0.3, help: "The first tone. The tube only rings loudly when this lands near one of its own notes" },
+  { id: "interval", name: "Interval", min: 1, max: 4, def: 1.5, unit: "x", cc: 22, skew: 0.6, help: "The third tone, as a multiple of Pitch. 1.5 is a fifth, 2 an octave" },
+  { id: "beat",     name: "Beat",     min: 0.02, max: 18, def: 0.55, unit: "Hz", cc: 23, skew: 0.3, help: "How far the second tone is from the first. They swell against each other this many times a second" },
+  { id: "fold",     name: "Fold",     min: 0, max: 1, def: 0, unit: "%", cc: 45, help: "Folds the tops of the tones back down on themselves, then back up again, up to four times. You see it at the bottom left of the screen, and it reaches both the Tones fader and the tube" },
+
+  { id: "length",   name: "Length",   min: 0.3, max: 8.5, def: 4.16, unit: "m", cc: 24, skew: 0.45, help: "How long the tube is, in metres. Longer rings lower" },
+  { id: "place",    name: "Listen",    min: 0.02, max: 0.98, def: 0.21, unit: "%", cc: 25, help: "Where along the tube the microphone is: the blue line on the screen, which you can drag as well. Each place hears different overtones" },
+  { id: "ring",     name: "Ring",     min: 0.1, max: 30, def: 4, unit: "s", cc: 26, skew: 0.35, help: "How long the tube goes on ringing" },
+  { id: "strain",   name: "Strain",   min: 0, max: 1, def: 0.3, unit: "%", cc: 27, help: "How far the wave bends and folds inside the tube, more the louder it rings. Past 70% the tube feeds itself" },
+  { id: "ends",     name: "Ends",     labels: ["Open", "Half", "Shut"], cc: 81, help: "Open and Shut ring at every overtone, heard from different places. Half, one end shut, rings an octave lower with only the odd ones" },
+  { id: "strike",   name: "Strike",   kind: "trigger", cc: 82, help: "Hits the tube" },
+  { id: "damp",     name: "Damp",     kind: "trigger", cc: 83, help: "A hand on the tube, for as long as it is held" },
+
+  { id: "rate",     name: "Rate",     min: 0.1, max: 12, def: 1.5, unit: "Hz", cc: 41, skew: 0.4, help: "Steps a second, when Step by is on Rate" },
+  { id: "hold",     name: "Hold",     min: 0, max: 1, def: 0.8, unit: "%", cc: 42, help: "The memory is a loop of eight steps, used by the Memory column of the grid. Fully up, the same loop repeats for ever. Turn it down and new steps get written over the old ones" },
+  { id: "clock",    name: "Step by",  labels: ["Rate", "Tones", "Input"], cc: 84, help: "What moves the memory on a step. Rate: its own Rate dial. Tones: each time the tones swell. Input: each hit, note or syllable coming in" },
+
+  { id: "sift",     name: "Sift",     min: 0, max: 1, def: 0, unit: "%", cc: 28, help: "A filter that goes by loudness: turn it up and the quieter overtones drop out first. Fully up, only the strongest are left" },
+  { id: "tones_level", name: "Tones", min: 0, max: 1, def: 0.35, unit: "%", cc: 51, help: "The three tones as they are, before the tube. They still drive the tube with this at 0" },
+  { id: "tube_level",  name: "Tube",  min: 0, max: 1, def: 0.8, unit: "%", cc: 52, help: "The sound in the tube" },
+  { id: "space_level", name: "Space", min: 0, max: 1, def: 0.3, unit: "%", cc: 53, help: "How much of the room is heard" },
+  { id: "space",    name: "Room",     labels: ["Room", "Chamber", "Hall", "Plate", "Spring", "Shimmer", "Space"], def: 2, cc: 85, help: "Which room it stands in" },
+
+  { id: "tube_input", name: "From input", min: 0, max: 1, def: 0.7, unit: "%", cc: 46, help: "How much of the sound coming in is sent through the tube. This is the way the input is heard" },
+  { id: "drive",    name: "From tones",    min: 0, max: 1, def: 0.6, unit: "%", cc: 44, help: "How much of the tones is sent through the tube. At 0 only Strike and the input ring it" },
+  { id: "coupling", name: "Coupling", min: 0, max: 1, def: 0.5, unit: "%", cc: 59, help: "How much of the grid is used, all of it at once. At the left nothing is modulated and every dial stays where you set it" },
+  // Their names and help are written by patched(), as they depend on what the row is patched to.
+  ...cols.flatMap((_, col) => rows.map((_, row) => ({ id: `col${col + 1}_row${row + 1}`, min: 0, max: 1, def: 0, unit: "%" }))),
+  ...cols.map((id, col) => ({ id: `col${col + 1}_source`, name: `Column ${col + 1}`, labels: sources.map(t => t[0]), def: sources.findIndex(t => t[0] === id) })),
+  ...cols.map((_, col) => ({ id: `col${col + 1}_patch`, name: `Column ${col + 1}`, kind: "trigger", cc: 111 + col })),
+  ...rows.map((id, row) => ({ id: `row${row + 1}_target`, name: `Row ${row + 1}`, labels: targets.map(t => t[0]), def: targets.findIndex(t => t[0] === id) })),
+  ...rows.map((_, row) => ({ id: `row${row + 1}_patch`, name: `Row ${row + 1}`, kind: "trigger", cc: 91 + row })),
+
+  { id: "tones_reset", name: "Reset", kind: "trigger", cc: 101, help: "Puts Pitch, Interval, Beat and Fold back where they start" },
+  { id: "steps_reset", name: "Reset", kind: "trigger", cc: 102, help: "Puts Rate and Hold back where they start" },
+  { id: "tube_reset",  name: "Reset", kind: "trigger", cc: 103, help: "Puts the tube's dials back where they start" },
+  { id: "web_reset",   name: "Reset", kind: "trigger", cc: 104, help: "Takes every knob in the grid to 0, and puts its rows, columns and Coupling back where they start" },
+  { id: "web_example", name: "Example", kind: "trigger", cc: 105, help: "Sets the grid, its rows and its columns to a pattern to start from, replacing what is there. Reset takes it all back" },
+  { id: "heard_reset", name: "Reset", kind: "trigger", cc: 106, help: "Puts Sift and the three levels back where they start" },
+  { id: "volume",      name: "Volume", min: -60, max: 6, def: 0, unit: "dB", cc: 47, skew: 3, help: "How loud all of it is. It comes before the limiter that catches the peaks, so turning it down makes a hot sound cleaner too. All the way down is silent" },
+  { id: "fine",        name: "Fine",  kind: "toggle", cc: 99 }
+]);
+</script>
+
+<!-- ===== WIRING ===== -->
+<script>
+Lab.look({ readable: true });
+// A picture that didn't arrive from the web is asked for again, three times.
+document.addEventListener("error", e => {
+  const img = e.target, tries = Number(img.dataset?.tries ?? 0);
+  if (img.tagName !== "IMG" || tries >= 3) return;
+  img.dataset.tries = tries + 1;
+  setTimeout(() => { img.src = img.src.split("?")[0] + "?again=" + (tries + 1); }, 400 * (tries + 1));
+}, true);
+const put = (id, part, first = false) => { document.getElementById(id)[first ? "prepend" : "append"](part.el); return part; };
+const dial = (id, state, size = 112, kind = "", moves = false) => { const part = put(id, Vintage.dial(state, { size, kind, moves })); part.el.dataset.param = state.id; return part; };
+
+put("input", Lab.input(c));
+put("fineButton", Lab.ccSwitch());
+put("fineButton", Lab.fineButton(c.fine));
+const out = put("output", Lab.output());
+
+// Every dial that can be patched to has a slot round it, shown while a row is patched to it, that lights as far as it is moved.
+const moving = {};
+const target = (id, el, moved, glows) => { glows?.classList.add("glows");  el.dataset.target = id; moving[id] = { el, moved }; };
+const knob = (row, id, size, kind = "") => { const part = dial(row, c[id], size, kind, true); target(id, part.el, part.moved); };
+for (const id of ["pitch", "interval", "beat", "fold"]) knob("tones", id, 95);
+for (const id of ["rate", "hold"]) knob("steps", id, 96, "bar");
+put("steps", Vintage.rocker(c.clock)).el.dataset.param = "clock";
+for (const id of ["drive", "tube_input"]) knob("tube", id, 88, "bar");
+for (const id of ["length", "place", "ring", "strain"]) knob("tube", id, 95);
+put("tube", Vintage.toggle(c.ends, { width: 50 })).el.dataset.param = "ends";
+const hands = Object.assign(document.createElement("div"), { className: "buttons" });
+for (const [id, symbol] of [["strike", "play"], ["damp", "stop"]]) { const part = Vintage.button(c[id], { symbol, width: 46 }); part.el.dataset.param = id; hands.append(part.el);
+  const key = part.el.querySelector(".v-face");
+  target(id, part.el, v => { key.style.boxShadow = v > 0.02 ? `0 0 ${(6 + 14 * v).toFixed(0)}px ${(2 + 5 * v).toFixed(0)}px rgba(255,110,30,${(0.3 + 0.65 * v).toFixed(2)})` : ""; }, key); }
+put("tube", { el: hands });
+
+const sends = cols.map((_, col) => rows.map((_, row) => c[`col${col + 1}_row${row + 1}`]));
+// The sources are neon bars at the foot of their columns: half lit is 0, where they move nothing.
+const bars = cols.map(() => Vintage.neon({ height: 100, help: "What this column's source is sending now. Half lit it moves nothing, falling it pulls down, climbing it pushes up" }));
+put("web", Vintage.matrix(sends, { ins: cols, outs: rows, cell: 54, size: 42, sources: bars.map(b => b.el) }), true);
+// How loud it is, and the knob for it: numbers on a skirt that turns under the mark.
+const meter = put("volume", Vintage.meter({ size: 138, help: "How loud the whole thing is. Around 0 is a good level. Well into the red it is too hot: turn Volume down" }));
+put("volume", Vintage.knob(c.volume, { size: 132, kind: "amp" })).el.dataset.param = "volume";
+const surface = { Tones: "#d0ae6c", Tube: "#b4b6b8", Memory: "#7d4030", Input: "#7a4a28", Output: "#2c271f", Grid: "#d9d1bf", Overtones: "#ffb53a", Drift: "#3d93a6" };
+const call = (el, section, what, help) => { el.innerHTML = `<i style="background:${surface[section]}"></i>${section}<small>${what}</small>`; el.title = help; };
+document.querySelectorAll("#web .v-cross").forEach((el, k) => { el.dataset.param = sends[Math.floor(k / rows.length)][k % rows.length].id; });
+Lab.crossfader(document.getElementById("coupling"), c.coupling);
+const wentBar = Object.assign(document.createElement("div"), { className: "went-bar" });
+document.querySelector("#coupling .xfader-track").append(wentBar);
+target("coupling", document.getElementById("coupling"), v => { wentBar.style.left = 100 * v + "%"; }, document.querySelector("#coupling .xfader-track"));
+
+knob("heard", "sift", 112);
+const levels = Object.assign(document.createElement("div"), { className: "controls faders levels" });
+for (const id of ["tones_level", "tube_level", "space_level"]) { const part = Lab.fader(c[id]); part.el.dataset.param = id; target(id, part.el, part.ghost); levels.append(part.el); }
+put("heard", { el: levels });
+const room = put("heard", Vintage.slide(c.space, { width: 66 })).el, roomNames = [...room.querySelectorAll(".v-marks span")];
+room.dataset.param = "space";
+target("space", room, v => { const at = Math.round(v * (roomNames.length - 1)); roomNames.forEach((el, i) => el.classList.toggle("went", i === at && at !== c.space.getScaledValue())); }, room.querySelector(".v-face"));
+
+put("tonesHead", Lab.resets(c, [{ id: "tones_reset", knobs: ["pitch", "interval", "beat", "fold"] }]));
+put("stepsHead", Lab.resets(c, [{ id: "steps_reset", knobs: ["rate", "hold"] }]));
+put("tubeHead", Lab.resets(c, [{ id: "tube_reset", knobs: ["drive", "tube_input", "length", "place", "ring", "strain"] }]));
+const all = sends.flat().map(s => s.id), patches = [...rows.map((_, row) => `row${row + 1}_target`), ...cols.map((_, col) => `col${col + 1}_source`)];
+put("webHead", Lab.resets(c, [{ id: "web_reset", knobs: [...all, ...patches, "coupling"] }, { id: "web_example", knobs: [] }]));
+c.web_example.valueChangedEvent.addListener(() => {
+  if (!c.web_example.isOn()) return;
+  patches.forEach(id => c[id].reset());
+  sends.forEach((column, i) => column.forEach((send, o) => send.setScaledValue(example[i][o])));
+  if (c.coupling.getScaledValue() < 0.05) c.coupling.reset();
+});
+put("heardHead", Lab.resets(c, [{ id: "heard_reset", knobs: ["sift", "tones_level", "tube_level", "space_level"] }]));
+document.querySelectorAll(".pane").forEach(pane => Vintage.screws(pane, { size: 15 }));
+
+// ---- patching: press a row, then the control it should move, or a column, then the display it should follow.
+// From the controller: the row's encoder pushed, then the control moved. A column's encoder steps through the sources.
+const rowNames = [...document.querySelectorAll("#web .v-out .v-name")], colNames = [...document.querySelectorAll("#web .v-in .v-name")], feet = [...document.querySelectorAll("#web .v-foot")], panel = document.getElementById("panel");
+let playing = false;
+const patchedTo = row => targets[c[`row${row + 1}_target`].getScaledValue()];
+const follows = col => sources[c[`col${col + 1}_source`].getScaledValue()];
+let choosing = -1;            // the column waiting for a source
+let silent = true;            // nothing is coming in
+// Columns on the same source share out the circle, from the left: two are 0 and 180 degrees, three 0, 120 and 240, four 0, 90,
+// 180 and 270. Alone, a column has no angle. The sound works out the same.
+const angle = col => { const same = cols.map((_, k) => k).filter(k => follows(k)[0] === follows(col)[0]); return same.length > 1 ? Math.round(360 * same.indexOf(col) / same.length) : null; };
+const deaf = col => silent && follows(col)[1] === "Input";
+let patching = -1;            // the row waiting for a target
+const settled = {};           // each control as it was, so the move that picks it doesn't also move it
+const held = {};              // one just picked by moving it: kept still until the hand stops
+function patched() {
+  rowNames.forEach((el, row) => {
+    const [id, section] = patchedTo(row);
+    call(el, section, c[id].name, "");
+    el.dataset.param = `row${row + 1}_patch`;
+    c[`row${row + 1}_patch`].name = `Row ${row + 1} > ${section} ${c[id].name}`;
+    c[`row${row + 1}_patch`].help = `This row moves ${c[id].name} in ${section}. To patch it to something else, press here, then click the dial or fader you want`;
+    cols.forEach((_, col) => {
+      const [, from, what, full] = follows(col), send = sends[col][row];
+      send.name = `${from} ${what} > ${section} ${c[id].name}`;
+      const way = id === "strike" ? `How hard ${from.toLowerCase()} ${what} hits Strike, each time it rises` : `How far ${from.toLowerCase()} ${what} moves ${c[id].name} in ${section}`;
+      send.help = `${way}. It moves the control, no sound goes through here. ${full}`;
+    });
+  });
+  cols.forEach((_, col) => {
+    const [, section, what, full] = follows(col), state = c[`col${col + 1}_patch`];
+    const turned = angle(col);
+    call(colNames[col], section, deaf(col) ? "no input" : turned === null ? what : turned + "°", "");
+    colNames[col].dataset.param = state.id;
+    feet[col].classList.toggle("deaf", deaf(col));
+    state.name = `Column ${col + 1} > ${section} ${what}${turned === null ? "" : " at " + turned + "°"}`;
+    state.help = `${full}.${turned === null ? "" : " Another column follows this too, so they are spread round the circle: " + (section === "Memory" ? "each reads the eight steps from a different place, like a canon" : "at 180° one goes up as the other goes down, and in between they take turns") + "."} To follow something else, press here, then click one of the displays on the screen`;
+  });
+  const used = rows.map((_, row) => patchedTo(row)[0]);
+  for (const id in moving) { moving[id].el.classList.toggle("patched", used.includes(id)); if (!used.includes(id)) moving[id].moved(c[id].getNormalisedValue()); }
+}
+patches.forEach(id => c[id].valueChangedEvent.addListener(patched));
+patched();
+function choose(col) {
+  if (patching >= 0) patch(-1);
+  choosing = col;
+  colNames.forEach((el, i) => el.classList.toggle("on", i === col));
+  if (!playing) drawScreen(null);
+}
+function patch(row) {
+  if (row >= 0) choose(-1);
+  patching = row;
+  panel.classList.toggle("patching", row >= 0);
+  rowNames.forEach((el, i) => el.classList.toggle("on", i === row));
+  for (const [id] of targets) settled[id] = c[id].getNormalisedValue();
+  if (!playing) drawScreen(null);
+}
+function connect(id) {
+  const row = patching;
+  patch(-1);
+  c[`row${row + 1}_target`].setScaledValue(targets.findIndex(t => t[0] === id));
+  said = `Row ${row + 1} now moves ${c[id].name}`; saidAt = performance.now();
+}
+rows.forEach((_, row) => {
+  const state = c[`row${row + 1}_patch`];
+  state.valueChangedEvent.addListener(() => { if (state.isOn()) patch(patching === row ? -1 : row); });
+  rowNames[row].addEventListener("click", () => { state.setNormalisedValue(1); state.setNormalisedValue(0); });
+});
+function follow(col, source) {
+  choose(-1);
+  c[`col${col + 1}_source`].setScaledValue(source);
+  said = `Column ${col + 1} now follows ${sources[source][1]} ${sources[source][2]}`; saidAt = performance.now();
+}
+cols.forEach((_, col) => {
+  const state = c[`col${col + 1}_patch`];
+  state.valueChangedEvent.addListener(() => { if (state.isOn()) follow(col, (c[`col${col + 1}_source`].getScaledValue() + 1) % sources.length); });
+  colNames[col].addEventListener("click", () => choose(choosing === col ? -1 : col));
+});
+for (const [id] of targets) c[id].valueChangedEvent.addListener(value => {
+  const still = held[id];
+  if (still && performance.now() < still.until) {
+    if (value === still.value) return;
+    still.until = performance.now() + 500;
+    c[id].setNormalisedValue(still.value);
+  } else if (patching >= 0) {
+    held[id] = { value: settled[id], until: performance.now() + 500 };
+    connect(id);
+    c[id].setNormalisedValue(settled[id]);
+  }
+});
+document.addEventListener("pointerdown", e => {
+  if (choosing < 0 || colNames.some(el => el.contains(e.target))) return;
+  const on = e.target.id === "screen" ? homeAt(e) : null;
+  if (on) follow(choosing, sources.findIndex(t => t[0] === on)); else if (!rowNames.some(el => el.contains(e.target))) choose(-1);
+  if (e.target.id === "screen") { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+document.addEventListener("pointerdown", e => {
+  if (patching < 0 || rowNames.some(el => el.contains(e.target))) return;
+  const on = e.target.closest?.("[data-target]");
+  if (on) connect(on.dataset.target); else patch(-1);
+  // The rest of that click would work the control as well.
+  const swallow = click => { click.preventDefault(); click.stopImmediatePropagation(); };
+  if (on) { document.addEventListener("click", swallow, true); window.addEventListener("pointerup", () => setTimeout(() => document.removeEventListener("click", swallow, true), 50), { once: true }); }
+  if (on || e.target.id === "screen") { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (patching >= 0) patch(-1); if (choosing >= 0) choose(-1); });
+
+// The value of what was moved last, on the screen, as the dials have only their scale.
+let said = "", saidAt = -1e9;
+for (const s of Object.values(c)) if (s.kind === "continuous") s.valueChangedEvent.addListener(() => { said = s.name + "  " + s.text(); saidAt = performance.now(); });
+const still = () => c.coupling.getScaledValue() < 0.005 ? "Coupling is at 0, so the grid moves nothing yet. Slide it to the right" : "";
+const idle = col => still() || (deaf(col) ? "Nothing is coming in, so this column moves nothing" : "");
+const works = Lab.working(c, { idle: { ...Object.fromEntries(sends.flatMap((column, col) => column.map(s => [s.id, () => idle(col)]))), rate: () => c.clock.getScaledValue() === 0 ? "" : "Step by is on " + c.clock.text() + ", so Rate does nothing" }, say: text => { said = text; saidAt = performance.now(); } });
+c.clock.valueChangedEvent.addListener(works.show);
+c.coupling.valueChangedEvent.addListener(works.show);
+patches.forEach(id => c[id].valueChangedEvent.addListener(works.show));
+
+// Tooltips: rest the pointer on anything. Quicker and bigger than the browser's own, with the value now.
+const tip = Object.assign(document.createElement("div"), { className: "tip" });
+document.body.append(tip);
+let tipFor = null, tipTimer = 0;
+// The displays on the screen, each the home of a source: where it is, in the canvas's own dots, and what it shows.
+const homes = { tube: [60, 1680, 0, 0, "The tube", "The wave in the tube, as it is now (the line) and how far it has been swinging at each place (the shaded part). Where it pinches in, the air stands still"],
+  beat: [60, 360, 1, 0, "The tones", "Two turns of the tones' wave, after Fold. Turn Fold up and the tops fold down into it. The beating is it growing and shrinking"],
+  overtones: [402, 822, 1, 0, "Overtones", "What the sound is made of, low on the left, high on the right. The ones Sift has dropped go dark"],
+  drift: [864, 1064, 1, 0, "Drift", "Slow chaos. It never stops and never repeats, and nothing sets it off. Left is down, right is up"],
+  steps: [1106, 1368, 1, 0, "Memory", "The eight steps going round. The last three, in red, set the level on the line below"],
+  loud: [1410, 1680, 1, 1, "Input level", "How loud the sound coming in has been, for the last few seconds. The sound comes from the test buttons, a file or the microphone here, and from the track in the plugin"],
+  bright: [1410, 1680, 1, 2, "Input bright", "What the sound coming in is like: up for hiss and s, down for vowels and low notes"] };
+// Its box: the tube has the top, the rest a row along the bottom, where the input's two share a place.
+function boxOf(id, H = document.getElementById("screen").height) {
+  const [left, right, low, half] = homes[id], top = H - 256;
+  return !low ? [left, right, 58, H - 270] : half === 1 ? [left, right, top, H - 134] : half === 2 ? [left, right, H - 130, H - 6] : [left, right, top, H - 6];
+}
+function homeAt(e) {
+  const el = document.getElementById("screen"), box = el.getBoundingClientRect(), x = (e.clientX - box.left) / box.width * el.width, y = (e.clientY - box.top) / box.height * el.height;
+  return Object.keys(homes).find(id => { const [left, right, top, bottom] = boxOf(id); return x >= left - 14 && x <= right + 14 && y >= top - 4 && y <= bottom + 4; });
+}
+const screenParts = (x, y, e) => { const on = homeAt(e); return on === "tube" && Math.abs(x - (0.0345 + 0.931 * c.place.getScaledValue())) < 0.02 ? ["Listen", "The microphone. Drag it along the tube, or turn the Listen dial. Each place hears different overtones"] : on ? homes[on].slice(4) : ["", ""]; };
+function showTip(el, e) {
+  let name = "", value = "", text = "", more = "";
+  const state = c[el.closest("[data-param]")?.dataset.param];
+  if (el.id === "screen") { const box = el.getBoundingClientRect(); [name, text] = screenParts((e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height, e); }
+  else if (state) {
+    name = state.name; text = state.help; value = state.kind === "trigger" || state.kind === "toggle" ? "" : state.text();
+    const why = state.id === "rate" || /^col\d_row/.test(state.id) ? (state.id === "rate" ? (c.clock.getScaledValue() ? "Step by is on " + c.clock.text() + ", so Rate does nothing now" : "") : idle(Number(state.id[3]) - 1)) : "";
+    if (why) text = why + ". " + text;
+    more = (state.kind === "continuous" ? "Double-click to reset, Shift for fine" : "") + (state.cc != null ? (state.kind === "continuous" ? ". " : "") + "CC " + state.cc : "");
+  } else text = el.title || el.dataset.tip || "";
+  if (!text) return;
+  tip.innerHTML = (value ? `<em>${value}</em>` : "") + (name ? `<b>${name.replace(">", "&rarr;")}</b>` : "") + `<div>${text}</div>` + (more ? `<small>${more}</small>` : "");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX + 16)) + "px";
+  tip.style.top = (e.clientY + 22 + h > innerHeight ? e.clientY - h - 14 : e.clientY + 22) + "px";
+  tip.classList.add("on");
+}
+document.addEventListener("pointermove", e => {
+  if (e.buttons) return;
+  const el = e.target.closest?.("#screen, [data-param], [title], [data-tip]");
+  // The browser's own would come up as well, so its words are kept elsewhere.
+  for (let up = e.target; up?.closest; up = up.parentElement) if (up.title) { up.dataset.tip = up.title; up.removeAttribute("title"); }
+  if (el === tipFor && el?.id !== "screen") return;
+  tipFor = el;
+  clearTimeout(tipTimer);
+  tip.classList.remove("on");
+  if (el) tipTimer = setTimeout(() => showTip(el, e), 350);
+});
+document.addEventListener("pointerdown", () => { clearTimeout(tipTimer); tip.classList.remove("on"); tipFor = null; }, true);
+document.addEventListener("pointerleave", () => { clearTimeout(tipTimer); tip.classList.remove("on"); tipFor = null; });
+
+// The microphone can be dragged along the tube on the screen.
+const glass = document.getElementById("screen");
+const along = e => { const box = glass.getBoundingClientRect(); return [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height]; };
+const moveEar = e => c.place.setScaledValue(Math.max(0.02, Math.min(0.98, (along(e)[0] - 0.0345) / 0.931)));
+glass.addEventListener("pointerdown", e => { if (e.button === 0 && homeAt(e) === "tube") { glass.setPointerCapture(e.pointerId); moveEar(e); } });
+glass.addEventListener("pointermove", e => { if (glass.hasPointerCapture(e.pointerId)) moveEar(e); else glass.style.cursor = homeAt(e) === "tube" ? "ew-resize" : "default"; });
+
+const screen = document.getElementById("screen").getContext("2d");
+const print = (g, text, x, y, colour, size = 25, align = "left") => { g.font = `600 ${size}px "Barlow Semi Condensed", sans-serif`; g.textAlign = align; g.fillStyle = colour; g.fillText(text, x, y); };
+// As many pixels as it is shown at, doubled, so nothing on it is stretched.
+screen.canvas.height = 2 * screen.canvas.clientHeight;
+const amber = "#ffb53a", pale = "#f2ebd9", dim = "rgba(242,235,217,0.62)", cyan = "#6fcfe6", red = "#ff7a55";
+
+function drawScreen(t) {
+  const g = screen, W = 1740, H = g.canvas.height;
+  g.fillStyle = "#11120e"; g.fillRect(0, 0, W, H);
+  const asking = patching >= 0 ? `Row ${patching + 1}: now click what it should move` : choosing >= 0 ? `Column ${choosing + 1}: now click the display it should follow` : "", recent = asking || performance.now() - saidAt < 2200;
+  if (!t) {
+    print(g, "Press Test voice at the top to switch it on. Stop ends the voice and leaves the tones running", 40, 60, amber, 32);
+    if (recent) print(g, asking || said, W - 40, 110, asking ? amber : pale, 32, "right");
+    return;
+  }
+
+  // The tube: how far the air moves at each place (filled), and the wave this instant (the line).
+  const x0 = 60, x1 = W - 60, mid = Math.round(H * 0.352), wall = Math.round(H * 0.27), tall = wall * 0.92, n = t.shape.length, at = i => x0 + (x1 - x0) * i / (n - 1);
+  const size = v => tall * Math.tanh(v * 1.1);
+  g.beginPath();
+  for (let i = 0; i < n; i++) g.lineTo(at(i), mid - size(t.swing[i]));
+  for (let i = n - 1; i >= 0; i--) g.lineTo(at(i), mid + size(t.swing[i]));
+  g.closePath(); g.fillStyle = "rgba(255,181,58,0.22)"; g.fill();
+  g.beginPath();
+  for (let i = 0; i < n; i++) g.lineTo(at(i), mid - size(t.shape[i]));
+  g.strokeStyle = amber; g.lineWidth = 4; g.stroke();
+  g.strokeStyle = "rgba(242,235,217,0.55)"; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(x0, mid - wall); g.lineTo(x1, mid - wall); g.moveTo(x0, mid + wall); g.lineTo(x1, mid + wall); g.stroke();
+  for (const [x, shut] of [[x0, t.ends > 0], [x1, t.ends > 1]]) if (shut) { g.lineWidth = 9; g.beginPath(); g.moveTo(x, mid - wall - 4); g.lineTo(x, mid + wall + 4); g.stroke(); }
+  const ear = x0 + (x1 - x0) * t.place;
+  g.strokeStyle = cyan; g.lineWidth = 3; g.beginPath(); g.moveTo(ear, mid - wall); g.lineTo(ear, mid + wall); g.stroke();
+  print(g, "Listen (drag)", ear + (t.place > 0.8 ? -12 : 12), mid + wall - 14, cyan, 32, t.place > 0.8 ? "right" : "left");
+
+  // How the pitch sits against the tube's nearest note.
+  const own = 343 / (2 * t.length), half = t.ends === 1 ? 0.5 : 0, mode = Math.max(1, Math.round(t.pitch / own + half)), note = own * (mode - half);
+  const cents = 1200 * Math.log2(t.pitch / note), near = Math.abs(cents) < 12;
+  print(g, `${t.pitch.toFixed(1)} Hz in ${t.length.toFixed(2)} m`, x0, 44, pale, 34);
+  print(g, asking || (recent ? said : near ? "In step: the tube is ringing with it" : `${Math.abs(cents).toFixed(0)} cents ${cents > 0 ? "above" : "below"} the tube's own nearest note, ${note.toFixed(1)} Hz`), x1, 44, asking ? amber : recent ? pale : near ? amber : dim, 34, "right");
+
+  // Each display's name, in orange when a column follows it, and a frame round them all while one is being chosen.
+  const used = cols.map((_, col) => follows(col)[0]);
+  const title = (id, text, x, y = H - 216) => { const on = used.includes(id); if (on) { g.fillStyle = red; g.beginPath(); g.arc(x + 9, y - 10, 8, 0, 7); g.fill(); } print(g, text, x + (on ? 28 : 0), y, on ? pale : dim, 32); };
+  if (used.includes("tube")) { g.fillStyle = red; g.beginPath(); g.arc(x0 + 20, mid - wall + 26, 8, 0, 7); g.fill(); }
+  if (choosing >= 0) for (const id in homes) {
+    const [left, right, top, bottom] = boxOf(id, H);
+    g.shadowColor = amber; g.shadowBlur = 18; g.strokeStyle = amber; g.lineWidth = 4;
+    g.beginPath(); g.roundRect(left - 14, top, right - left + 28, bottom - top, 10); g.stroke(); g.shadowBlur = 0;
+  }
+  // The tones, two turns of them, after Fold.
+  title("beat", "Tones", x0);
+  g.strokeStyle = "rgba(242,235,217,0.16)"; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, H - 100); g.lineTo(x0 + 300, H - 100); g.stroke();
+  g.strokeStyle = pale; g.lineWidth = 4; g.beginPath();
+  t.wave.forEach((v, i) => g.lineTo(x0 + 300 * i / (t.wave.length - 1), H - 100 - 84 * v));
+  g.stroke();
+
+  // The overtones, and what Sift lets through.
+  title("overtones", "Overtones", 402);
+  const base = H - 16, high = 178, left = 402, bw = 420 / t.bars.length;
+  t.bars.forEach((db, i) => {
+    const h = high * Math.max(0, Math.min(1, (db + 84) / 84));
+    g.fillStyle = `rgba(255,181,58,${(0.14 + 0.8 * t.open[i]).toFixed(2)})`;
+    g.fillRect(left + i * bw, base - h, Math.max(2, bw - 3), h);
+  });
+  // The memory: eight bits, and the level its last three make.
+  const mx = 1106;
+  title("steps", "Memory", mx);
+  for (let b = 0; b < 8; b++) {
+    g.fillStyle = (t.memory >> b) & 1 ? (b > 4 ? red : amber) : "rgba(242,235,217,0.16)";
+    g.beginPath(); g.arc(mx + 14 + b * 33, base - 60, 11, 0, 7); g.fill();
+  }
+  g.fillStyle = "rgba(242,235,217,0.16)"; g.fillRect(mx, base - 26, 262, 8);
+  g.fillStyle = red; g.fillRect(mx + 262 * (t.step * 0.5 + 0.5) - 5, base - 34, 10, 24);
+  // Drift: where the chaos is, and where it has just been.
+  title("drift", "Drift", 864);
+  trail.forEach(([px, pz], i) => { g.fillStyle = `rgba(111,207,230,${(0.08 + 0.7 * (i / trail.length) ** 2).toFixed(2)})`; g.beginPath(); g.arc(964 + 92 * px, H - 98 - 82 * pz, i === trail.length - 1 ? 9 : 4, 0, 7); g.fill(); });
+  // The input: how loud, and how bright, for the last few seconds.
+  title("loud", silent ? "Input: nothing in" : "Input level", 1410);
+  title("bright", "Input bright", 1410, H - 96);
+  const line = (at, base, high, colour) => { g.strokeStyle = colour; g.lineWidth = 4; g.beginPath(); heardLately.forEach((v, i) => g.lineTo(1410 + 270 * i / (heardLately.length - 1), base - high * v[at])); g.stroke(); };
+  g.strokeStyle = "rgba(242,235,217,0.16)"; g.lineWidth = 2; g.beginPath(); g.moveTo(1410, H - 136); g.lineTo(1680, H - 136); g.moveTo(1410, H - 48); g.lineTo(1680, H - 48); g.stroke();
+  line(0, H - 136, 62, silent ? dim : amber); line(1, H - 48, 32, silent ? dim : amber);
+}
+const trail = [], heardLately = Array.from({ length: 90 }, () => [0, 0]);
+
+drawScreen(null);
+document.fonts?.ready.then(() => drawScreen(null));
+for (const s of Object.values(c)) s.valueChangedEvent.addListener(() => { if (!playing) drawScreen(null); });
+
+Lab.fit(document.getElementById("panel"), 40, 100);
+
+let quietSince = -1e9;
+Lab.sketch(c, (shown, peak) => {
+  playing = true;
+  out.hit(peak.out);
+  if (shown.tube) drawScreen(shown.tube);
+  if (shown.loud !== undefined) meter.show(shown.loud);
+  if (shown.sending) {
+    const now = shown.sending, loud = now[5];
+    cols.forEach((_, col) => bars[col].show(shown.turned[col]));
+    trail.push([...shown.drift]); if (trail.length > 70) trail.shift();
+    heardLately.push([loud, now[6]]); heardLately.shift();
+    if (loud > 0.02) quietSince = performance.now();
+    if (silent !== performance.now() - quietSince > 1500) { silent = !silent; patched(); works.show(); }
+  }
+  if (shown.places) for (let row = 0; row < rows.length; row++) { const [id] = patchedTo(row); moving[id].moved(shown.places[targets.findIndex(t => t[0] === id)]); }
+}, { test: ["voice", "riff", "drums"] });
+</script>
+
+<!-- ===== SOUND ===== -->
+<script type="text/sound" id="sound">
+// The tube is a digital waveguide: two delay lines, one for the wave going each way, joined at the ends. It runs at twice
+// the rate, as the fold in it makes overtones. The fold is a sine, which can't get louder than its top, so nothing the
+// controls do can make the tube run away.
+const OVER = 2, LINE = 16384, SIZE = 4096, HOP = SIZE / 4, SOUND = 343, POINTS = 120, BARS = 90;
+
+function setup(lab, rate) {
+  const pair = () => ({ left: new Float32Array(128), right: new Float32Array(128) });
+  // For coming back down to the page's rate: a windowed sinc at half of it.
+  const taps = new Float32Array(47);
+  let sum = 0;
+  for (let i = 0; i < 47; i++) {
+    const x = i - 23, s = x === 0 ? 1 : Math.sin(Math.PI * x * 0.46) / (Math.PI * x * 0.46);
+    taps[i] = s * (0.42 + 0.5 * Math.cos(Math.PI * x / 24) + 0.08 * Math.cos(2 * Math.PI * x / 24));
+    sum += taps[i];
+  }
+  for (let i = 0; i < 47; i++) taps[i] /= sum;
+
+  const window = new Float32Array(SIZE), cos = new Float32Array(SIZE / 2), sin = new Float32Array(SIZE / 2), reversed = new Uint16Array(SIZE);
+  for (let i = 0; i < SIZE; i++) {
+    window[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / SIZE);
+    for (let bit = 1; bit < SIZE; bit *= 2) if (i & bit) reversed[i] |= SIZE / 2 / bit;
+  }
+  for (let i = 0; i < SIZE / 2; i++) { cos[i] = Math.cos(2 * Math.PI * i / SIZE); sin[i] = -Math.sin(2 * Math.PI * i / SIZE); }
+  // The screen's bars: 30 Hz to 12 kHz, evenly in octaves.
+  const edge = Array.from({ length: BARS + 1 }, (_, i) => Math.max(1, Math.round(30 * Math.pow(400, i / BARS) * SIZE / rate)));
+
+  return {
+    lab, rate, taps, window, cos, sin, reversed, edge, rooms: [lab.reverb(), lab.reverb()], roomIn: 0, roomType: [-1, -1], roomFade: 1, room: null, roomOut: pair(), ready: true, turnAt: 0, flash: 0, ears: lab.freeze({ seconds: 1 }), bus: pair(),
+    ph1: 0, ph2: 1.3, ph3: 2.1,
+    right: new Float32Array(LINE), left: new Float32Array(LINE), at: 0, low0: 0, low1: 0, dcIn: 0, dcOut: 0,
+    micL: new Float32Array(94), micR: new Float32Array(94), micAt: 0,
+    toneL: new Float32Array(94), toneR: new Float32Array(94), fold: 0, feed: 0, wave: new Float32Array(180), pictures: 0,
+    deep: 0.25, folding: 0, pitch: 82.4, length: 4.16, strain: 0.3, place: 0.21, drive: 0, damp: 0, tones: 0, tube: 0, lastIn: 0, hit: 0, struck: false,
+    level: 0, usual: 0, volume: 1, power: 0, v: null, push: new Float32Array(TARGETS.length), places: new Float32Array(TARGETS.length), much: 0,
+    chaos: lab.lorenz(), drift: new Float32Array(2), sending: new Float32Array(7), turned: new Float32Array(4), stepOf: new Float32Array(4), behind: Array.from({ length: 7 }, () => new Float32Array(Math.round(0.3 * rate / 128))), behindAt: 0, middle: 0, usualMiddle: null, low: 0, hissing: 0, body: 0, voice: 0, even: 0.5, offL: 0, offR: 0, beatWas: 0, turn: 0, memory: 0b10110100, step: 0.4, stepNow: 0.4, sift: 0,
+    inL: new Float32Array(SIZE), inR: new Float32Array(SIZE), outL: new Float32Array(SIZE), outR: new Float32Array(SIZE),
+    re: new Float32Array(SIZE), im: new Float32Array(SIZE), gain: new Float32Array(SIZE / 2 + 1).fill(1), top: 0, busAt: 0, since: 0,
+    swing: new Float32Array(POINTS), shape: new Float32Array(POINTS), bars: new Array(BARS).fill(-90), open: new Array(BARS).fill(1), seed: 20261224
+  };
+}
+
+const unit = x => Math.max(0, Math.min(1, x));
+
+// What the grid's rows can be patched to, in the page's order: the control, its range and its dial's curve (as in CONTROLS),
+// and how far it goes when pushed fully: in octaves (up and down by the same ratio), or as a share of its travel. low and
+// high are how far the sound lets it go past its dial.
+const by = (id, min, max, skew, octaves, share, low = min, high = max) => ({ id, min, max, skew, octaves, share, low, high });
+const TARGETS = [by("pitch", 32, 440, 0.3, 7 / 12, 0, 20, 1200), by("interval", 1, 4, 0.6, 0.5, 0), by("beat", 0.02, 18, 0.3, 2, 0, 0.005), by("fold", 0, 1, 1, 0, 0.5),
+  by("drive", 0, 1, 1, 0, 0.6), by("tube_input", 0, 1, 1, 0, 0.6), by("length", 0.3, 8.5, 0.45, 0.8, 0, 0.2, 14), by("place", 0.02, 0.98, 1, 0, 0.4), by("ring", 0.1, 30, 0.35, 2.5, 0), by("strain", 0, 1, 1, 0, 0.55),
+  by("rate", 0.1, 12, 0.4, 2, 0, 0.05, 24), by("hold", 0, 1, 1, 0, 0.5), by("sift", 0, 1, 1, 0, 0.7), by("tones_level", 0, 1, 1, 0, 0.6), by("tube_level", 0, 1, 1, 0, 0.6), by("space_level", 0, 1, 1, 0, 0.6),
+  by("coupling", 0, 1, 1, 0, 0.6), by("space", 0, 6, 1, 0, 0.6), by("strike", 0, 1, 1, 0, 0), by("damp", 0, 1, 1, 0, 1)];
+const COUPLING = 16, SPACE = 17, STRIKE = 18;
+const COLS = [1, 2, 3, 4].map(k => `col${k}_source`), ROWS = [1, 2, 3, 4, 5].map(k => ({ target: `row${k}_target`, sends: [1, 2, 3, 4].map(col => `col${col}_row${k}`) }));
+function noise(s) { let x = s.seed; x ^= x << 13; x ^= x >>> 17; x ^= x << 5; s.seed = x >>> 0; return s.seed / 2147483648 - 1; }
+
+// The sound `back` samples ago, between samples too.
+function tap(line, at, back) {
+  const from = at - Math.max(1, back) + LINE, i = Math.floor(from), f = from - i, m = LINE - 1;
+  const a = line[(i - 1) & m], b = line[i & m], d = line[(i + 1) & m], e = line[(i + 2) & m];
+  if (back < 2) return b + (d - b) * f;
+  return b + 0.5 * f * (d - a + f * (2 * a - 5 * b + 4 * d - e + f * (3 * (b - d) + e - a)));
+}
+
+function transform(s, back) {
+  const { re, im, cos, sin, reversed } = s;
+  for (let i = 0; i < SIZE; i++) {
+    const j = reversed[i];
+    if (j > i) { let x = re[i]; re[i] = re[j]; re[j] = x; x = im[i]; im[i] = im[j]; im[j] = x; }
+  }
+  for (let half = 1; half < SIZE; half *= 2) {
+    const stride = SIZE / 2 / half;
+    for (let start = 0; start < SIZE; start += 2 * half)
+      for (let k = 0; k < half; k++) {
+        const wr = cos[k * stride], wi = back ? -sin[k * stride] : sin[k * stride], a = start + k, b = a + half;
+        const x = re[b] * wr - im[b] * wi, y = im[b] * wr + re[b] * wi;
+        re[b] = re[a] - x; im[b] = im[a] - y; re[a] += x; im[a] += y;
+      }
+  }
+}
+
+// Sift: keeps the overtones within some way of the loudest one, so it works the same however loud it is. Higher ones are
+// weighed 3 dB an octave up, or the lowest would always win. Left is the real part and right the imaginary one: the same
+// gain on a bin and its mirror does both sides alike, and the image holds still.
+function siftFrame(s) {
+  const { re, im, gain, window } = s, mask = SIZE - 1;
+  for (let i = 0; i < SIZE; i++) { const k = (s.busAt + i) & mask; re[i] = s.inL[k] * window[i]; im[i] = s.inR[k] * window[i]; }
+  transform(s, false);
+  const loud = k => { const m = (SIZE - k) & mask; return (re[k] * re[k] + im[k] * im[k] + re[m] * re[m] + im[m] * im[m]) * Math.min(k, 400); };
+  let top = 1e-9;
+  for (let k = 1; k < SIZE / 2; k++) top = Math.max(top, loud(k));
+  s.top = Math.max(top, s.top * 0.9);
+  const reach = 90 * Math.pow(1 - s.sift, 1.4) + 2, on = unit(s.sift * 25);
+  for (let k = 0; k <= SIZE / 2; k++) {
+    const under = 10 * Math.log10(loud(Math.max(1, k)) / s.top + 1e-14), x = unit((under + reach) / 6 + 0.5);
+    gain[k] += (1 - on + on * x * x * (3 - 2 * x) - gain[k]) * 0.35;
+  }
+  for (let b = 0; b < BARS; b++) {
+    let best = 0, open = 0;
+    for (let k = s.edge[b]; k <= Math.max(s.edge[b], s.edge[b + 1] - 1); k++) { const v = loud(k) / Math.min(k, 400); if (v >= best) { best = v; open = gain[k]; } }
+    s.bars[b] = 10 * Math.log10(best * 4 / SIZE / SIZE + 1e-10);
+    s.open[b] = open;
+  }
+  // Where the middle of the sound is, in octaves, for the grid.
+  let weight = 1e-9, sum = 0;
+  for (let b = 0; b < BARS; b++) { const w = Math.pow(10, s.bars[b] / 20) * s.open[b]; weight += w; sum += w * b; }
+  s.middle = sum / weight * Math.log2(400) / BARS;
+  for (let k = 0; k <= SIZE / 2; k++) {
+    const m = (SIZE - k) & mask;
+    re[k] *= gain[k]; im[k] *= gain[k];
+    if (m !== k) { re[m] *= gain[k]; im[m] *= gain[k]; }
+  }
+  transform(s, true);
+  const back = 1 / (1.5 * SIZE);
+  for (let i = 0; i < SIZE; i++) { const k = (s.busAt + i) & mask; s.outL[k] += re[i] * window[i] * back; s.outR[k] += im[i] * window[i] * back; }
+}
+
+// The folder: a sine over the wave. Up to a quarter turn it only rounds the tops; past that they come back down, and with
+// more, up again. deep is how many radians the loudest top goes.
+const deepOf = fold => 0.25 + 13.2 * Math.pow(fold, 0.95);
+const folded = (x, deep) => Math.sin(x * deep) / Math.min(deep, 1.35);
+
+// One step of the memory. The bit that falls off the end comes back in at the front, or the opposite of it: how likely is
+// Hold, and which it is comes from the sound in the tube at that instant.
+function remember(s, hold) {
+  const here = Math.abs(s.right[(s.at - 1) & (LINE - 1)]) * 977.3 + (s.ph3 + 3 * s.ph1) * 1.618, dice = here - Math.floor(here);
+  const last = (s.memory >> 7) & 1, flip = dice < 0.5 * (1 - hold) * (1 - hold) ? 1 : 0;
+  s.memory = ((s.memory << 1) | (last ^ flip)) & 255;
+  if (hold < 1 && (s.memory === 0 || s.memory === 255)) s.memory ^= 1;
+  s.step = ((s.memory >> 5) & 7) / 3.5 - 1;
+}
+
+function process(s, c, input, output, n) {
+  const { rate, right, left } = s, fast = rate * OVER, mask = LINE - 1, twoPi = 2 * Math.PI;
+  const ends = Math.round(c.ends), clock = Math.round(c.clock);
+  if (!s.v) { s.v = {}; for (const { id } of TARGETS) s.v[id] = c[id]; }
+  const v = s.v;   // the controls as the grid has moved them. Rate and Hold are read before it runs, so they are 128 samples behind
+
+  // What each part is doing, -1 to 1 (Input loudness 0 to 1).
+  let loudest = 0;
+  for (let i = 0; i < n; i++) loudest = Math.max(loudest, Math.abs(input.left[i]), Math.abs(input.right[i]));
+  const time = n / rate, ease = seconds => 1 - Math.exp(-time / seconds);
+  s.voice += (Math.min(1, loudest * 2.2) - s.voice) * ease(loudest * 2.2 > s.voice ? 0.015 : 0.45);
+  const beating = Math.cos(s.ph2 - s.ph1), ringing = Math.tanh(2.5 * Math.log2((s.level + 0.003) / (s.usual + 0.003)));
+
+  // The memory's clock. Hits come from the library's own hearing of them.
+  const heard = s.ears.run(input, { on: false, sensitivity: 0.6 }).hit;
+  let tick = false;
+  s.turn += v.rate * time;
+  if (s.turn >= 1) { s.turn -= Math.floor(s.turn); tick = clock === 0; }
+  if (clock === 1 && beating >= 0 && s.beatWas < 0) tick = true;
+  if (clock === 2 && heard) tick = true;
+  s.beatWas = beating;
+  if (tick) remember(s, v.hold);
+  s.stepNow += (s.step - s.stepNow) * ease(0.012);
+
+  // What a column can follow, in the page's order. Drift is the library's chaos. Input bright weighs what is above about
+  // 2.5 kHz against all of it, and is 0 when nothing comes in.
+  const chaos = s.chaos.run(0.3), reach = 1 - Math.exp(-2 * Math.PI * 2500 / rate);
+  let above = 0, whole = 1e-9;
+  for (let i = 0; i < n; i++) { const now = 0.5 * (input.left[i] + input.right[i]); s.low += (now - s.low) * reach; above += (now - s.low) * (now - s.low); whole += now * now; }
+  s.hissing += (above / n - s.hissing) * ease(0.02); s.body += (whole / n - s.body) * ease(0.02);
+  if (s.usualMiddle === null && s.middle > 0) s.usualMiddle = s.middle;
+  s.usualMiddle !== null && (s.usualMiddle += (s.middle - s.usualMiddle) * ease(2.5));
+  const sending = s.sending, share = Math.sqrt(s.hissing / (s.body + 1e-9));
+  sending[0] = beating; sending[1] = ringing; sending[2] = Math.tanh(1.6 * (s.middle - (s.usualMiddle ?? 0)));
+  sending[3] = chaos.q[0]; sending[4] = s.stepNow; sending[5] = s.voice; sending[6] = Math.min(1, s.voice * 5) * (2 * unit((share - 0.12) / 0.6) - 1);
+  s.drift[0] = chaos.q[0]; s.drift[1] = chaos.q[2];
+
+  // Columns on the same source are spread evenly round the circle. The beating really is a circle. The memory is a loop of
+  // eight, so its columns read it from different places, like a canon. Drift goes round its own two sides. The rest have no
+  // cycle: 180 degrees is them upside down, and 90 is them 0.3 s behind.
+  s.behindAt = (s.behindAt + 1) % s.behind[0].length;
+  for (let col = 0; col < 4; col++) {
+    const source = Math.round(c[COLS[col]]);
+    let same = 0, before = 0;
+    for (let k = 0; k < 4; k++) if (Math.round(c[COLS[k]]) === source) { same++; if (k < col) before++; }
+    const part = before / same, round = twoPi * part, now = sending[source];
+    const on = Math.round(8 * part), read = ((s.memory << on | s.memory >> (8 - on)) & 255) >> 5;
+    s.stepOf[col] += (read / 3.5 - 1 - s.stepOf[col]) * ease(0.012);
+    const aside = source === 0 ? -Math.sin(s.ph2 - s.ph1) : source === 3 ? chaos.q[2] : s.behind[source][s.behindAt];
+    s.turned[col] = part === 0 ? now : source === 4 ? s.stepOf[col] : Math.max(-1, Math.min(1, now * Math.cos(round) + aside * Math.sin(round)));
+  }
+  for (let k = 0; k < 7; k++) s.behind[k][s.behindAt] = sending[k];
+
+  // The grid: each of the four columns moves what its row is patched to as far as its knob, and all of it as far as Coupling.
+  // Rows patched to the same thing add up.
+  s.push.fill(0);
+  let weight = 0;   // how far the knobs into Strike are turned up, which is how hard it is hit
+  for (const row of ROWS) {
+    let sum = 0;
+    for (let col = 0; col < 4; col++) sum += c[row.sends[col]] * s.turned[col];
+    s.push[Math.round(c[row.target])] += sum;
+    if (Math.round(c[row.target]) === STRIKE) for (let col = 0; col < 4; col++) weight += c[row.sends[col]];
+  }
+  // Coupling can be moved too, but only as far as its own slider lets it, so None is always none.
+  const coupling = unit(c.coupling + 0.6 * c.coupling * s.push[COUPLING]);
+  for (let i = 0; i < TARGETS.length; i++) s.push[i] *= i === COUPLING ? c.coupling : coupling;
+  weight *= coupling;
+  for (let i = 0; i < TARGETS.length; i++) {
+    const { id, min, max, skew, octaves, share, low, high } = TARGETS[i], push = s.push[i];
+    const moved = push === 0 ? c[id] : octaves ? c[id] * Math.pow(2, push * octaves) : c[id] + push * share * (max - min);
+    v[id] = Math.max(low, Math.min(high, moved));
+    s.places[i] = Math.pow(unit((v[id] - min) / (max - min)), skew);
+  }
+  // Strike is hit each time what drives it rises, and is ready again once that has fallen.
+  s.flash *= Math.exp(-time / 0.09);
+  if (weight > 0.01) {
+    // turnAt is the lowest it has been since the last hit, or the highest since it was ready, so words close together all count.
+    const drives = s.push[STRIKE] / weight;
+    s.turnAt = s.ready ? Math.min(s.turnAt, drives) : Math.max(s.turnAt, drives);
+    if (!s.ready && drives < s.turnAt - 0.2) { s.ready = true; s.turnAt = drives; }
+    else if (s.ready && drives > s.turnAt + 0.25) { s.ready = false; s.turnAt = drives; s.hit = Math.max(s.hit, Math.min(1, 0.12 + weight)); s.flash = 1; }
+  }
+  s.places[STRIKE] = s.flash;
+  // Room goes to another once it is well past halfway there, so it doesn't flicker between two.
+  if (s.room === null || s.push[SPACE] === 0) s.room = Math.round(c.space);
+  else if (Math.abs(v.space - s.room) > 0.6) s.room = Math.round(v.space);
+  s.places[SPACE] = s.room / 6;
+  const { pitch, length, fold, strain } = v;
+  s.sift = v.sift;
+
+  // Strike is a short burst of noise. Damp is a hand on the tube.
+  const strike = c.strike >= 0.5;
+  if (strike && !s.struck) s.hit = 1;
+  s.struck = strike;
+  const damp = v.damp;
+
+  const glide = 1 - Math.exp(-1 / (0.02 * fast)), slow = 1 - Math.exp(-1 / (0.05 * fast)), fade = Math.exp(-1 / (0.0025 * fast));
+  const near = ends === 2 || ends === 1 ? 1 : -1, far = ends === 2 ? 1 : -1;   // a shut end sends the wave back as it is, an open one upside down
+  const detune = Math.PI * 2 * v.beat / fast;
+  const keep = Math.pow(10, -3 * (2 * s.length / SOUND) / Math.max(0.05, v.ring)) * (1 - 0.65 * damp);
+  const k = 0.15 * Math.pow(2, 8 * Math.pow(s.strain, 0.8)), push = 1 + 2.2 * Math.pow(unit((s.strain - 0.7) / 0.3), 1.3) * (1 - damp), lopsided = 0.45 * s.strain, rest = Math.sin(lopsided), hard = 1 + 3 * s.strain;
+  const makeUp = 0.62 * Math.pow(k, 0.62) / Math.sqrt(push);
+  // Evens out some of the difference between ringing in step and out of it: in step is still clearly louder.
+  const even = 0.42 / Math.sqrt(0.12 + s.level);
+  let peak = 0;
+
+  for (let i = 0; i < n; i++) {
+    const now = 0.5 * (input.left[i] + input.right[i]);
+    let tonesL = 0, tonesR = 0;
+    for (let o = 0; o < OVER; o++) {
+      s.pitch += (pitch - s.pitch) * glide;
+      s.length += (length - s.length) * slow;
+      s.strain += (strain - s.strain) * glide;
+      s.place += (v.place - s.place) * slow;
+      s.fold += (fold - s.fold) * glide;
+      s.feed += (v.tube_input - s.feed) * glide;
+      s.drive += (v.drive - s.drive) * glide;
+      const turn = twoPi * s.pitch / fast;
+      if ((s.ph1 += turn) >= twoPi) s.ph1 -= twoPi;
+      if ((s.ph2 += turn + detune) >= twoPi) s.ph2 -= twoPi;
+      if ((s.ph3 += turn * v.interval) >= twoPi) s.ph3 -= twoPi;
+      const a = Math.sin(s.ph1), b = Math.sin(s.ph2), d = Math.sin(s.ph3);
+      const m = s.micAt;
+      if ((s.folding = s.fold > 0.001 ? Math.min(1, s.fold * 20) : 0) > 0) {
+        if ((i & 7) === 0 && o === 0) s.deep = deepOf(s.fold);
+        const w = s.folding, x = a * 0.3 + b * 0.36 + d * 0.13, y = a * 0.3 + b * 0.24 + d * 0.24;   // at most 0.79
+        tonesL = x + (0.72 * folded(x * 1.266, s.deep) - x) * w; tonesR = y + (0.72 * folded(y * 1.266, s.deep) - y) * w;
+      } else { tonesL = a * 0.3 + b * 0.36 + d * 0.13; tonesR = a * 0.3 + b * 0.24 + d * 0.24; }
+      s.toneL[m] = s.toneL[m + 47] = tonesL; s.toneR[m] = s.toneR[m + 47] = tonesR;
+
+      const voice = o === 0 ? 0.5 * (s.lastIn + now) : now;
+      const burst = s.hit > 1e-5 ? s.hit * (0.5 + 0.8 * noise(s)) : 0;
+      s.hit *= fade;
+      const into = (tonesL + tonesR) * 0.367 * s.drive + voice * s.feed + burst + noise(s) * 1e-6;
+
+      // Round the tube. The wave reaching each end is dulled a little, then sent back. The near end is
+      // where the tones come in and where it all folds.
+      const one = s.length / SOUND * fast - 0.3;
+      s.low1 += (tap(right, s.at, one) - s.low1) * 0.76;
+      s.low0 += (tap(left, s.at, one) - s.low0) * 0.76;
+      const back = near * s.low0, level = back - s.dcIn + 0.9998 * s.dcOut;   // nothing stands still in the tube
+      s.dcIn = back; s.dcOut = level;
+      right[s.at] = keep * push * (Math.sin(k * (level + into * hard) + lopsided) - rest) / k;
+      left[s.at] = far * s.low1;
+      s.at = (s.at + 1) & mask;
+
+      // Two ears, a little apart.
+      const p = s.place, q = p > 0.5 ? p - 0.035 : p + 0.035;
+      s.micL[m] = s.micL[m + 47] = tap(right, s.at, p * one) + tap(left, s.at, (1 - p) * one);
+      s.micR[m] = s.micR[m + 47] = tap(right, s.at, q * one) + tap(left, s.at, (1 - q) * one);
+      s.micAt = m + 1 === 47 ? 0 : m + 1;
+    }
+    s.lastIn = now;
+    let wetL = 0, wetR = 0, toneL = 0, toneR = 0;
+    for (let t = 0; t < 47; t++) { wetL += s.taps[t] * s.micL[s.micAt + t]; wetR += s.taps[t] * s.micR[s.micAt + t]; toneL += s.taps[t] * s.toneL[s.micAt + t]; toneR += s.taps[t] * s.toneR[s.micAt + t]; }
+    wetL *= makeUp; wetR *= makeUp;
+    peak = Math.max(peak, Math.abs(wetL), Math.abs(wetR));
+    s.even += (even - s.even) * 0.0005;
+    s.offL += (wetL - s.offL) * 0.001; s.offR += (wetR - s.offR) * 0.001;
+    wetL = (wetL - s.offL) * s.even; wetR = (wetR - s.offR) * s.even;
+    s.tones += (v.tones_level - s.tones) * 0.002;
+    s.tube += (v.tube_level - s.tube) * 0.002;
+
+    const w = s.busAt;
+    s.bus.left[i] = s.outL[w]; s.bus.right[i] = s.outR[w];
+    s.outL[w] = s.outR[w] = 0;
+    s.inL[w] = toneL * s.tones * 0.8 + wetL * s.tube; s.inR[w] = toneR * s.tones * 0.8 + wetR * s.tube;
+    s.busAt = (w + 1) & (SIZE - 1);
+  }
+  s.level += (peak - s.level) * ease(peak > s.level ? 0.04 : 0.15);
+  s.usual += (s.level - s.usual) * ease(2.5);
+  if ((s.since += n) >= HOP) { s.since = 0; siftFrame(s); }
+
+  // Two rooms, so that a change crosses over in half a second. The next change waits for it.
+  if (s.roomType[0] < 0) s.roomType.fill(s.room);
+  if (s.roomFade >= 1 && s.room !== s.roomType[s.roomIn]) { s.roomIn = 1 - s.roomIn; s.roomType[s.roomIn] = s.room; s.roomFade = 0; }
+  const goes = s.rooms[1 - s.roomIn].set({ type: s.roomType[1 - s.roomIn] + 1 }).run(s.bus), comes = s.rooms[s.roomIn].set({ type: s.roomType[s.roomIn] + 1 }).run(s.bus), room = s.roomOut, much = v.space_level * 1.2;
+  for (let i = 0; i < n; i++) {
+    s.roomFade = Math.min(1, s.roomFade + 2 / rate);
+    // The first 0.15 s is silent, for the new one to settle in.
+    const x = Math.max(0, (s.roomFade - 0.3) / 0.7), a = Math.sin(x * Math.PI / 2), b = Math.cos(x * Math.PI / 2);
+    room.left[i] = comes.left[i] * a + (x < 1 ? goes.left[i] * b : 0); room.right[i] = comes.right[i] * a + (x < 1 ? goes.right[i] * b : 0);
+  }
+  const ceiling = x => { const a = Math.abs(x); return a <= 0.7 ? x : Math.sign(x) * (0.7 + 0.28 * Math.tanh((a - 0.7) / 0.28)); };
+  const volume = c.volume <= -59.9 ? 0 : Math.pow(10, c.volume / 20);
+  let power = 0;
+  for (let i = 0; i < n; i++) {
+    s.volume += (volume - s.volume) * 0.002;
+    s.much += (much - s.much) * 0.002;
+    output.left[i] = ceiling((s.bus.left[i] + room.left[i] * s.much) * s.volume);
+    output.right[i] = ceiling((s.bus.right[i] + room.right[i] * s.much) * s.volume);
+    power += output.left[i] * output.left[i] + output.right[i] * output.right[i];
+  }
+  // As a VU meter hears it, averaged over 0.3 s. 0 is -12 dB full scale, and each end is 12 dB from it.
+  s.power += (power / (2 * n) - s.power) * ease(0.15);
+  s.lab.show("loud", Math.max(-1, Math.min(1, (10 * Math.log10(s.power + 1e-9) + 12) / 12)));
+
+  // The picture of the tube: the wave at each place now, and the most it has swung there lately.
+  const one = s.length / SOUND * fast;
+  for (let p = 0; p < POINTS; p++) {
+    const x = p / (POINTS - 1), here = (tap(right, s.at, x * one) + tap(left, s.at, (1 - x) * one)) * makeUp;
+    s.shape[p] = here;
+    s.swing[p] = Math.max(Math.abs(here), s.swing[p] * 0.985);
+  }
+  if (++s.pictures >= 6) {
+    s.pictures = 0;
+    const second = s.ph2 - s.ph1, third = s.ph3 - s.ph1 * v.interval, deep = deepOf(s.fold), w = Math.min(1, s.fold * 20);
+    for (let i = 0; i < 180; i++) {
+      const t = 4 * Math.PI * i / 179, x = (0.3 * Math.sin(t) + 0.3 * Math.sin(t + second) + 0.185 * Math.sin(t * v.interval + third)) * 1.266;
+      s.wave[i] = x + (0.91 * folded(x, deep) - x) * w;
+    }
+  }
+  s.lab.show("sending", sending); s.lab.show("turned", s.turned); s.lab.show("drift", s.drift);
+  s.lab.show("tube", { wave: s.wave, shape: s.shape, swing: s.swing, bars: s.bars, open: s.open, pitch: s.pitch, length: s.length, ends, place: s.place, memory: s.memory, step: s.stepNow });
+  s.lab.show("places", s.places);   // where each has got to, in its dial's own travel
+}
+</script>
+
+<!-- ===== NOTES =====
+  For whoever makes the plugin. Filled in when the sketch is finished.
+  What it is:
+  Signal path, in order:
+  How it is played, and the controls that matter most:
+  What the plugin must do that this sketch can't (host tempo, longer recording, and so on):
+  Anything undecided:
+-->
+</body>
+</html>

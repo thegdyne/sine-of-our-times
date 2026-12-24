@@ -12,7 +12,12 @@ in every capsule, all in namespace `capsule`: its parameter lists (`Parameters.h
 (`midi-map.json`), its page or its controls, with its images and fonts (`ui/`), and its own tests (`tests/`). Everything else
 in `source/` is the framework. `CAPSULE_DIR` in CMakeLists.txt picks the capsule: it is on the
 include path, so the framework includes `<Capsule.h>` and `<Parameters.h>` by name, and CMake
-builds only that capsule's sources, `ui/` folder, map and tests. There is one capsule, `example`.
+builds only that capsule's sources, `ui/` folder, map and tests. This plugin's is
+`sine-of-our-times`; `example` is the starter's.
+
+Sine of Our Times' sound is `Sound.h` in its capsule, a port of the sketch's (`handoff/sketch.html`) that works in blocks of 128
+samples. `Capsule.h` fills those from the host's and does the buttons. `tests/SketchTakes.h` holds what the sketch plays with
+eight settings, and the tests compare the two.
 
 ## Signal path
 
