@@ -146,7 +146,7 @@ window.Lab = (() => {
   // turn. draw() returns false when nothing had changed, and the next section has the turn. Elsewhere it is drawn straight away.
   // Such a page has the class lab-light, which also takes the widest shadows off (lab.css). scripts/weight.sh measures it.
   // turnMs is how often a turn comes round, there and in eachFrame.
-  const onLinux = /Linux/.test(navigator.userAgent), takesTurns = onLinux, waiting = new Map(), turnMs = 28;
+  const onLinux = /Linux/.test(navigator.userAgent), takesTurns = onLinux, waiting = new Map(), turnMs = Number(document.documentElement.dataset.turn) || 28;
   let turning = false, screenLast = false;
   document.documentElement.classList.toggle("lab-light", takesTurns);
   let lastTurn = 0;
