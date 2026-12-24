@@ -1,19 +1,20 @@
-==> sine-of-our-times c92bf66, 24 Dec 15:55
-Previous HEAD position was d6d1d67 0.1.0: README, changelog and a picture of the panel [package]
-HEAD is now at c92bf66 Sine of Our Times 0.2.0: give it a voice and the drone says it [package]
+==> sine-of-our-times 2945bd5, 24 Dec 18:18
+Previous HEAD position was c92bf66 Sine of Our Times 0.2.0: give it a voice and the drone says it [package]
+HEAD is now at 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
 ==> Building the test host
-HEAD is now at 656a778 A plugin can use the vintage set; stepped controls up to 24 positions; auto-test.sh knows Sine of Our Times [skip ci]
+Previous HEAD position was 656a778 A plugin can use the vintage set; stepped controls up to 24 positions; auto-test.sh knows Sine of Our Times [skip ci]
+HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
 -- Configuring juceaide
 -- Building juceaide
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (0.4s)
+-- Configuring done (0.5s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-HEAD is now at c92bf66 Sine of Our Times 0.2.0: give it a voice and the drone says it [package]
+HEAD is now at 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
 ==> Building the unit tests
 -- Version: 0.2.0
 -- CMake version: 4.5.1
@@ -40,77 +41,32 @@ HEAD is now at c92bf66 Sine of Our Times 0.2.0: give it a voice and the drone sa
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/95] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
-[2/59] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
-[3/59] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp.o
-[4/59] Linking CXX static library libCapsulePage.a
-[5/59] Building CXX object CMakeFiles/Tests.dir/tests/DebugEvents.cpp.o
-[6/59] Building CXX object CMakeFiles/Tests.dir/tests/Clock.cpp.o
-[7/59] Building CXX object CMakeFiles/Tests.dir/tests/Catch2Main.cpp.o
-[8/59] Building CXX object CMakeFiles/Tests.dir/tests/Resets.cpp.o
-[9/59] Building CXX object CMakeFiles/Tests.dir/tests/DeckClock.cpp.o
-[10/59] Building CXX object CMakeFiles/Tests.dir/tests/PageFiles.cpp.o
-[11/59] Building CXX object CMakeFiles/Tests.dir/tests/MidiThreads.cpp.o
-[12/59] Building CXX object CMakeFiles/Tests.dir/tests/ArchitectureDocs.cpp.o
-[13/59] Building CXX object CMakeFiles/Tests.dir/tests/EditorBurst.cpp.o
-[14/59] Building CXX object CMakeFiles/Tests.dir/tests/PluginBasics.cpp.o
-[15/59] Building CXX object CMakeFiles/Tests.dir/source/engine/DebugLog.cpp.o
-[16/59] Building CXX object CMakeFiles/Tests.dir/tests/MidiMap.cpp.o
-[17/59] Building CXX object CMakeFiles/Tests.dir/tests/MidiLearn.cpp.o
-[18/59] Building CXX object CMakeFiles/Tests.dir/tests/PluginFoundation.cpp.o
-[19/59] Building CXX object CMakeFiles/Tests.dir/modules/melatonin_inspector/melatonin_inspector.cpp.o
-[20/59] Building CXX object CMakeFiles/Tests.dir/tests/StateAndLatency.cpp.o
-[21/59] Building CXX object CMakeFiles/Tests.dir/tests/Library.cpp.o
-[22/59] Building CXX object CMakeFiles/Tests.dir/source/capsules/sine-of-our-times/tests/SineOfOurTimes.cpp.o
-[23/59] Building CXX object CMakeFiles/Tests.dir/tests/StateData.cpp.o
-[24/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
-[25/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_2.c.o
-[26/59] Building CXX object CMakeFiles/Tests.dir/tests/WebParameterSync.cpp.o
-[27/59] Building CXX object CMakeFiles/Tests.dir/tests/TypedValues.cpp.o
-[28/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_3.c.o
-[29/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_1.c.o
-[30/59] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
-[31/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
-[32/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
-[33/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_core/juce_core_zlib.c.o
-[34/59] Building CXX object CMakeFiles/Tests.dir/source/PluginProcessor.cpp.o
-[35/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_libpng.c.o
-[36/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
-[37/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_lunasvg.c.o
-[38/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
-[39/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
-[40/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
-[41/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
-[42/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_events/juce_events.mm.o
-[43/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_1.c.o
-[44/59] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_2.c.o
-[45/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
-[46/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
-[47/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
-[48/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
-[49/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
-[50/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
-[51/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
-[52/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
-[53/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_core/juce_core.mm.o
-[54/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_dsp/juce_dsp.mm.o
-[55/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
-[56/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
-[57/59] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics.mm.o
-[58/59] Linking CXX executable Tests
+[1/45] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
+[2/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
+[3/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp.o
+[4/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp.o
+[5/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp.o
+[6/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp.o
+[7/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp.o
+[8/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp.o
+[9/14] Linking CXX static library libCapsulePage.a
+[10/14] Building CXX object CMakeFiles/Tests.dir/tests/PageFiles.cpp.o
+[11/14] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
+[12/14] Building CXX object CMakeFiles/Tests.dir/source/PluginProcessor.cpp.o
+[13/14] Linking CXX executable Tests
 ==> Unit tests
-Randomness seeded to: 1262974183
+Randomness seeded to: 2448626622
 ===============================================================================
 All tests passed (203869 assertions in 182 test cases)
 
 Filters: [.write-controls-doc] [.write-controls-doc]
-Randomness seeded to: 2274935020
+Randomness seeded to: 447140191
 ===============================================================================
 All tests passed (2 assertions in 1 test case)
 
 ==> docs/CONTROLS.md is up to date
 ==> Building and installing the plugin
-==> Building c92bf66 Sine of Our Times 0.2.0: give it a voice and the drone says it [package]
+==> Building 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
 -- Version: 0.2.0
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
@@ -132,74 +88,19 @@ All tests passed (2 assertions in 1 test case)
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.7s)
+-- Configuring done (1.8s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_3.c.o
-[2/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_2.c.o
-[3/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
-[4/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_1.c.o
-[5/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libpng.c.o
-[6/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
-[7/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core_zlib.c.o
-[8/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_lunasvg.c.o
-[9/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
-[10/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
-[11/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
-[12/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_events/juce_events.mm.o
-[13/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
-[14/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
-[15/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
-[16/61] Building CXX object CMakeFiles/Pamplejuce.dir/source/engine/DebugLog.cpp.o
-[17/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
-[18/61] Building CXX object CMakeFiles/Pamplejuce.dir/modules/melatonin_inspector/melatonin_inspector.cpp.o
-[19/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_1.c.o
-[20/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
-[21/61] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_2.c.o
-[22/61] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
-[23/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
-[24/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
-[25/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
-[26/61] Building VST3 manifest helper for Pamplejuce
+[1/7] Building VST3 manifest helper for Pamplejuce
 -- Configuring done (0.1s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/local/vst3_helpers/Pamplejuce
-[1/2] Building CXX object CMakeFiles/vst3_helper.dir~/src/sine-of-our-times-auto/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
-[2/2] Linking CXX executable vst3_helper
-[27/61] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginProcessor.cpp.o
-[28/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
-[29/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
-[30/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core.mm.o
-[31/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
-[32/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_dsp/juce_dsp.mm.o
-[33/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
-[34/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
-[35/61] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics.mm.o
-[36/61] Linking CXX static library "Pamplejuce_artefacts/Release/libSine of Our Times_SharedCode.a"
-[37/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[38/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[39/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[40/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[41/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[42/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[43/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[44/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[45/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[46/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[47/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[48/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[49/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[50/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[51/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[52/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[53/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[54/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[55/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[56/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[57/61] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[58/61] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[59/61] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Sine of Our Times.component/Contents/MacOS/Sine of Our Times"
+ninja: no work to do.
+[2/7] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[3/7] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginProcessor.cpp.o
+[4/7] Linking CXX static library "Pamplejuce_artefacts/Release/libSine of Our Times_SharedCode.a"
+[5/7] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Sine of Our Times.component/Contents/MacOS/Sine of Our Times"
 ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: code has no resources but signature indicates they must be present
 -- Replacing invalid signature with ad-hoc signature
 ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: replacing existing signature
@@ -214,15 +115,12 @@ All tests passed (2 assertions in 1 test case)
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Resources/AppIcon.icns
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Info.plist
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/PkgInfo
-[60/61] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/MacOS/Sine of Our Times"
+[6/7] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/MacOS/Sine of Our Times"
 ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: code has no resources but signature indicates they must be present
 -- Replacing invalid signature with ad-hoc signature
 ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: replacing existing signature
 removing moduleinfo.json
 creating ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/Resources/moduleinfo.json
-~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: a sealed resource is missing or invalid
--- Replacing invalid signature with ad-hoc signature
-~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: replacing existing signature
 -- Destination ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3 exists, overwriting
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents
@@ -243,8 +141,8 @@ creating ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/
 ==> Building the test host
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-==> Playing Sine of Our Times, installed 24 Dec 15:57, 1 script(s) of its own
-Sine of Our Times 0.2.0, AudioUnit, 24 Dec 2026 3:57:49pm
+==> Playing Sine of Our Times, installed 24 Dec 18:20, 1 script(s) of its own
+Sine of Our Times 0.2.0, AudioUnit, 24 Dec 2026 6:20:12pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -293,89 +191,28 @@ PASS  What the grid is patched to comes back with the project
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
 -- INTEL IPP FOUND at ~/src/sine-of-our-times-auto/Builds/package/_deps/ipp_include-src
--- Configuring done (1.9s)
+-- Configuring done (2.0s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/package
 [0/2] Re-checking globbed directories...
-[1/113] Building VST3 manifest helper for Pamplejuce
+[1/48] Building VST3 manifest helper for Pamplejuce
 -- Configuring done (0.0s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/package/vst3_helpers/Pamplejuce
-[1/2] Building CXX object CMakeFiles/vst3_helper.dir~/src/sine-of-our-times-auto/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
-[2/2] Linking CXX executable vst3_helper
-[2/113] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
-[3/77] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
-[4/77] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp.o
-[5/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
-[6/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_2.c.o
-[7/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_3.c.o
-[8/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_1.c.o
-[9/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libpng.c.o
-[10/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
-[11/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core_zlib.c.o
-[12/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
-[13/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_lunasvg.c.o
-[14/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
-[15/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
-[16/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_events/juce_events.mm.o
-[17/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
-[18/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
-[19/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
-[20/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
-[21/77] Building CXX object CMakeFiles/Pamplejuce.dir/source/engine/DebugLog.cpp.o
-[22/77] Building CXX object CMakeFiles/Pamplejuce.dir/modules/melatonin_inspector/melatonin_inspector.cpp.o
-[23/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_1.c.o
-[24/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
-[25/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
-[26/77] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_2.c.o
-[27/77] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
-[28/77] Linking CXX static library libCapsulePage.a
-[29/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
-[30/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
-[31/77] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginProcessor.cpp.o
-[32/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
-[33/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
-[34/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core.mm.o
-[35/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_dsp/juce_dsp.mm.o
-[36/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
-[37/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
-[38/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
-[39/77] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics.mm.o
-[40/77] Linking CXX static library "Pamplejuce_artefacts/Release/libSine of Our Times_SharedCode.a"
-[41/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[42/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[43/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[44/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[45/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[46/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[47/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[48/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[49/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[50/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[51/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[52/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[53/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[54/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[55/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[56/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[57/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[58/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[59/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[60/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[61/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[62/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[63/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[64/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[65/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[66/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[67/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[68/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[69/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[70/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[71/77] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[72/77] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[73/77] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[74/77] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Sine of Our Times.component/Contents/MacOS/Sine of Our Times"
+ninja: no work to do.
+[2/48] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
+[3/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp.o
+[4/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp.o
+[5/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp.o
+[6/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp.o
+[7/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp.o
+[8/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
+[9/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp.o
+[10/17] Linking CXX static library libCapsulePage.a
+[11/17] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[12/17] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginProcessor.cpp.o
+[13/17] Linking CXX static library "Pamplejuce_artefacts/Release/libSine of Our Times_SharedCode.a"
+[14/17] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Sine of Our Times.component/Contents/MacOS/Sine of Our Times"
 ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: code object is not signed at all
 -- Replacing invalid signature with ad-hoc signature
 ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: replacing existing signature
@@ -390,16 +227,12 @@ PASS  What the grid is patched to comes back with the project
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Resources/AppIcon.icns
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Info.plist
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/PkgInfo
-[75/77] Linking CXX executable "Pamplejuce_artefacts/Release/Standalone/Sine of Our Times.app/Contents/MacOS/Sine of Our Times"
-[76/77] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/MacOS/Sine of Our Times"
+[15/17] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/MacOS/Sine of Our Times"
 ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: code object is not signed at all
 -- Replacing invalid signature with ad-hoc signature
 ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: replacing existing signature
 removing moduleinfo.json
 creating ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/Resources/moduleinfo.json
-~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: a sealed resource is missing or invalid
--- Replacing invalid signature with ad-hoc signature
-~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: replacing existing signature
 -- Destination ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3 exists, overwriting
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents
@@ -412,8 +245,9 @@ creating ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Releas
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/Resources/moduleinfo.json
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/Info.plist
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/PkgInfo
+[16/17] Linking CXX executable "Pamplejuce_artefacts/Release/Standalone/Sine of Our Times.app/Contents/MacOS/Sine of Our Times"
 Builds/package/zip/AU/Sine of Our Times.component: replacing existing signature
 Builds/package/zip/VST3/Sine of Our Times.vst3: replacing existing signature
 Builds/package/zip/Standalone/Sine of Our Times.app: replacing existing signature
-PACKAGED: ~/Desktop/Sine of Our Times-0.2.0-macOS.zip, 240M, 73078a4a8d3690fb7a648174419b1ad52d695e58663976fc3f892e97583dc133
-==> ALL PASSED: c92bf66 Sine of Our Times 0.2.0: give it a voice and the drone says it [package]
+PACKAGED: ~/Desktop/Sine of Our Times-0.2.0-macOS.zip, 241M, 655194df296d30899210155121d57c52cde8762d754e35e5c1cf833875a5e159
+==> ALL PASSED: 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
