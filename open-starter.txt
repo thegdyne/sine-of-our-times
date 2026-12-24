@@ -1,5 +1,5 @@
-==> open-starter a60cb33, 24 Dec 18:17
-HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
+==> open-starter 144be85, 24 Dec 18:33
+HEAD is now at 144be85 roll-out.sh: a release's version everywhere it is; weight.sh and auto-test.sh find the desktop over ssh [skip ci]
 ==> Building the library's unit tests
 -- Version: 0.2.0
 -- CMake version: 4.5.1
@@ -22,14 +22,14 @@ HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.6s)
+-- Configuring done (1.8s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/open-starter-next-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/2] Linking CXX executable Tests
+ninja: no work to do.
 ==> Unit tests
-Randomness seeded to: 279493955
+Randomness seeded to: 2165148050
 ===============================================================================
 All tests passed (608591 assertions in 171 test cases)
 
-==> ALL PASSED: a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
+==> ALL PASSED: 144be85 roll-out.sh: a release's version everywhere it is; weight.sh and auto-test.sh find the desktop over ssh [skip ci]
