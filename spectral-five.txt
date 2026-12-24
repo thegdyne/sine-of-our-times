@@ -1,7 +1,8 @@
-==> spectral-five 189dc58, 24 Dec 15:59
-HEAD is now at 189dc58 Play tests: how loud it is meant to get [package]
+==> spectral-five 6fdff03, 24 Dec 18:24
+Previous HEAD position was 189dc58 Play tests: how loud it is meant to get [package]
+HEAD is now at 6fdff03 0.2.1: Light on Linux [package]
 ==> Building the test host
-HEAD is now at 656a778 A plugin can use the vintage set; stepped controls up to 24 positions; auto-test.sh knows Sine of Our Times [skip ci]
+HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
 -- Configuring juceaide
 -- Building juceaide
 -- Exporting juceaide
@@ -12,48 +13,9 @@ HEAD is now at 656a778 A plugin can use the vintage set; stepped controls up to 
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-HEAD is now at 189dc58 Play tests: how loud it is meant to get [package]
+HEAD is now at 6fdff03 0.2.1: Light on Linux [package]
 ==> Building the unit tests
--- Version: 0.2.0
--- CMake version: 4.5.1
--- CMAKE_BUILD_TYPE: Release
--- Compiler: AppleClang 21.0.0.21000401
--- System: Darwin arm64
--- Generator: Ninja
--- CPM: Adding package Catch2@3.8.1 (v3.8.1)
--- Configuring juceaide
--- Building juceaide
--- Exporting juceaide
--- Testing juceaide
--- Finished setting up juceaide
--- Building CLAP with CLAP_CXX_STANDARD=17
--- CLAP version: 1.2.7
--- Creating CLAP Pamplejuce_CLAP from Pamplejuce
--- Setting Misbehaviour handler level to 'Ignore'
--- Setting Checking handler level to 'Minimal'
--- Setting event resolution to 0 samples (no sample-accurate automation)
--- Setting "Always split block" to OFF
--- Setting "Use JUCE parameter ranges" to OFF
--- Copy After Build
--- Configuring done (1.8s)
--- Generating done (0.2s)
--- Build files have been written to: ~/src/spectral-five-auto/Builds/local
-[0/2] Re-checking globbed directories...
-ninja: no work to do.
-==> Unit tests
-Randomness seeded to: 2558786431
-===============================================================================
-All tests passed (139925 assertions in 120 test cases)
-
-Filters: [.write-controls-doc] [.write-controls-doc]
-Randomness seeded to: 2508840111
-===============================================================================
-All tests passed (2 assertions in 1 test case)
-
-==> docs/CONTROLS.md is up to date
-==> Building and installing the plugin
-==> Building 189dc58 Play tests: how loud it is meant to get [package]
--- Version: 0.2.0
+-- Version: 0.2.1
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
 -- Compiler: AppleClang 21.0.0.21000401
@@ -78,42 +40,73 @@ All tests passed (2 assertions in 1 test case)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/spectral-five-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/2] Building VST3 manifest helper for Pamplejuce
--- Configuring done (0.0s)
--- Generating done (0.0s)
--- Build files have been written to: ~/src/spectral-five-auto/Builds/local/vst3_helpers/Pamplejuce
-ninja: no work to do.
-==> Installed ~/Library/Audio/Plug-Ins/Components/Spectral Five.component
-==> Installed ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3
-==> Running auval aumf Spc5 Rmlb (try 1)
-==> PASS. Quit and reopen your DAW to load the new build.
-==> Play tests
-==> Building the test host
-[0/2] Re-checking globbed directories...
-ninja: no work to do.
-==> Playing Spectral Five, installed 23 Dec 18:50, 1 script(s) of its own
-Spectral Five 0.2.0, AudioUnit, 24 Dec 2026 3:59:49pm
-      Every plugin: opens, and drums come through
-PASS  Every plugin: opens, and drums come through
-      Every plugin: any sample rate and block size
-PASS  Every plugin: any sample rate and block size
-      Every plugin: play, stop, cycle, jump, tempo, meter
-PASS  Every plugin: play, stop, cycle, jump, tempo, meter
-      Every plugin: each control, end to end
-PASS  Every plugin: each control, end to end
-      Every plugin: controls thrown about at once
-PASS  Every plugin: controls thrown about at once
-      Every plugin: a project saved and opened again
-PASS  Every plugin: a project saved and opened again
-        note: switches not saved, fine if they are only presses: Freeze
-      Every plugin: a project loaded while it is playing
-PASS  Every plugin: a project loaded while it is playing
-        note: turned off: nothing; the project is 1 KB
+[1/96] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData39.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData40.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData41.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData42.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData43.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData44.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData45.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
+[2/54] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp.o
+[3/54] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp.o
+[4/54] Building CXX object CMakeFiles/Tests.dir/tests/PageFiles.cpp.o
+[5/54] Building CXX object CMakeFiles/Tests.dir/tests/Catch2Main.cpp.o
+[6/54] Building CXX object CMakeFiles/Tests.dir/tests/ArchitectureDocs.cpp.o
+[7/54] Building CXX object CMakeFiles/Tests.dir/tests/MidiThreads.cpp.o
+[8/54] Building CXX object CMakeFiles/Tests.dir/tests/PluginBasics.cpp.o
+[9/54] Building CXX object CMakeFiles/Tests.dir/tests/StateAndLatency.cpp.o
+[10/54] Building CXX object CMakeFiles/Tests.dir/tests/PluginFoundation.cpp.o
+[11/54] Building CXX object CMakeFiles/Tests.dir/tests/EditorBurst.cpp.o
+[12/54] Building CXX object CMakeFiles/Tests.dir/tests/MidiMap.cpp.o
+[13/54] Building CXX object CMakeFiles/Tests.dir/tests/MidiLearn.cpp.o
+[14/54] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
+[15/54] Linking CXX static library libCapsulePage.a
+[16/54] Building CXX object CMakeFiles/Tests.dir/source/capsules/spectral-five/tests/SpectralFive.cpp.o
+[17/54] Building CXX object CMakeFiles/Tests.dir/modules/melatonin_inspector/melatonin_inspector.cpp.o
+[18/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[19/54] Building CXX object CMakeFiles/Tests.dir/tests/Library.cpp.o
+[20/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_2.c.o
+[21/54] Building CXX object CMakeFiles/Tests.dir/tests/TypedValues.cpp.o
+[22/54] Building CXX object CMakeFiles/Tests.dir/tests/WebParameterSync.cpp.o
+[23/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_1.c.o
+[24/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_3.c.o
+[25/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[26/54] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
+[27/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[28/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_core/juce_core_zlib.c.o
+[29/54] Building CXX object CMakeFiles/Tests.dir/source/PluginProcessor.cpp.o
+[30/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_libpng.c.o
+[31/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[32/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_lunasvg.c.o
+[33/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_events/juce_events.mm.o
+[34/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[35/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[36/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[37/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
+[38/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_1.c.o
+[39/54] Building C object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_2.c.o
+[40/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[41/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
+[42/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
+[43/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[44/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[45/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
+[46/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
+[47/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[48/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_core/juce_core.mm.o
+[49/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_dsp/juce_dsp.mm.o
+[50/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
+[51/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[52/54] Building CXX object CMakeFiles/Tests.dir/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[53/54] Linking CXX executable Tests
+==> Unit tests
+Randomness seeded to: 1338307251
+===============================================================================
+All tests passed (139925 assertions in 120 test cases)
 
-7 passed, 0 failed
-==> ALL PASSED
-==> Making the release zip
--- Version: 0.2.0
+Filters: [.write-controls-doc] [.write-controls-doc]
+Randomness seeded to: 2465443942
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+==> docs/CONTROLS.md is up to date
+==> Building and installing the plugin
+==> Building 6fdff03 0.2.1: Light on Linux [package]
+-- Version: 0.2.1
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
 -- Compiler: AppleClang 21.0.0.21000401
@@ -134,18 +127,137 @@ PASS  Every plugin: a project loaded while it is playing
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- INTEL IPP FOUND at ~/src/spectral-five-auto/Builds/package/_deps/ipp_include-src
--- Configuring done (1.9s)
+-- Configuring done (1.7s)
 -- Generating done (0.2s)
--- Build files have been written to: ~/src/spectral-five-auto/Builds/package
+-- Build files have been written to: ~/src/spectral-five-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/2] Building VST3 manifest helper for Pamplejuce
--- Configuring done (0.0s)
+[1/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_2.c.o
+[2/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_3.c.o
+[3/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[4/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_1.c.o
+[5/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libpng.c.o
+[6/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[7/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core_zlib.c.o
+[8/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[9/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_lunasvg.c.o
+[10/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[11/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[12/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_events/juce_events.mm.o
+[13/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
+[14/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[15/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[16/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
+[17/60] Building CXX object CMakeFiles/Pamplejuce.dir/modules/melatonin_inspector/melatonin_inspector.cpp.o
+[18/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_1.c.o
+[19/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
+[20/60] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_2.c.o
+[21/60] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[22/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[23/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[24/60] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginProcessor.cpp.o
+[25/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[26/60] Building VST3 manifest helper for Pamplejuce
+-- Configuring done (0.1s)
 -- Generating done (0.0s)
--- Build files have been written to: ~/src/spectral-five-auto/Builds/package/vst3_helpers/Pamplejuce
+-- Build files have been written to: ~/src/spectral-five-auto/Builds/local/vst3_helpers/Pamplejuce
+[1/2] Building CXX object CMakeFiles/vst3_helper.dir~/src/spectral-five-auto/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
+[2/2] Linking CXX executable vst3_helper
+[27/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
+[28/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
+[29/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core.mm.o
+[30/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_dsp/juce_dsp.mm.o
+[31/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
+[32/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
+[33/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[34/60] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[35/60] Linking CXX static library "Pamplejuce_artefacts/Release/libSpectral Five_SharedCode.a"
+[36/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[37/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[38/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[39/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[40/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[41/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[42/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[43/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[44/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[45/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[46/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[47/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[48/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
+[49/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[50/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[51/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
+[52/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[53/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
+[54/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
+[55/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
+[56/60] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
+[57/60] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
+[58/60] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Spectral Five.component/Contents/MacOS/Spectral Five"
+~/src/spectral-five-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Spectral Five.component: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+~/src/spectral-five-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Spectral Five.component: replacing existing signature
+-- Destination ~/Library/Audio/Plug-Ins/Components/Spectral Five.component exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents/MacOS/Spectral Five
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Spectral Five.component/Contents/PkgInfo
+[59/60] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Spectral Five.vst3/Contents/MacOS/Spectral Five"
+~/src/spectral-five-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Spectral Five.vst3: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+~/src/spectral-five-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Spectral Five.vst3: replacing existing signature
+removing moduleinfo.json
+creating ~/src/spectral-five-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Spectral Five.vst3/Contents/Resources/moduleinfo.json
+~/src/spectral-five-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Spectral Five.vst3: a sealed resource is missing or invalid
+-- Replacing invalid signature with ad-hoc signature
+~/src/spectral-five-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Spectral Five.vst3: replacing existing signature
+-- Destination ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3 exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/MacOS/Spectral Five
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/Resources/moduleinfo.json
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3/Contents/PkgInfo
+==> Installed ~/Library/Audio/Plug-Ins/Components/Spectral Five.component
+==> Installed ~/Library/Audio/Plug-Ins/VST3/Spectral Five.vst3
+==> Running auval aumf Spc5 Rmlb (try 1)
+==> PASS. Quit and reopen your DAW to load the new build.
+==> Play tests
+==> Building the test host
+[0/2] Re-checking globbed directories...
 ninja: no work to do.
-Builds/package/zip/AU/Spectral Five.component: replacing existing signature
-Builds/package/zip/VST3/Spectral Five.vst3: replacing existing signature
-Builds/package/zip/Standalone/Spectral Five.app: replacing existing signature
-PACKAGED: ~/Desktop/Spectral Five-0.2.0-macOS.zip, 145M, affce19a35806162b325e1f0f1ef49760e851a9e3e443785a1ba701e3fc1767e
-==> ALL PASSED: 189dc58 Play tests: how loud it is meant to get [package]
+==> Playing Spectral Five, installed 24 Dec 18:26, 1 script(s) of its own
+Spectral Five 0.2.1, AudioUnit, 24 Dec 2026 6:26:42pm
+      Every plugin: opens, and drums come through
+PASS  Every plugin: opens, and drums come through
+      Every plugin: any sample rate and block size
+PASS  Every plugin: any sample rate and block size
+      Every plugin: play, stop, cycle, jump, tempo, meter
+PASS  Every plugin: play, stop, cycle, jump, tempo, meter
+      Every plugin: each control, end to end
+PASS  Every plugin: each control, end to end
+      Every plugin: controls thrown about at once
+PASS  Every plugin: controls thrown about at once
+      Every plugin: a project saved and opened again
+PASS  Every plugin: a project saved and opened again
+        note: switches not saved, fine if they are only presses: Freeze
+      Every plugin: a project loaded while it is playing
+PASS  Every plugin: a project loaded while it is playing
+        note: turned off: nothing; the project is 1 KB
+
+7 passed, 0 failed
+==> ALL PASSED
+==> Making the release zip
+error: scripts/install-mac.sh has another version
+==> FAILED: the release zip
