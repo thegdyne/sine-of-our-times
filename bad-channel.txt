@@ -1,5 +1,5 @@
-==> bad-channel a93fdc2, 24 Dec 18:21
-HEAD is now at a93fdc2 0.1.1: Light on Linux [package]
+==> bad-channel f98a219, 24 Dec 18:40
+HEAD is now at f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
 ==> Building the test host
 HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
 -- Configuring juceaide
@@ -7,12 +7,12 @@ HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (0.5s)
+-- Configuring done (0.4s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-HEAD is now at a93fdc2 0.1.1: Light on Linux [package]
+HEAD is now at f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
 ==> Building the unit tests
 -- Version: 0.1.1
 -- CMake version: 4.5.1
@@ -35,24 +35,24 @@ HEAD is now at a93fdc2 0.1.1: Light on Linux [package]
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (2.2s)
+-- Configuring done (1.7s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/bad-channel-auto/Builds/local
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
 ==> Unit tests
-Randomness seeded to: 2427318909
+Randomness seeded to: 2250092490
 ===============================================================================
 All tests passed (145039 assertions in 98 test cases)
 
 Filters: [.write-controls-doc] [.write-controls-doc]
-Randomness seeded to: 3332142061
+Randomness seeded to: 948570634
 ===============================================================================
 All tests passed (2 assertions in 1 test case)
 
 ==> docs/CONTROLS.md is up to date
 ==> Building and installing the plugin
-==> Building a93fdc2 0.1.1: Light on Linux [package]
+==> Building f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
 -- Version: 0.1.1
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
@@ -74,12 +74,12 @@ All tests passed (2 assertions in 1 test case)
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (3.0s)
+-- Configuring done (1.6s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/bad-channel-auto/Builds/local
 [0/2] Re-checking globbed directories...
 [1/2] Building VST3 manifest helper for Pamplejuce
--- Configuring done (0.1s)
+-- Configuring done (0.0s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/bad-channel-auto/Builds/local/vst3_helpers/Pamplejuce
 ninja: no work to do.
@@ -91,8 +91,8 @@ ninja: no work to do.
 ==> Building the test host
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-==> Playing Bad Channel, installed 24 Dec 18:20, 0 script(s) of its own
-Bad Channel 0.1.1, AudioUnit, 24 Dec 2026 6:21:47pm
+==> Playing Bad Channel, installed 24 Dec 18:36, 1 script(s) of its own
+Bad Channel 0.1.1, AudioUnit, 24 Dec 2026 6:40:46pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -104,14 +104,48 @@ PASS  Every plugin: each control, end to end
       Every plugin: controls thrown about at once
 PASS  Every plugin: controls thrown about at once
       Every plugin: a project saved and opened again
-FAIL  Every plugin: a project saved and opened again
-        not as saved: Degrade Preset (Old Tape came back as Minimal)
+PASS  Every plugin: a project saved and opened again
         note: switches not saved, fine if they are only presses: 4-Track Reset, 8-Bus Reset
       Every plugin: a project loaded while it is playing
 PASS  Every plugin: a project loaded while it is playing
         note: turned off: Tape, 8-Bus EQ In; the project is 1 KB
 
-6 passed, 1 failed
-==> Playing what failed again, at normal speed, for the log
-==> Send this: ~/Desktop/bad-channel-play-tests-20261224-182147.zip
-==> FAILED: play tests
+7 passed, 0 failed
+==> ALL PASSED
+==> Making the release zip
+-- Version: 0.1.1
+-- CMake version: 4.5.1
+-- CMAKE_BUILD_TYPE: Release
+-- Compiler: AppleClang 21.0.0.21000401
+-- System: Darwin arm64
+-- Generator: Ninja
+-- CPM: Adding package Catch2@3.8.1 (v3.8.1)
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- Building CLAP with CLAP_CXX_STANDARD=17
+-- CLAP version: 1.2.7
+-- Creating CLAP Pamplejuce_CLAP from Pamplejuce
+-- Setting Misbehaviour handler level to 'Ignore'
+-- Setting Checking handler level to 'Minimal'
+-- Setting event resolution to 0 samples (no sample-accurate automation)
+-- Setting "Always split block" to OFF
+-- Setting "Use JUCE parameter ranges" to OFF
+-- Copy After Build
+-- INTEL IPP FOUND at ~/src/bad-channel-auto/Builds/package/_deps/ipp_include-src
+-- Configuring done (1.9s)
+-- Generating done (0.2s)
+-- Build files have been written to: ~/src/bad-channel-auto/Builds/package
+[0/2] Re-checking globbed directories...
+[1/2] Building VST3 manifest helper for Pamplejuce
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: ~/src/bad-channel-auto/Builds/package/vst3_helpers/Pamplejuce
+ninja: no work to do.
+Builds/package/zip/AU/Bad Channel.component: replacing existing signature
+Builds/package/zip/VST3/Bad Channel.vst3: replacing existing signature
+Builds/package/zip/Standalone/Bad Channel.app: replacing existing signature
+PACKAGED: ~/Desktop/Bad Channel-0.1.1-macOS.zip,  96M, 457bc1be09a532d4c3ca5181ec0a3a7bc554754b80ab619718ef6296f0c3d8d5
+==> ALL PASSED: f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
