@@ -4,7 +4,10 @@
 #
 #   scripts/weight.sh                      the release build
 #   BUILD=build-linux scripts/weight.sh    the dev build, when it has a Standalone
-#   PANEL_LIMIT=60 SOUND_LIMIT=30 are the limits, in percent
+#   PANEL_LIMIT=60 SOUND_LIMIT=30 are the limits, in percent of a core at its full speed
+#
+# A processor with little to do runs slower, and the same work is then a bigger part of its time. So each
+# thread's time is counted at the speed its core was going, against the fastest that core goes.
 #
 # Over the limit is a fault to fix, not a limit to raise: a panel that takes a core takes it from the music.
 # Leave its window in view and don't touch it: covered up, the panel isn't drawn.
@@ -18,27 +21,72 @@ APP="${APP:-${BUILD:-build-linux-release}/Pamplejuce_artefacts/Release/Standalon
 APP_PID=$!
 trap 'kill "$APP_PID" 2>/dev/null || true' EXIT
 
-# Processor time so far, in clock ticks, of the app and everything it started: "panel sound".
-ticks() {
-    ps -eo pid=,ppid= | awk -v root="$APP_PID" '
-        { parent[$1] = $2 }
-        END { for (p in parent) { q = p; while (q in parent && q != root) q = parent[q]; if (q == root) print p } }' |
-    while read -r pid; do
-        [ -r "/proc/$pid/stat" ] && sed -E 's/^[0-9]+ \((.*)\) /\1\t/' "/proc/$pid/stat" 2>/dev/null || true
-    done | awk -F'\t' '{ split($2, f, " "); if ($1 ~ /^WebKit/) panel += f[12] + f[13]; else sound += f[12] + f[13] } END { print panel + 0, sound + 0 }'
-}
+python3 - "$APP_PID" "$PRODUCT_NAME" "${PANEL_LIMIT:-60}" "${SOUND_LIMIT:-30}" <<'PY'
+import glob, os, sys, time
+root, name, panel_limit, sound_limit = int(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+TICK = os.sysconf("SC_CLK_TCK")
 
-SECONDS_MEASURED=8
-sleep 8
-kill -0 "$APP_PID" 2>/dev/null || { echo "error: it closed by itself" >&2; exit 1; }
-read -r PANEL_0 SOUND_0 < <(ticks)
-sleep "$SECONDS_MEASURED"
-read -r PANEL_1 SOUND_1 < <(ticks)
-[ "$PANEL_1" -gt 0 ] || { echo "error: no panel was running" >&2; exit 1; }
-PER=$(( $(getconf CLK_TCK) * SECONDS_MEASURED ))
-PANEL=$(( (PANEL_1 - PANEL_0) * 100 / PER ))
-SOUND=$(( (SOUND_1 - SOUND_0) * 100 / PER ))
-PANEL_LIMIT="${PANEL_LIMIT:-60}" SOUND_LIMIT="${SOUND_LIMIT:-30}"
-echo "$PRODUCT_NAME: panel ${PANEL}% of a core (limit ${PANEL_LIMIT}), sound ${SOUND}% (limit ${SOUND_LIMIT})"
-if [ "$PANEL" -gt "$PANEL_LIMIT" ] || [ "$SOUND" -gt "$SOUND_LIMIT" ]; then echo "TOO HEAVY"; exit 1; fi
-echo "light enough"
+def read(path):
+    try:
+        with open(path) as f:
+            return f.read()
+    except OSError:
+        return ""
+
+def family():
+    parents = {}
+    for path in glob.glob("/proc/[0-9]*/stat"):
+        text = read(path)
+        if text:
+            parents[int(text.split(" ", 1)[0])] = int(text.rsplit(")", 1)[1].split()[1])
+    found, more = set(), {root}
+    while more:
+        found |= more
+        more = {p for p, up in parents.items() if up in found} - found
+    return found
+
+def threads(pids):
+    out = {}
+    for pid in pids:
+        process = read(f"/proc/{pid}/comm").strip()
+        for path in glob.glob(f"/proc/{pid}/task/[0-9]*/stat"):
+            text = read(path)
+            if text:
+                f = text.rsplit(")", 1)[1].split()
+                out[path] = (process, text[text.index("(") + 1:text.rindex(")")], int(f[11]) + int(f[12]), int(f[36]))
+    return out
+
+def speed(core):   # of its fastest: 1 when the machine doesn't say
+    at = f"/sys/devices/system/cpu/cpu{core}/cpufreq/"
+    now, most = read(at + "scaling_cur_freq"), read(at + "cpuinfo_max_freq")
+    return min(1.0, int(now) / int(most)) if now.strip() and most.strip() else 1.0
+
+time.sleep(8)
+if not read(f"/proc/{root}/stat") or ") Z " in read(f"/proc/{root}/stat"):
+    sys.exit("error: it closed by itself")
+pids, used, plain = family(), {}, 0
+last, start = threads(pids), time.time()
+while time.time() - start < 8:
+    time.sleep(0.2)
+    now, speeds = threads(pids), {}
+    for path, (process, thread, ticks, core) in now.items():
+        spent = ticks - last[path][2] if path in last else 0
+        if spent > 0:
+            speeds.setdefault(core, speed(core))
+            used[(process, thread)] = used.get((process, thread), 0) + spent * speeds[core]
+            plain += spent
+    last = now
+scale = 100 / TICK / (time.time() - start)
+panel = round(scale * sum(v for (process, _), v in used.items() if process.startswith("WebKit")))
+sound = round(scale * sum(v for (process, _), v in used.items() if not process.startswith("WebKit")))
+if not any(process.startswith("WebKit") for process, _ in used):
+    sys.exit("error: no panel was running")
+print(f"{name}: panel {panel}% of a core (limit {panel_limit}), sound {sound}% (limit {sound_limit})")
+top = sorted(used.items(), key=lambda x: -x[1])[:6]
+print("  most of it: " + ", ".join(f"{process} / {thread} {v * scale:.0f}%" for (process, thread), v in top if v * scale >= 1))
+print(f"  the cores were going at {100 * sum(used.values()) / max(1, plain):.0f}% of full speed")
+if panel > panel_limit or sound > sound_limit:
+    print("TOO HEAVY")
+    sys.exit(1)
+print("light enough")
+PY
