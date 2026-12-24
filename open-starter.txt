@@ -1,6 +1,6 @@
-==> open-starter 099dfba, 24 Dec 18:37
-Previous HEAD position was 144be85 roll-out.sh: a release's version everywhere it is; weight.sh and auto-test.sh find the desktop over ssh [skip ci]
-HEAD is now at 099dfba auto-test.sh: one at a time on a machine [skip ci]
+==> open-starter bbc7165, 24 Dec 19:12
+Previous HEAD position was 099dfba auto-test.sh: one at a time on a machine [skip ci]
+HEAD is now at bbc7165 Panels that draw all the time are light on Linux too, and the rules for a light panel
 ==> Building the library's unit tests
 -- Version: 0.2.0
 -- CMake version: 4.5.1
@@ -23,15 +23,15 @@ HEAD is now at 099dfba auto-test.sh: one at a time on a machine [skip ci]
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.7s)
+-- Configuring done (1.6s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/open-starter-next-auto/Builds/local
 [0/2] Re-checking globbed directories...
 [1/3] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
 [2/3] Linking CXX executable Tests
 ==> Unit tests
-Randomness seeded to: 2292469786
+Randomness seeded to: 2044710267
 ===============================================================================
 All tests passed (608591 assertions in 171 test cases)
 
-==> ALL PASSED: 099dfba auto-test.sh: one at a time on a machine [skip ci]
+==> ALL PASSED: bbc7165 Panels that draw all the time are light on Linux too, and the rules for a light panel
