@@ -103,26 +103,68 @@ window.Lab = (() => {
   // size) and headers ("inline": a section's name and its buttons on one line; a plate with the class float-label
   // floats that line over its controls, and a header with the class fixed-buttons keeps its buttons at the right).
   const look = {};
+  // Each part's pictures are one tall strip of frames, up to 16,000 pixels. Only the frame showing is ever on the page, drawn
+  // once at the size it is seen at: moving the whole strip behind a hole made every turn of a knob cost as much as drawing
+  // all of it, which WebKitGTK (the Linux builds) can't keep up with.
+  const strips = {}, drawn = new Set();
+  function stripOf(file) {
+    return strips[file] ??= new Promise(done => {
+      let tries = 0;
+      const img = new Image();
+      img.onload = () => done(img);
+      // From the web, one now and then doesn't arrive: it is asked for again, three times.
+      img.onerror = () => { if (tries++ < 3) setTimeout(() => { img.src = here + file + "?again=" + tries; }, 400 * tries); };
+      img.src = here + file;
+    });
+  }
+  let resizing = 0;
+  window.addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => drawn.forEach(draw => draw()), 120); });
   function picture(el, kind, height, width) {
     if (look[kind] && pictures[look[kind]]) kind = look[kind];
     const { file, frames, part: [x, y, w, h], round } = pictures[kind];
-    const tileH = height / h;
-    const box = make(round ? "strip round" : "strip"), img = document.createElement("img");
+    const box = make(round ? "strip round" : "strip"), canvas = document.createElement("canvas"), g = canvas.getContext("2d");
     box.style.height = height + "px";
     box.style.width = width ? width + "px" : "100%";
-    box.style.setProperty("--tile", tileH + "px");
-    img.src = here + file; img.alt = ""; img.draggable = false;
-    img.style.width = (100 / w) + "%"; img.style.height = (tileH * frames) + "px";
-    img.style.marginLeft = (-100 * x / w) + "%"; img.style.marginTop = (-y * height / h) + "px";
-    box.appendChild(img);
+    box.appendChild(canvas);
     el.replaceChildren(box);
-    let shown = 0;
+    let shown = 0, img = null;
+    const draw = () => {
+      if (!img) return;
+      const seen = box.getBoundingClientRect(), dots = window.devicePixelRatio || 1, tile = img.naturalHeight / frames;
+      if (!seen.width) return;
+      const across = Math.max(1, Math.round(seen.width * dots)), down = Math.max(1, Math.round(seen.height * dots));
+      if (canvas.width !== across || canvas.height !== down) { canvas.width = across; canvas.height = down; }
+      else g.clearRect(0, 0, across, down);
+      g.imageSmoothingQuality = "high";
+      g.drawImage(img, x * img.naturalWidth, (shown + y) * tile, w * img.naturalWidth, h * tile, 0, 0, across, down);
+    };
+    drawn.add(draw);
+    // Once it is on the page, and again when the panel has been scaled to its window.
+    stripOf(file).then(it => { img = it; draw(); requestAnimationFrame(() => requestAnimationFrame(draw)); });
     return n => {
       const frame = Math.round(unit01(n) * (frames - 1));
       if (frame === shown) return;
       shown = frame;
-      img.style.transform = `translateY(${-frame * tileH}px)`;
+      draw();
     };
+  }
+
+  // What moves by itself (meters, lit slots, screens) is drawn through inTurn(el, draw). On Linux, JUCE's web view has no
+  // graphics card behind it, and repaints everything between the first moving thing and the last: a panel with something
+  // moving in every corner was painted whole, shadows and all, for each frame. So there, one section (.pane, .plate, .well
+  // or the header) is drawn a frame, each in its turn, and only what it shows by then. Elsewhere it draws straight away.
+  const takesTurns = /Linux/.test(navigator.userAgent), waiting = new Map();
+  let turning = false;
+  function nextTurn() {
+    const [first] = waiting.keys(), section = first?.closest(".pane, .plate, .well, .panel-header");
+    for (const [el, draw] of [...waiting]) if (el === first || (section && section.contains(el))) { waiting.delete(el); draw(); }
+    turning = waiting.size > 0;
+    if (turning) requestAnimationFrame(nextTurn);
+  }
+  function inTurn(el, draw) {
+    if (!takesTurns) return draw();
+    waiting.set(el, draw);   // one already waiting keeps its place, with the newer drawing
+    if (!turning) { turning = true; requestAnimationFrame(nextTurn); }
   }
 
   // Calls move(event, the event it began with) while the pointer is down, wherever it goes.
@@ -531,25 +573,30 @@ window.Lab = (() => {
   function meter(el, channels = 2, clip = null) {
     el.classList.add("meter");
     el.innerHTML = "<div><i></i></div>".repeat(channels);
-    const bars = [...el.querySelectorAll("i")], level = bars.map(() => 0);
-    let clipUntil = 0, last = performance.now();
+    const bars = [...el.querySelectorAll("i")], level = bars.map(() => 0), shown = bars.map(() => "");
+    let clipUntil = 0, last = 0, running = false;
+    // Runs only while there is something to show, and touches the page only when that has changed.
     const draw = now => {
-      const fall = Math.pow(10, -(now - last) / 1000 * 30 / 20);
+      const fall = Math.pow(10, -Math.max(0, now - last) / 1000 * 30 / 20);
       last = now;
-      bars.forEach((bar, i) => {
-        const db = level[i] > 0.001 ? 20 * Math.log10(level[i]) : -60;
-        bar.style.transform = `scaleX(${unit01((db + 60) / 60).toFixed(3)})`;
-        bar.classList.toggle("hot", db > -6);
-        level[i] *= fall;
-      });
+      const next = level.map(v => v > 0.001 ? unit01((20 * Math.log10(v) + 60) / 60).toFixed(2) : "0");
+      if (next.some((v, i) => v !== shown[i])) inTurn(el, () => bars.forEach((bar, i) => {
+        shown[i] = next[i];
+        bar.style.transform = `scaleX(${next[i]})`;
+        bar.classList.toggle("hot", next[i] > 0.9);
+      }));
+      level.forEach((v, i) => { level[i] = v * fall; });
       if (clip) clip.classList.toggle("on", now < clipUntil);
-      requestAnimationFrame(draw);
+      running = now < clipUntil || next.some(v => v !== "0");
+      if (running) requestAnimationFrame(draw);
     };
-    requestAnimationFrame(draw);
-    return peaks => peaks.forEach((peak, i) => {
-      level[i] = Math.max(level[i], peak);
-      if (peak >= 1) clipUntil = performance.now() + 1500;
-    });
+    return peaks => {
+      peaks.forEach((peak, i) => {
+        level[i] = Math.max(level[i], peak);
+        if (peak >= 1) clipUntil = performance.now() + 1500;
+      });
+      if (!running) { running = true; last = performance.now(); requestAnimationFrame(draw); }
+    };
   }
 
   // Scales a panel to fill the window, less a margin across and down.
@@ -823,5 +870,5 @@ window.Lab = (() => {
     root.toggle("lab-readable", !!look.readable);
     root.toggle("lab-large", look.readable === "large");
     root.toggle("lab-inline-headers", look.headers === "inline");
-  }, ccSwitch, presets, check, control, controls, picture, key, knob, amount, plainKnob, fader, crossfader, slides, slider, fine, pill, button, fineButton, choice, capacitor, lorenz, reading, meter, fit, moved, movedFader, waveBox, resets, withMods, input, output, showMoved };
+  }, ccSwitch, presets, check, control, controls, picture, inTurn, key, knob, amount, plainKnob, fader, crossfader, slides, slider, fine, pill, button, fineButton, choice, capacitor, lorenz, reading, meter, fit, moved, movedFader, waveBox, resets, withMods, input, output, showMoved };
 })();
