@@ -151,21 +151,28 @@ window.Lab = (() => {
 
   // What moves by itself (meters, lit slots, screens) is drawn through inTurn(el, draw). On Linux, JUCE's web view has no
   // graphics card behind it, and repaints everything between the first moving thing and the last: a panel with something
-  // moving in every corner was painted whole, shadows and all, for each frame. So there, one section (.pane, .plate, .well
-  // or the header) is drawn a frame, each in its turn, and the screen (a canvas in .display) has every other one. draw()
-  // returns false when nothing had changed, and the next section has the turn. Elsewhere it is drawn straight away.
+  // moving in every corner was painted whole, shadows and all, for each frame. So there it draws about 30 times a second,
+  // the screen (a canvas in .display) one time and two sections (.pane, .plate, .well, the header) the next, each in its
+  // turn. draw() returns false when nothing had changed, and the next section has the turn. Elsewhere it is drawn straight away.
   // Such a page has the class lab-light, which also takes the widest shadows off (lab.css). scripts/weight.sh measures it.
   const takesTurns = /Linux/.test(navigator.userAgent), waiting = new Map();
   let turning = false, screenLast = false;
   document.documentElement.classList.toggle("lab-light", takesTurns);
-  function nextTurn() {
+  let lastTurn = 0;
+  function nextTurn(now) {
+    if (now - lastTurn < 28) return requestAnimationFrame(nextTurn);
+    lastTurn = now;
     const isScreen = el => el.matches(".display canvas"), take = el => { const draw = waiting.get(el); waiting.delete(el); return draw() !== false; };
-    for (let drew = false; waiting.size && !drew;) {
-      const all = [...waiting.keys()], screen = all.find(isScreen), rest = all.filter(el => !isScreen(el));
-      if (screen && (!screenLast || !rest.length)) { screenLast = true; drew = take(screen); continue; }
+    const screen = [...waiting.keys()].find(isScreen);
+    if (screen && !screenLast) { screenLast = true; take(screen); }
+    else {
       screenLast = false;
-      const section = rest[0].closest(".pane, .plate, .well, .panel-header") ?? rest[0];
-      drew = rest.filter(el => section.contains(el)).map(take).some(Boolean);
+      for (let left = 2; left > 0;) {
+        const rest = [...waiting.keys()].filter(el => !isScreen(el));
+        if (!rest.length) break;
+        const section = rest[0].closest(".pane, .plate, .well, .panel-header") ?? rest[0];
+        if (rest.filter(el => section.contains(el)).map(take).some(Boolean)) left--;
+      }
     }
     turning = waiting.size > 0;
     if (turning) requestAnimationFrame(nextTurn);
@@ -176,23 +183,43 @@ window.Lab = (() => {
     if (!turning) { turning = true; requestAnimationFrame(nextTurn); }
   }
 
-  // Draws an element's one background picture once, at the size it is seen at, on Linux: stretched to fit by the
-  // stylesheet, it is stretched again each time anything over it moves.
+  // On Linux, a pane's background drawn once at the size it is seen at: its picture, which was stretched to fit again each
+  // time anything over it moved, and the soft shadows of the parts on it that move (.v-lively), which were blurred again.
   function still(el) {
+    if (!takesTurns) return;
     const style = getComputedStyle(el), file = style.backgroundImage.match(/^url\("([^"]+)"\)$/)?.[1], wide = parseFloat(style.backgroundSize);
-    if (!takesTurns || !file || !wide) return;
-    const [left, top] = style.backgroundPosition.split(" ").map(parseFloat), canvas = document.createElement("canvas"), img = new Image();
+    const [left, top] = style.backgroundPosition.split(" ").map(parseFloat), canvas = document.createElement("canvas");
     canvas.className = "still";
-    const draw = () => {
+    const draw = img => {
       const seen = el.getBoundingClientRect(), dots = window.devicePixelRatio || 1;
       if (!seen.width) return;
       canvas.width = Math.round(seen.width * dots);
       canvas.height = Math.round(seen.height * dots);
       const g = canvas.getContext("2d"), by = canvas.width / el.offsetWidth;
       g.imageSmoothingQuality = "high";
-      g.drawImage(img, left * by, top * by, wide * by, wide * by * img.naturalHeight / img.naturalWidth);
+      if (img) g.drawImage(img, left * by, top * by, wide * by, wide * by * img.naturalHeight / img.naturalWidth);
+      for (const part of el.querySelectorAll(".v-lively")) {
+        const at = part.getBoundingClientRect(), box = [(at.left - seen.left) * dots + 1, (at.top - seen.top) * dots + 1, at.width * dots - 2, at.height * dots - 2];
+        for (const [x, y, blur, dark] of [[0, 1, 2, 0.55], [4, 7, 12, 0.42]]) {
+          Object.assign(g, { shadowOffsetX: x * by, shadowOffsetY: y * by, shadowBlur: blur * by, shadowColor: `rgba(0,0,0,${dark})` });
+          g.beginPath();
+          g.roundRect(...box, part.matches(".v-square") ? 6 * by : box[2] / 2);
+          g.fill();
+        }
+      }
     };
-    img.onload = () => { el.style.zIndex = 0; el.prepend(canvas); draw(); el.style.backgroundImage = "none"; drawn.add(draw); requestAnimationFrame(() => requestAnimationFrame(draw)); };
+    const begin = img => {
+      el.style.zIndex = 0;
+      el.prepend(canvas);
+      if (img) el.style.backgroundImage = "none";
+      const again = () => draw(img);
+      again();
+      drawn.add(again);
+      requestAnimationFrame(() => requestAnimationFrame(again));
+    };
+    if (!file || !wide) return begin(null);
+    const img = new Image();
+    img.onload = () => begin(img);
     img.src = file;
   }
 
@@ -608,7 +635,7 @@ window.Lab = (() => {
     const draw = now => {
       const fall = Math.pow(10, -Math.max(0, now - last) / 1000 * 30 / 20);
       last = now;
-      const next = level.map(v => v > 0.001 ? unit01((20 * Math.log10(v) + 60) / 60).toFixed(2) : "0");
+      const next = level.map(v => v > 0.001 ? (Math.round(40 * unit01((20 * Math.log10(v) + 60) / 60)) / 40).toFixed(3) : "0.000");
       if (next.some((v, i) => v !== shown[i])) inTurn(el, () => bars.forEach((bar, i) => {
         shown[i] = next[i];
         bar.style.transform = `scaleX(${next[i]})`;
@@ -616,7 +643,7 @@ window.Lab = (() => {
       }));
       level.forEach((v, i) => { level[i] = v * fall; });
       if (clip) clip.classList.toggle("on", now < clipUntil);
-      running = now < clipUntil || next.some(v => v !== "0");
+      running = now < clipUntil || next.some(v => v !== "0.000");
       if (running) requestAnimationFrame(draw);
     };
     return peaks => {
@@ -640,8 +667,8 @@ window.Lab = (() => {
 
   // The standard every panel is held to, checked on the page as it is shown (Lab.check(panel)): on screen, no
   // writing smaller than minText pixels (at the size the panel is shown, after Lab.fit), no writing cut off or
-  // touching other writing, nothing moving when a control shows its value, nothing spilling out of its section, and
-  // every button, key and knob with a tooltip. With ?check in the address it runs by itself, outlines
+  // touching other writing, nothing moving when a control shows its value, nothing spilling out of its section, 
+  // no filter over a big part of the panel (it slows all of it), and every button, key and knob with a tooltip. With ?check in the address it runs by itself, outlines
   // what fails in red and says how many; Lab.check() returns the list either way.
   function check(panel = document.querySelector(".panel"), { minText = 10, show = /[?&]check\b/.test(location.search) } = {}) {
     if (!panel) return [];
@@ -667,6 +694,19 @@ window.Lab = (() => {
       if (own && lh && lh < parseFloat(cs.fontSize) * 0.95 && (clips(cs) || clips(getComputedStyle(el.parentElement))))
         note(el, "writing taller than its line, so its top or bottom is cut");
       else if (cs.overflow !== "visible" && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) note(el, "writing cut off by its box");
+    }
+    // Heavy: a filter (a drop-shadow, a blur) is worked out over all of its element whenever anything on it changes, so one on
+    // something big slows the whole panel. The corner screws' shadow did, on Linux. Use box-shadow, or put it on the small parts.
+    const whole = panel.getBoundingClientRect(), all = whole.width * whole.height;
+    for (const el of [panel, ...panel.querySelectorAll("*")]) {
+      if (!seen(el) && el !== panel) continue;
+      const box = el.getBoundingClientRect();
+      if (box.width * box.height < 0.1 * all) continue;
+      for (const part of [null, "::before", "::after"]) {
+        const cs = getComputedStyle(el, part);
+        if ((part && cs.content === "none") || (cs.filter === "none" && (cs.backdropFilter ?? "none") === "none")) continue;
+        note(el, `a filter over a big part of the panel${part ? " (its " + part + ")" : ""}: it slows everything on it`);
+      }
     }
     // Labels on top of each other: two control or key labels in a section that touch.
     for (const box of panel.querySelectorAll(".plate, .well")) {

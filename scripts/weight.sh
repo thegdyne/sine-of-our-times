@@ -4,8 +4,9 @@
 #
 #   scripts/weight.sh                      the release build
 #   BUILD=build-linux scripts/weight.sh    the dev build, when it has a Standalone
-#   PANEL_LIMIT=70 SOUND_LIMIT=30 are the limits, in percent
+#   PANEL_LIMIT=60 SOUND_LIMIT=30 are the limits, in percent
 #
+# Over the limit is a fault to fix, not a limit to raise: a panel that takes a core takes it from the music.
 # Leave its window in view and don't touch it: covered up, the panel isn't drawn.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -37,7 +38,7 @@ read -r PANEL_1 SOUND_1 < <(ticks)
 PER=$(( $(getconf CLK_TCK) * SECONDS_MEASURED ))
 PANEL=$(( (PANEL_1 - PANEL_0) * 100 / PER ))
 SOUND=$(( (SOUND_1 - SOUND_0) * 100 / PER ))
-PANEL_LIMIT="${PANEL_LIMIT:-70}" SOUND_LIMIT="${SOUND_LIMIT:-30}"
+PANEL_LIMIT="${PANEL_LIMIT:-60}" SOUND_LIMIT="${SOUND_LIMIT:-30}"
 echo "$PRODUCT_NAME: panel ${PANEL}% of a core (limit ${PANEL_LIMIT}), sound ${SOUND}% (limit ${SOUND_LIMIT})"
 if [ "$PANEL" -gt "$PANEL_LIMIT" ] || [ "$SOUND" -gt "$SOUND_LIMIT" ]; then echo "TOO HEAVY"; exit 1; fi
 echo "light enough"
