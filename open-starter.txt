@@ -1,6 +1,6 @@
-==> open-starter bbc7165, 24 Dec 19:12
-Previous HEAD position was 099dfba auto-test.sh: one at a time on a machine [skip ci]
-HEAD is now at bbc7165 Panels that draw all the time are light on Linux too, and the rules for a light panel
+==> open-starter c2ef4c7, 24 Dec 20:28
+Previous HEAD position was bbc7165 Panels that draw all the time are light on Linux too, and the rules for a light panel
+HEAD is now at c2ef4c7 A page can take its turns faster on Linux: data-turn, for one that passes weight.sh with it. Live values every frame
 ==> Building the library's unit tests
 -- Version: 0.2.0
 -- CMake version: 4.5.1
@@ -24,14 +24,15 @@ HEAD is now at bbc7165 Panels that draw all the time are light on Linux too, and
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
 -- Configuring done (1.6s)
--- Generating done (0.2s)
+-- Generating done (0.1s)
 -- Build files have been written to: ~/src/open-starter-next-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/3] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
-[2/3] Linking CXX executable Tests
+[1/4] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
+[2/4] Building CXX object CMakeFiles/Tests.dir/source/PluginProcessor.cpp.o
+[3/4] Linking CXX executable Tests
 ==> Unit tests
-Randomness seeded to: 2044710267
+Randomness seeded to: 343158145
 ===============================================================================
 All tests passed (608591 assertions in 171 test cases)
 
-==> ALL PASSED: bbc7165 Panels that draw all the time are light on Linux too, and the rules for a light panel
+==> ALL PASSED: c2ef4c7 A page can take its turns faster on Linux: data-turn, for one that passes weight.sh with it. Live values every frame
