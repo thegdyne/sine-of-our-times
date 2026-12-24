@@ -5,7 +5,7 @@ anything that moves in it move almost any control. It plays by itself. Give it a
 
 ![The Sine of Our Times panel](docs/images/panel.jpg)
 
-For macOS (AU, VST3 and a standalone app). Free and open source.
+For macOS (AU, VST3 and a standalone app) and Linux (VST3 and a standalone app). Free and open source.
 
 ## Install
 
@@ -21,7 +21,18 @@ It installs the AU and the VST3 for you only, with no password. Logic uses the A
 can use the VST3. The plugin isn't signed by Apple. If you download the zip with a browser instead,
 macOS will block it until you clear that.
 
-### Linux and Windows
+### Linux (x86_64, glibc 2.38 or newer: Ubuntu 24.04, Mint 22, Fedora 40)
+
+From the [latest release](https://github.com/thegdyne/sine-of-our-times/releases/latest):
+
+- **Ubuntu and Mint:** install the `.deb`, which has the standalone app and the VST3:
+  `sudo apt install ./sine-of-our-times_0.2.0_amd64.deb`. In the app, the microphone starts muted: Options, Audio/MIDI Settings, untick
+  Mute audio input. Use headphones, or it will feed back.
+- **Other systems, for Bitwig and the like:** unpack the VST3 into `~/.vst3`:
+  `mkdir -p ~/.vst3 && tar -xzf sine-of-our-times-0.2.0-vst3-linux.tar.gz -C ~/.vst3`.
+  The window needs WebKitGTK 4.1 (`webkit2gtk4.1` on Fedora).
+
+### Windows
 
 Not yet.
 
@@ -102,6 +113,7 @@ It is a JUCE plugin made from [Open Starter](https://github.com/thegdyne/open-st
 
 - macOS: `scripts/build-local.sh` builds and installs the AU and the VST3, and validates the AU.
   `scripts/package-mac.sh` makes the release zip.
+- Linux: [docs/LINUX.md](docs/LINUX.md), or `scripts/release.sh` for the `.deb` and the tarball.
 - Tests: `scripts/auto-test.sh` tests every push to `sine-of-our-times-next` on your own Mac: the unit tests, then the plugin played
   in a test host.
 - How the code works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
