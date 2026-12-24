@@ -69,9 +69,9 @@ window.Vintage = (() => {
     const show = () => {
       const set = state.getNormalisedValue(), to = Math.max(0, Math.min(1, now ?? set)), far = Math.abs(to - set) > 0.004;
       const across = Math.round(slot.getBoundingClientRect().width * (window.devicePixelRatio || 1));
-      if (!across) return;
-      const at = across + (far ? " " + set.toFixed(3) + " " + to.toFixed(3) : "");
-      if (at === was) return;
+      if (!across) return false;
+      const at = across + (far ? " " + set.toFixed(3) + " " + Math.round(to * 250) : "");
+      if (at === was) return false;
       was = at;
       if (slot.width !== across) slot.width = slot.height = across;
       g.setTransform(across / 2.4, 0, 0, across / 2.4, across / 2, across / 2);
@@ -257,6 +257,7 @@ window.Vintage = (() => {
       return part.el;
     });
     pane.prepend(...made);
+    Lab.still(pane);
   }
 
   return { face, dial, knob, button, slide, rocker, toggle, matrix, pins, meter, neon, eye, valve, screws };

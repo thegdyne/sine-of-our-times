@@ -143,7 +143,7 @@ window.Lab = (() => {
     stripOf(file).then(it => { img = it; draw(); requestAnimationFrame(() => requestAnimationFrame(draw)); });
     return n => {
       const frame = Math.round(unit01(n) * (frames - 1));
-      if (frame === shown) return;
+      if (frame === shown) return false;
       shown = frame;
       draw();
     };
@@ -152,12 +152,21 @@ window.Lab = (() => {
   // What moves by itself (meters, lit slots, screens) is drawn through inTurn(el, draw). On Linux, JUCE's web view has no
   // graphics card behind it, and repaints everything between the first moving thing and the last: a panel with something
   // moving in every corner was painted whole, shadows and all, for each frame. So there, one section (.pane, .plate, .well
-  // or the header) is drawn a frame, each in its turn, and only what it shows by then. Elsewhere it draws straight away.
+  // or the header) is drawn a frame, each in its turn, and the screen (a canvas in .display) has every other one. draw()
+  // returns false when nothing had changed, and the next section has the turn. Elsewhere it is drawn straight away.
+  // Such a page has the class lab-light, which also takes the widest shadows off (lab.css). scripts/weight.sh measures it.
   const takesTurns = /Linux/.test(navigator.userAgent), waiting = new Map();
-  let turning = false;
+  let turning = false, screenLast = false;
+  document.documentElement.classList.toggle("lab-light", takesTurns);
   function nextTurn() {
-    const [first] = waiting.keys(), section = first?.closest(".pane, .plate, .well, .panel-header");
-    for (const [el, draw] of [...waiting]) if (el === first || (section && section.contains(el))) { waiting.delete(el); draw(); }
+    const isScreen = el => el.matches(".display canvas"), take = el => { const draw = waiting.get(el); waiting.delete(el); return draw() !== false; };
+    for (let drew = false; waiting.size && !drew;) {
+      const all = [...waiting.keys()], screen = all.find(isScreen), rest = all.filter(el => !isScreen(el));
+      if (screen && (!screenLast || !rest.length)) { screenLast = true; drew = take(screen); continue; }
+      screenLast = false;
+      const section = rest[0].closest(".pane, .plate, .well, .panel-header") ?? rest[0];
+      drew = rest.filter(el => section.contains(el)).map(take).some(Boolean);
+    }
     turning = waiting.size > 0;
     if (turning) requestAnimationFrame(nextTurn);
   }
@@ -165,6 +174,26 @@ window.Lab = (() => {
     if (!takesTurns) return draw();
     waiting.set(el, draw);   // one already waiting keeps its place, with the newer drawing
     if (!turning) { turning = true; requestAnimationFrame(nextTurn); }
+  }
+
+  // Draws an element's one background picture once, at the size it is seen at, on Linux: stretched to fit by the
+  // stylesheet, it is stretched again each time anything over it moves.
+  function still(el) {
+    const style = getComputedStyle(el), file = style.backgroundImage.match(/^url\("([^"]+)"\)$/)?.[1], wide = parseFloat(style.backgroundSize);
+    if (!takesTurns || !file || !wide) return;
+    const [left, top] = style.backgroundPosition.split(" ").map(parseFloat), canvas = document.createElement("canvas"), img = new Image();
+    canvas.className = "still";
+    const draw = () => {
+      const seen = el.getBoundingClientRect(), dots = window.devicePixelRatio || 1;
+      if (!seen.width) return;
+      canvas.width = Math.round(seen.width * dots);
+      canvas.height = Math.round(seen.height * dots);
+      const g = canvas.getContext("2d"), by = canvas.width / el.offsetWidth;
+      g.imageSmoothingQuality = "high";
+      g.drawImage(img, left * by, top * by, wide * by, wide * by * img.naturalHeight / img.naturalWidth);
+    };
+    img.onload = () => { el.style.zIndex = 0; el.prepend(canvas); draw(); el.style.backgroundImage = "none"; drawn.add(draw); requestAnimationFrame(() => requestAnimationFrame(draw)); };
+    img.src = file;
   }
 
   // Calls move(event, the event it began with) while the pointer is down, wherever it goes.
@@ -870,5 +899,5 @@ window.Lab = (() => {
     root.toggle("lab-readable", !!look.readable);
     root.toggle("lab-large", look.readable === "large");
     root.toggle("lab-inline-headers", look.headers === "inline");
-  }, ccSwitch, presets, check, control, controls, picture, inTurn, key, knob, amount, plainKnob, fader, crossfader, slides, slider, fine, pill, button, fineButton, choice, capacitor, lorenz, reading, meter, fit, moved, movedFader, waveBox, resets, withMods, input, output, showMoved };
+  }, ccSwitch, presets, check, control, controls, picture, inTurn, still, key, knob, amount, plainKnob, fader, crossfader, slides, slider, fine, pill, button, fineButton, choice, capacitor, lorenz, reading, meter, fit, moved, movedFader, waveBox, resets, withMods, input, output, showMoved };
 })();
