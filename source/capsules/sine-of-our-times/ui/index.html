@@ -372,13 +372,15 @@ const homes = { tube: [60, 1680, 0, 0, "The tube", "The wave in the tube, as it 
   steps: [1106, 1368, 1, 0, "Memory", "The eight steps going round. The last three, in red, set the level on the line below"],
   loud: [1410, 1680, 1, 1, "Input level", "How loud the sound coming in has been, for the last few seconds. In Logic it comes from the track picked in the window's Side Chain menu"],
   bright: [1410, 1680, 1, 2, "Input bright", "What the sound coming in is like: up for hiss and s, down for vowels and low notes"] };
+// The screen is drawn as if 1740 across and this tall, whatever it is shown at.
+const tallness = () => 2 * document.getElementById("screen").clientHeight;
 // Its box: the tube has the top, the rest a row along the bottom, where the input's two share a place.
-function boxOf(id, H = document.getElementById("screen").height) {
+function boxOf(id, H = tallness()) {
   const [left, right, low, half] = homes[id], top = H - 256;
   return !low ? [left, right, 58, H - 270] : half === 1 ? [left, right, top, H - 134] : half === 2 ? [left, right, H - 130, H - 6] : [left, right, top, H - 6];
 }
 function homeAt(e) {
-  const el = document.getElementById("screen"), box = el.getBoundingClientRect(), x = (e.clientX - box.left) / box.width * el.width, y = (e.clientY - box.top) / box.height * el.height;
+  const el = document.getElementById("screen"), box = el.getBoundingClientRect(), x = (e.clientX - box.left) / box.width * 1740, y = (e.clientY - box.top) / box.height * tallness();
   return Object.keys(homes).find(id => { const [left, right, top, bottom] = boxOf(id); return x >= left - 14 && x <= right + 14 && y >= top - 4 && y <= bottom + 4; });
 }
 const screenParts = (x, y, e) => { const on = homeAt(e); return on === "tube" && Math.abs(x - (0.0345 + 0.931 * c.place.getScaledValue())) < 0.02 ? ["Listen", "The microphone. Drag it along the tube, or turn the Listen dial. Each place hears different overtones"] : on ? homes[on].slice(4) : ["", ""]; };
@@ -422,12 +424,14 @@ glass.addEventListener("pointermove", e => { if (glass.hasPointerCapture(e.point
 
 const screen = document.getElementById("screen").getContext("2d");
 const print = (g, text, x, y, colour, size = 25, align = "left") => { g.font = `600 ${size}px "Barlow Semi Condensed", sans-serif`; g.textAlign = align; g.fillStyle = colour; g.fillText(text, x, y); };
-// As many pixels as it is shown at, doubled, so nothing on it is stretched.
-screen.canvas.height = 2 * screen.canvas.clientHeight;
 const amber = "#ffb53a", pale = "#f2ebd9", dim = "rgba(242,235,217,0.62)", cyan = "#6fcfe6", red = "#ff7a55";
 
 function drawScreen(t) {
-  const g = screen, W = 1740, H = g.canvas.height;
+  // As many pixels as it is shown at, so none are drawn that aren't seen.
+  const g = screen, W = 1740, H = tallness(), seen = g.canvas.getBoundingClientRect(), dots = window.devicePixelRatio || 1;
+  const across = Math.max(1, Math.round(seen.width * dots)), down = Math.max(1, Math.round(seen.height * dots));
+  if (g.canvas.width !== across || g.canvas.height !== down) { g.canvas.width = across; g.canvas.height = down; }
+  g.setTransform(across / W, 0, 0, down / H, 0, 0);
   g.fillStyle = "#11120e"; g.fillRect(0, 0, W, H);
   const asking = patching >= 0 ? `Row ${patching + 1}: now click what it should move` : choosing >= 0 ? `Column ${choosing + 1}: now click the display it should follow` : "", recent = asking || performance.now() - saidAt < 2200;
   if (!t) {
@@ -525,7 +529,7 @@ if (plugin) {
     const [pitch, length, ends, place, memory, step, loud, driftX, driftY, input, bright] = live.reading;
     trail.push([driftX, driftY]); if (trail.length > 70) trail.shift();
     heardLately.push([input, bright]); heardLately.shift();
-    drawScreen({ wave: live.wave, shape: live.shape, swing: live.swing, bars: live.bars, open: live.open, pitch, length, ends: Math.round(ends), place, memory: Math.round(memory), step });
+    Lab.inTurn(screen.canvas, () => drawScreen({ wave: live.wave, shape: live.shape, swing: live.swing, bars: live.bars, open: live.open, pitch, length, ends: Math.round(ends), place, memory: Math.round(memory), step }));
     meter.show(loud);
     cols.forEach((_, col) => bars[col].show(live.turned[col]));
     if (input > 0.02) quietSince = performance.now();
