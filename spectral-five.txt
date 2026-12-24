@@ -1,7 +1,7 @@
-==> spectral-five 189dc58, 24 Dec 14:18
+==> spectral-five 189dc58, 24 Dec 15:59
 HEAD is now at 189dc58 Play tests: how loud it is meant to get [package]
 ==> Building the test host
-HEAD is now at a75b589 Sketch: loads the new vintage parts, and its guide says how to use them [skip ci]
+HEAD is now at 656a778 A plugin can use the vintage set; stepped controls up to 24 positions; auto-test.sh knows Sine of Our Times [skip ci]
 -- Configuring juceaide
 -- Building juceaide
 -- Exporting juceaide
@@ -35,18 +35,18 @@ HEAD is now at 189dc58 Play tests: how loud it is meant to get [package]
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.7s)
+-- Configuring done (1.8s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/spectral-five-auto/Builds/local
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
 ==> Unit tests
-Randomness seeded to: 4183223339
+Randomness seeded to: 2558786431
 ===============================================================================
 All tests passed (139925 assertions in 120 test cases)
 
 Filters: [.write-controls-doc] [.write-controls-doc]
-Randomness seeded to: 3034178961
+Randomness seeded to: 2508840111
 ===============================================================================
 All tests passed (2 assertions in 1 test case)
 
@@ -74,7 +74,7 @@ All tests passed (2 assertions in 1 test case)
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.6s)
+-- Configuring done (1.7s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/spectral-five-auto/Builds/local
 [0/2] Re-checking globbed directories...
@@ -92,7 +92,7 @@ ninja: no work to do.
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
 ==> Playing Spectral Five, installed 23 Dec 18:50, 1 script(s) of its own
-Spectral Five 0.2.0, AudioUnit, 24 Dec 2026 2:18:25pm
+Spectral Five 0.2.0, AudioUnit, 24 Dec 2026 3:59:49pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -147,5 +147,5 @@ ninja: no work to do.
 Builds/package/zip/AU/Spectral Five.component: replacing existing signature
 Builds/package/zip/VST3/Spectral Five.vst3: replacing existing signature
 Builds/package/zip/Standalone/Spectral Five.app: replacing existing signature
-PACKAGED: ~/Desktop/Spectral Five-0.2.0-macOS.zip, 145M, 881f5aab1f5eff4a9e01fcbaa12357a33bc1a1091d53e58ea9bac4c558c24a12
+PACKAGED: ~/Desktop/Spectral Five-0.2.0-macOS.zip, 145M, affce19a35806162b325e1f0f1ef49760e851a9e3e443785a1ba701e3fc1767e
 ==> ALL PASSED: 189dc58 Play tests: how loud it is meant to get [package]
