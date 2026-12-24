@@ -1,72 +1,20 @@
-==> sine-of-our-times 2945bd5, 24 Dec 18:18
-Previous HEAD position was c92bf66 Sine of Our Times 0.2.0: give it a voice and the drone says it [package]
-HEAD is now at 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
+==> sine-of-our-times 84b65fc, 24 Dec 18:33
+Previous HEAD position was 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
+HEAD is now at 84b65fc Sine of Our Times 0.2.0: weight.sh finds the desktop over ssh [package]
 ==> Building the test host
-Previous HEAD position was 656a778 A plugin can use the vintage set; stepped controls up to 24 positions; auto-test.sh knows Sine of Our Times [skip ci]
 HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
 -- Configuring juceaide
 -- Building juceaide
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (0.5s)
+-- Configuring done (0.4s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-HEAD is now at 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
+HEAD is now at 84b65fc Sine of Our Times 0.2.0: weight.sh finds the desktop over ssh [package]
 ==> Building the unit tests
--- Version: 0.2.0
--- CMake version: 4.5.1
--- CMAKE_BUILD_TYPE: Release
--- Compiler: AppleClang 21.0.0.21000401
--- System: Darwin arm64
--- Generator: Ninja
--- CPM: Adding package Catch2@3.8.1 (v3.8.1)
--- Configuring juceaide
--- Building juceaide
--- Exporting juceaide
--- Testing juceaide
--- Finished setting up juceaide
--- Building CLAP with CLAP_CXX_STANDARD=17
--- CLAP version: 1.2.7
--- Creating CLAP Pamplejuce_CLAP from Pamplejuce
--- Setting Misbehaviour handler level to 'Ignore'
--- Setting Checking handler level to 'Minimal'
--- Setting event resolution to 0 samples (no sample-accurate automation)
--- Setting "Always split block" to OFF
--- Setting "Use JUCE parameter ranges" to OFF
--- Copy After Build
--- Configuring done (1.7s)
--- Generating done (0.2s)
--- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/local
-[0/2] Re-checking globbed directories...
-[1/45] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
-[2/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
-[3/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp.o
-[4/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp.o
-[5/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp.o
-[6/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp.o
-[7/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp.o
-[8/14] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp.o
-[9/14] Linking CXX static library libCapsulePage.a
-[10/14] Building CXX object CMakeFiles/Tests.dir/tests/PageFiles.cpp.o
-[11/14] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
-[12/14] Building CXX object CMakeFiles/Tests.dir/source/PluginProcessor.cpp.o
-[13/14] Linking CXX executable Tests
-==> Unit tests
-Randomness seeded to: 2448626622
-===============================================================================
-All tests passed (203869 assertions in 182 test cases)
-
-Filters: [.write-controls-doc] [.write-controls-doc]
-Randomness seeded to: 447140191
-===============================================================================
-All tests passed (2 assertions in 1 test case)
-
-==> docs/CONTROLS.md is up to date
-==> Building and installing the plugin
-==> Building 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
 -- Version: 0.2.0
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
@@ -92,30 +40,54 @@ All tests passed (2 assertions in 1 test case)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/7] Building VST3 manifest helper for Pamplejuce
+[1/3] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
+[2/3] Linking CXX executable Tests
+==> Unit tests
+Randomness seeded to: 4066467044
+===============================================================================
+All tests passed (203869 assertions in 182 test cases)
+
+Filters: [.write-controls-doc] [.write-controls-doc]
+Randomness seeded to: 3589254234
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+==> docs/CONTROLS.md is up to date
+==> Building and installing the plugin
+==> Building 84b65fc Sine of Our Times 0.2.0: weight.sh finds the desktop over ssh [package]
+-- Version: 0.2.0
+-- CMake version: 4.5.1
+-- CMAKE_BUILD_TYPE: Release
+-- Compiler: AppleClang 21.0.0.21000401
+-- System: Darwin arm64
+-- Generator: Ninja
+-- CPM: Adding package Catch2@3.8.1 (v3.8.1)
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- Building CLAP with CLAP_CXX_STANDARD=17
+-- CLAP version: 1.2.7
+-- Creating CLAP Pamplejuce_CLAP from Pamplejuce
+-- Setting Misbehaviour handler level to 'Ignore'
+-- Setting Checking handler level to 'Minimal'
+-- Setting event resolution to 0 samples (no sample-accurate automation)
+-- Setting "Always split block" to OFF
+-- Setting "Use JUCE parameter ranges" to OFF
+-- Copy After Build
+-- Configuring done (1.7s)
+-- Generating done (0.2s)
+-- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/local
+[0/2] Re-checking globbed directories...
+[1/6] Building VST3 manifest helper for Pamplejuce
 -- Configuring done (0.1s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/local/vst3_helpers/Pamplejuce
 ninja: no work to do.
-[2/7] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
-[3/7] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginProcessor.cpp.o
-[4/7] Linking CXX static library "Pamplejuce_artefacts/Release/libSine of Our Times_SharedCode.a"
-[5/7] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Sine of Our Times.component/Contents/MacOS/Sine of Our Times"
-~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: code has no resources but signature indicates they must be present
--- Replacing invalid signature with ad-hoc signature
-~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: replacing existing signature
--- Destination ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component exists, overwriting
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/_CodeSignature
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/_CodeSignature/CodeResources
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/MacOS
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/MacOS/Sine of Our Times
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Resources
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Resources/AppIcon.icns
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Info.plist
--- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/PkgInfo
-[6/7] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/MacOS/Sine of Our Times"
+[2/6] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[3/6] Linking CXX static library "Pamplejuce_artefacts/Release/libSine of Our Times_SharedCode.a"
+[4/6] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/MacOS/Sine of Our Times"
 ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: code has no resources but signature indicates they must be present
 -- Replacing invalid signature with ad-hoc signature
 ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: replacing existing signature
@@ -133,6 +105,21 @@ creating ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/Resources/moduleinfo.json
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/Info.plist
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/PkgInfo
+[5/6] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Sine of Our Times.component/Contents/MacOS/Sine of Our Times"
+~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: replacing existing signature
+-- Destination ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/MacOS/Sine of Our Times
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/PkgInfo
 ==> Installed ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component
 ==> Installed ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3
 ==> Running auval aumf Sine Rmlb (try 1)
@@ -141,8 +128,8 @@ creating ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/
 ==> Building the test host
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-==> Playing Sine of Our Times, installed 24 Dec 18:20, 1 script(s) of its own
-Sine of Our Times 0.2.0, AudioUnit, 24 Dec 2026 6:20:12pm
+==> Playing Sine of Our Times, installed 24 Dec 18:35, 1 script(s) of its own
+Sine of Our Times 0.2.0, AudioUnit, 24 Dec 2026 6:35:08pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -191,28 +178,18 @@ PASS  What the grid is patched to comes back with the project
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
 -- INTEL IPP FOUND at ~/src/sine-of-our-times-auto/Builds/package/_deps/ipp_include-src
--- Configuring done (2.0s)
+-- Configuring done (3.3s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/package
 [0/2] Re-checking globbed directories...
-[1/48] Building VST3 manifest helper for Pamplejuce
--- Configuring done (0.0s)
+[1/7] Building VST3 manifest helper for Pamplejuce
+-- Configuring done (0.1s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/package/vst3_helpers/Pamplejuce
 ninja: no work to do.
-[2/48] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData16.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData17.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData18.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData19.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData20.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData21.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData22.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData23.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData24.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData27.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData28.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData29.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData30.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData31.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData32.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData33.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData34.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData35.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData36.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData37.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData38.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
-[3/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp.o
-[4/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData25.cpp.o
-[5/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData26.cpp.o
-[6/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp.o
-[7/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp.o
-[8/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
-[9/17] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp.o
-[10/17] Linking CXX static library libCapsulePage.a
-[11/17] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
-[12/17] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginProcessor.cpp.o
-[13/17] Linking CXX static library "Pamplejuce_artefacts/Release/libSine of Our Times_SharedCode.a"
-[14/17] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Sine of Our Times.component/Contents/MacOS/Sine of Our Times"
+[2/7] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[3/7] Linking CXX static library "Pamplejuce_artefacts/Release/libSine of Our Times_SharedCode.a"
+[4/7] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Sine of Our Times.component/Contents/MacOS/Sine of Our Times"
 ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: code object is not signed at all
 -- Replacing invalid signature with ad-hoc signature
 ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/AU/Sine of Our Times.component: replacing existing signature
@@ -227,7 +204,7 @@ ninja: no work to do.
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Resources/AppIcon.icns
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/Info.plist
 -- Installing: ~/Library/Audio/Plug-Ins/Components/Sine of Our Times.component/Contents/PkgInfo
-[15/17] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/MacOS/Sine of Our Times"
+[5/7] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3/Contents/MacOS/Sine of Our Times"
 ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: code object is not signed at all
 -- Replacing invalid signature with ad-hoc signature
 ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Sine of Our Times.vst3: replacing existing signature
@@ -245,9 +222,9 @@ creating ~/src/sine-of-our-times-auto/Builds/package/Pamplejuce_artefacts/Releas
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/Resources/moduleinfo.json
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/Info.plist
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/Sine of Our Times.vst3/Contents/PkgInfo
-[16/17] Linking CXX executable "Pamplejuce_artefacts/Release/Standalone/Sine of Our Times.app/Contents/MacOS/Sine of Our Times"
+[6/7] Linking CXX executable "Pamplejuce_artefacts/Release/Standalone/Sine of Our Times.app/Contents/MacOS/Sine of Our Times"
 Builds/package/zip/AU/Sine of Our Times.component: replacing existing signature
 Builds/package/zip/VST3/Sine of Our Times.vst3: replacing existing signature
 Builds/package/zip/Standalone/Sine of Our Times.app: replacing existing signature
-PACKAGED: ~/Desktop/Sine of Our Times-0.2.0-macOS.zip, 241M, 655194df296d30899210155121d57c52cde8762d754e35e5c1cf833875a5e159
-==> ALL PASSED: 2945bd5 Sine of Our Times 0.2.0: light on Linux [package]
+PACKAGED: ~/Desktop/Sine of Our Times-0.2.0-macOS.zip, 240M, 6df4790eabdaa1167f8d7cf2639056fbbef9a9fc35d1b244faefe4342cf1640b
+==> ALL PASSED: 84b65fc Sine of Our Times 0.2.0: weight.sh finds the desktop over ssh [package]
