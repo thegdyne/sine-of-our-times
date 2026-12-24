@@ -127,6 +127,11 @@ Controls controlsFor (const std::string& take)
     }
     else
         FAIL ("no settings for " << take);
+    // The sketch always went through Sift: a row turned up into it by next to nothing sends this through it too.
+    const auto row = c.targets[4] == toSift ? std::size_t { 4 } : std::size_t { 1 };
+    c.targets[row] = toSift;
+    c.sends[0][row] += 1e-9;
+    c.set[toCoupling] = std::max (c.set[toCoupling], 1e-9);
     return c;
 }
 
@@ -218,6 +223,52 @@ TEST_CASE ("It plays what the sketch plays", "[capsule][sketch]")
         if (! wild)
             CHECK (late < 5e-4);
     }
+}
+
+TEST_CASE ("With Sift off the same sound comes 85 ms sooner", "[capsule]")
+{
+    // No room: it isn't the same from one moment to the next.
+    Controls direct;
+    direct.set[capsule::toSpaceLevel] = 0.0;
+    auto through = direct;
+    through.sends[0][4] = 1e-9;
+    const auto soon = playSound (direct, 3.0, bursts), late = playSound (through, 3.0, bursts);
+    auto most = 0.0, loudest = 0.0;
+    for (std::size_t i = 48000; i + Sound::size < soon.left.size(); ++i)
+    {
+        most = std::max (most, std::abs (soon.left[i] - late.left[i + Sound::size]));
+        loudest = std::max (loudest, std::abs (soon.left[i]));
+    }
+    CHECK (loudest > 0.05);
+    CHECK (most < 1e-4);
+}
+
+TEST_CASE ("Strike is heard within 10 ms, and Sift comes and goes without a click", "[capsule]")
+{
+    Rig quiet ({ { "drive", 0.0f }, { "tones_level", 0.0f }, { "strain", 0.0f }, { "place", 2.0f } });
+    quiet.play (1.0);
+    quiet.values["strike"] = 1.0f;
+    const auto struck = quiet.play (0.01);
+    CHECK (*std::max_element (struck.begin(), struck.end()) > 0.005f);
+
+    // The largest corner in the sound, against the same sound left alone.
+    const auto sharpest = [] (const std::vector<float>& x) {
+        auto most = 0.0f;
+        for (std::size_t i = 2; i < x.size(); ++i)
+            most = std::max (most, std::abs (x[i] - 2.0f * x[i - 1] + x[i - 2]));
+        return most;
+    };
+    Rig still, moved;
+    still.play (2.0);
+    moved.play (2.0);
+    const auto before = sharpest (still.play (2.0));
+    moved.values["sift"] = 1.0f;
+    const auto on = sharpest (moved.play (1.0));
+    moved.values["sift"] = 0.0f;
+    const auto off = sharpest (moved.play (1.0));
+    INFO (before << " left alone, " << on << " as it comes in, " << off << " as it goes");
+    CHECK (on < 2.0f * before);
+    CHECK (off < 2.0f * before);
 }
 
 TEST_CASE ("The host's buffer size changes nothing", "[capsule]")

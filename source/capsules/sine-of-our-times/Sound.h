@@ -76,7 +76,7 @@ struct Controls
 class Sound
 {
 public:
-    static constexpr std::size_t size = 4096;   // of Sift's frames, and how late the sound is
+    static constexpr std::size_t size = 4096;   // of Sift's frames, and how late the sound is through it
     static constexpr std::size_t points = 120, barCount = 90, wavePoints = 180;
     using Block = std::array<double, blockSize>;
 
@@ -169,6 +169,12 @@ public:
         }
         const auto beating = std::cos (phase2 - phase1);
         listen (inputLeft, inputRight, c, beating);
+        sifting = needsSift (c);
+        if (! chose)
+        {
+            chose = true;
+            sifted = sifting ? 1.0 : 0.0;
+        }
         follow (c);
         moveControls (c);
         ringTube (inputLeft, inputRight, c);
@@ -201,6 +207,22 @@ private:
     static constexpr std::size_t over = 2, lineSize = 32768, lineMask = lineSize - 1, hop = size / 4, tapCount = 47;
     using Line = std::vector<double>;
     using Mic = std::array<double, 2 * tapCount>;   // written twice over, so a run of tapCount never wraps
+
+    // Sift needs 85 ms of sound to tell low notes apart, so the sound goes round it while its dial is at 0 and nothing in
+    // the grid is turned up into it.
+    static bool needsSift (const Controls& c) noexcept
+    {
+        if (c.set[toSift] > 0.002)
+            return true;
+        if (c.set[toCoupling] <= 0.0)
+            return false;
+        for (std::size_t row = 0; row < rowCount; ++row)
+            if (c.targets[row] == toSift)
+                for (const auto& column : c.sends)
+                    if (column[row] > 0.0)
+                        return true;
+        return false;
+    }
 
     static double unit (double x) noexcept { return std::clamp (x, 0.0, 1.0); }
     // A step given at 48 kHz, for this rate.
@@ -494,12 +516,24 @@ private:
             tones += (now[toTonesLevel] - tones) * easing;
             tube += (now[toTubeLevel] - tube) * easing;
 
-            // Into Sift's frames, and out what they made of the sound `size` samples ago.
-            busLeft[i] = outLeft[busAt];
-            busRight[i] = outRight[busAt];
+            // Into Sift's frames, and out either what they made of the sound `size` samples ago or, round them, the sound
+            // now. One crosses to the other in a quarter of a second.
+            const auto nowLeft = plainLeft * tones * 0.8 + wetLeft * tube, nowRight = plainRight * tones * 0.8 + wetRight * tube;
+            sifted = std::clamp (sifted + (sifting ? 4.0 : -4.0) / rate, 0.0, 1.0);
+            if (sifted >= 1.0 || sifted <= 0.0)
+            {
+                busLeft[i] = sifted >= 1.0 ? outLeft[busAt] : nowLeft;
+                busRight[i] = sifted >= 1.0 ? outRight[busAt] : nowRight;
+            }
+            else
+            {
+                const auto late = std::sin (sifted * pi / 2.0), direct = std::cos (sifted * pi / 2.0);
+                busLeft[i] = outLeft[busAt] * late + nowLeft * direct;
+                busRight[i] = outRight[busAt] * late + nowRight * direct;
+            }
             outLeft[busAt] = outRight[busAt] = 0.0;
-            inLeft[busAt] = plainLeft * tones * 0.8 + wetLeft * tube;
-            inRight[busAt] = plainRight * tones * 0.8 + wetRight * tube;
+            inLeft[busAt] = nowLeft;
+            inRight[busAt] = nowRight;
             busAt = (busAt + 1) & (size - 1);
         }
         level += (peak - level) * ease (peak > level ? 0.04 : 0.15);
@@ -714,7 +748,8 @@ private:
     std::vector<std::size_t> reversed;
     std::array<std::size_t, barCount + 1> edges {};
     std::size_t busAt = 0, since = 0;
-    double top = 0.0, weighTo = 400.0;
+    double top = 0.0, weighTo = 400.0, sifted = 0.0;   // sifted: how much of what is heard has been through it
+    bool sifting = false, chose = false;
     Block busLeft {}, busRight {};
     std::array<rumination::Reverb, 2> rooms;
     std::array<int, 2> roomTypes { -1, -1 };

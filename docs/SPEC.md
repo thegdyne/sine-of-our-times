@@ -31,7 +31,8 @@ Name Sine of Our Times, bundle `com.ruminationlab.sineofourtimes`, codes `Sine` 
 The grid: four columns, each following one of seven sources, into five rows, each moving one of twenty controls. Coupling is how
 much of it is at work, and at None nothing moves. Columns on the same source are spread round the circle.
 
-It is 4224 samples late (Sift's 4096, and a block of 128).
+It is 128 samples late. Sift adds 4096 more (85 ms at 48 kHz) while its dial is up or the grid is turned up into it; otherwise the
+sound goes round it, crossing over in a quarter of a second.
 
 ## MIDI control
 

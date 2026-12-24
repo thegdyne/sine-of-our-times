@@ -148,7 +148,7 @@ const c = Lab.controls([
   { id: "hold",     name: "Hold",     min: 0, max: 1, def: 0.8, unit: "%", cc: 42, help: "The memory is a loop of eight steps, used by the Memory column of the grid. Fully up, the same loop repeats for ever. Turn it down and new steps get written over the old ones" },
   { id: "clock",    name: "Step by",  labels: ["Rate", "Tones", "Input"], cc: 84, help: "What moves the memory on a step. Rate: its own Rate dial. Tones: each time the tones swell. Input: each hit, note or syllable coming in" },
 
-  { id: "sift",     name: "Sift",     min: 0, max: 1, def: 0, unit: "%", cc: 28, help: "A filter that goes by loudness: turn it up and the quieter overtones drop out first. Fully up, only the strongest are left" },
+  { id: "sift",     name: "Sift",     min: 0, max: 1, def: 0, unit: "%", cc: 28, help: "A filter that goes by loudness: turn it up and the quieter overtones drop out first. Fully up, only the strongest are left. It takes 85 ms to work, so while it is up, or the grid is turned up into it, all you hear is that much later" },
   { id: "tones_level", name: "Tones", min: 0, max: 1, def: 0.35, unit: "%", cc: 51, help: "The three tones as they are, before the tube. They still drive the tube with this at 0" },
   { id: "tube_level",  name: "Tube",  min: 0, max: 1, def: 0.8, unit: "%", cc: 52, help: "The sound in the tube" },
   { id: "space_level", name: "Space", min: 0, max: 1, def: 0.3, unit: "%", cc: 53, help: "How much of the room is heard" },

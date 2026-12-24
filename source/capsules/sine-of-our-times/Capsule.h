@@ -83,7 +83,9 @@ public:
     Capsule() : Capsule (rumination::freshSeed()) {}
     explicit Capsule (std::uint32_t firstSeed) : seed (firstSeed), sound (std::make_unique<Sound>()) {}
 
-    static constexpr int latencySamples = static_cast<int> (Sound::size + blockSize);
+    // Sift adds another Sound::size while it is in use. The host isn't told: it couldn't follow that while playing, and
+    // it would make the plugin that late all the time.
+    static constexpr int latencySamples = static_cast<int> (blockSize);
     // It never stops by itself. An hour, not infinity: release builds use fast maths, where infinity isn't safe to pass on.
     static constexpr double tailSeconds = 3600.0;
     // Only presses, and Fine, aren't saved.
