@@ -99,8 +99,8 @@ public:
         auto sum = 0.0;
         for (std::size_t i = 0; i < tapCount; ++i)
         {
-            const auto x = static_cast<double> (i) - 23.0, turn = pi * x * 0.46;
-            const auto s = i == 23 ? 1.0 : std::sin (turn) / turn;
+            const auto x = static_cast<double> (i) - 23.0, angle = pi * x * 0.46;
+            const auto s = i == 23 ? 1.0 : std::sin (angle) / angle;
             taps[i] = s * (0.42 + 0.5 * std::cos (pi * x / 24.0) + 0.08 * std::cos (2.0 * pi * x / 24.0));
             sum += taps[i];
         }
