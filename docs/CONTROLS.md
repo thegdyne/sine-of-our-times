@@ -51,6 +51,7 @@ How the signal path works: [ARCHITECTURE.md](ARCHITECTURE.md). Default MIDI CCs:
 | Column 4 to Row 3 | `col4_row3` | Knob | 0 to 100 % | 0 % |
 | Column 4 to Row 4 | `col4_row4` | Knob | 0 to 100 % | 0 % |
 | Column 4 to Row 5 | `col4_row5` | Knob | 0 to 100 % | 0 % |
+| Voice | `voice_mix` | Knob | 0 to 100 % | 75 % |
 | Ends | `ends` | Steps | Open, Half, Shut | Open |
 | Step By | `clock` | Steps | Rate, Tones, Input | Rate |
 | Room | `space` | Steps | Room, Chamber, Hall, Plate, Spring, Shimmer, Space | Hall |

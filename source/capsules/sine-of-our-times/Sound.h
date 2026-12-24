@@ -5,6 +5,7 @@
 #include "../../library/rumination-lab/sound/Lorenz.h"
 #include "../../library/rumination-lab/sound/Onset.h"
 #include "../../library/rumination-lab/sound/Reverb.h"
+#include "Voice.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -16,7 +17,7 @@
 
 // The sound of Sine of Our Times, the same as the sketch's (handoff/sketch.html): three tones, through a folder, into a
 // tube of air, then Sift, a room, the volume and a ceiling, with a grid that lets any of seven things move any of twenty
-// controls. It works in blocks of 128 samples, as the sketch did; Capsule.h fills them from whatever the host sends.
+// controls. What comes in is said by the drone (Voice.h). It works in blocks of 128 samples, as the sketch did; Capsule.h fills them from whatever the host sends.
 //
 // The tube is a digital waveguide: two delay lines, one for the wave going each way, joined at the ends. It runs at twice
 // the rate, as the fold in it makes overtones. The fold is a sine, which can't get louder than its top, so nothing the
@@ -86,6 +87,7 @@ struct Controls
     int ends = 0;    // 0 Open, 1 Half, 2 Shut
     int clock = 0;   // what steps the memory: 0 Rate, 1 Tones, 2 Input
     double volumeDb = 0.0;
+    double voiceMix = 0.75;   // Voice.h
 };
 
 class Sound
@@ -154,6 +156,7 @@ public:
         for (auto& reverb : rooms)
             reverb.prepare (rate);
         onset.prepare (rate);
+        speech.prepare (rate);
 
         // The chaos starts close to a still point: let it swing out before anyone listens.
         for (int i = 0; i < 16000 + static_cast<int> (seed % 20000u); ++i)
@@ -478,6 +481,7 @@ private:
             const auto heard = 0.35 + 0.65 * std::abs (std::sin (pi * static_cast<double> (k + 1) * place));
             bellLeft[k] = heard * (k % 2 == 1 ? 0.75 : 1.0);
             bellRight[k] = heard * (k % 2 == 1 ? 1.0 : 0.75);
+            bellTakes[k] = 1.5 / Bell::gain * std::sqrt (std::max (0.0, 1.0 - keep * keep));
         }
     }
 
@@ -499,7 +503,7 @@ private:
             auto out = 0.0;
             for (std::size_t q = 2 * k; q < 2 * k + 2; ++q)
             {
-                const auto real = bellRe[q] * bellCos[q] - bellIm[q] * bellSin[q] + force;
+                const auto real = bellRe[q] * bellCos[q] - bellIm[q] * bellSin[q] + force + speech.touches * bellTakes[k];
                 bellIm[q] = bellRe[q] * bellSin[q] + bellIm[q] * bellCos[q];
                 bellRe[q] = real;
                 out += bellIm[q] * (q % 2 == 1 ? 0.45 : 1.0);
@@ -514,6 +518,8 @@ private:
     {
         const auto damp = now[toDamp];
         tuneBell (c);
+        speech.set ({ 2.0 * length / soundSpeed, length, now[toRing], damp, strain, place, c.ends, c.voiceMix });
+        const auto noteTurn = twoPi * pitch / rate;
         const auto strainTo = std::min (1.0, now[toStrain] + surge);
         const auto glide = 1.0 - std::exp (-1.0 / (0.02 * fast)), slow = 1.0 - std::exp (-1.0 / (0.05 * fast)), fade = std::exp (-1.0 / (0.0025 * fast));
         const auto nearEnd = c.ends >= 1 ? 1.0 : -1.0, farEnd = c.ends == 2 ? 1.0 : -1.0;   // a shut end sends the wave back as it is, an open one upside down
@@ -608,12 +614,21 @@ private:
             plainLeft *= gives;
             plainRight *= gives;
 
+            // The voice, on three notes that go with the tones, and the drone giving way to it.
+            const auto edge = 0.35 + 0.65 * std::min (1.0, fold * 1.5), soft = (1.0 - edge) * 0.5;
+            const auto note1 = edge * brightNote (phase1, noteTurn) + soft * std::sin (phase1);
+            const auto note2 = edge * brightNote (phase2, noteTurn) + soft * std::sin (phase2);
+            const auto note3 = edge * brightNote (phase3, noteTurn * now[toInterval]) + soft * std::sin (phase3);
+            speech.tick (in, feed, 0.2 * note1 + 0.07 * note2 + 0.15 * note3, 0.07 * note1 + 0.2 * note2 + 0.15 * note3);
+            const auto yields = 1.0 - speech.duck;
+
             tones += (now[toTonesLevel] - tones) * easing;
             tube += (now[toTubeLevel] - tube) * easing;
 
             // Into Sift's frames, and out either what they made of the sound `size` samples ago or, round them, the sound
             // now. One crosses to the other in a quarter of a second.
-            const auto nowLeft = plainLeft * tones * 0.8 + wetLeft * tube, nowRight = plainRight * tones * 0.8 + wetRight * tube;
+            const auto nowLeft = (plainLeft * tones * 0.8 + wetLeft * tube) * yields + speech.left * tube;
+            const auto nowRight = (plainRight * tones * 0.8 + wetRight * tube) * yields + speech.right * tube;
             sifted = std::clamp (sifted + (sifting ? 4.0 : -4.0) / rate, 0.0, 1.0);
             if (sifted >= 1.0 || sifted <= 0.0)
             {
@@ -827,7 +842,7 @@ private:
     // Strike's bell. blown is a hit waiting to be rung, and how hard.
     static constexpr std::size_t partialCount = Bell::ratios.size();
     std::array<double, 2 * partialCount> bellRe {}, bellIm {}, bellCos {}, bellSin {};
-    std::array<double, partialCount> bellLeft {}, bellRight {};
+    std::array<double, partialCount> bellLeft {}, bellRight {}, bellTakes {};
     double blown = 0.0, blowForce = 0.0, bellBend = 0.0, surge = 0.0, ducked = 0.0, duckTo = 0.0, bellLoud = 0.0;
     double duckIn = 0.005, duckBack = 0.99995, bellFades = 0.9998;
     int blowAt = 0, blowLong = 0;
@@ -841,6 +856,7 @@ private:
     rumination::Lorenz chaos;
     std::array<double, 3> chaosNow {};
     rumination::Onset onset;
+    Voice speech;
     double voice = 0.0, low = 0.0, hissing = 0.0, body = 0.0, middle = 0.0, usualMiddle = 0.0;
     bool knowsMiddle = false, ready = true;
     double turnedAt = 0.0, flash = 0.0, beatWas = 0.0, turn = 0.0, step = 0.4, stepShown = 0.4;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Sine of Our Times</title>
-<!-- Sine of Our Times' page, made from sketch v14 (../handoff/sketch.html): the same panel, controls and screen, linked to
+<!-- Sine of Our Times' page, made from sketch v17 (../handoff/sketch.html): the same panel, controls and screen, linked to
      the plugin. Opened in a browser there is no plugin: the panel works, with no sound (the sketch has sound). -->
 <script type="module" src="./plugin/plugin.js"></script>
 <!-- The panel parts. These addresses work from disk and in the plugin (source/ui/PageFiles.cmake). -->
@@ -154,7 +154,7 @@ const c = Lab.controls([
   { id: "space_level", name: "Space", min: 0, max: 1, def: 0.3, unit: "%", cc: 53, help: "How much of the room is heard" },
   { id: "space",    name: "Room",     labels: ["Room", "Chamber", "Hall", "Plate", "Spring", "Shimmer", "Space"], def: 2, cc: 85, help: "Which room it stands in" },
 
-  { id: "tube_input", name: "From input", min: 0, max: 1, def: 0.7, unit: "%", cc: 46, help: "How much of the sound coming in is sent through the tube. This is the way the input is heard" },
+  { id: "tube_input", name: "From input", min: 0, max: 1, def: 0.7, unit: "%", cc: 46, help: "How loud a voice, or anything else coming in, is heard. The drone gives way to it. Voice, under the meter, is what becomes of it" },
   { id: "drive",    name: "From tones",    min: 0, max: 1, def: 0.6, unit: "%", cc: 44, help: "How much of the tones is sent through the tube. At 0 only Strike and the input ring it" },
   { id: "coupling", name: "Coupling", min: 0, max: 1, def: 0.5, unit: "%", cc: 59, help: "How much of the grid is used, all of it at once. At the left nothing is modulated and every dial stays where you set it" },
   // Their names and help are written by patched(), as they depend on what the row is patched to.
@@ -171,6 +171,7 @@ const c = Lab.controls([
   { id: "web_example", name: "Example", kind: "trigger", cc: 105, help: "Sets the grid, its rows and its columns to a pattern to start from, replacing what is there. Reset takes it all back" },
   { id: "heard_reset", name: "Reset", kind: "trigger", cc: 106, help: "Puts Sift and the three levels back where they start" },
   { id: "volume",      name: "Volume", min: -60, max: 6, def: 0, unit: "dB", cc: 47, skew: 3, help: "How loud all of it is. It comes before the limiter that catches the peaks, so turning it down makes a hot sound cleaner too. All the way down is silent" },
+  { id: "voice_mix",   name: "Voice", min: 0, max: 1, def: 0.75, unit: "%", cc: 48, help: "What becomes of a voice coming in. At 0 it is heard as it came. Fully up, the drone says it, on its own notes, and every dial in Tones and Tube has a hand in how. From input is how loud" },
   { id: "fine",        name: "Fine",  kind: "toggle", cc: 99 }
 ]);
 
@@ -206,6 +207,7 @@ const bars = cols.map(() => Vintage.neon({ height: 100, help: "What this column'
 put("web", Vintage.matrix(sends, { ins: cols, outs: rows, cell: 54, size: 42, sources: bars.map(b => b.el) }), true);
 // How loud it is, and the knob for it: numbers on a skirt that turns under the mark.
 const meter = put("volume", Vintage.meter({ size: 138, help: "How loud the whole thing is. Around 0 is a good level. Well into the red it is too hot: turn Volume down" }));
+dial("volume", c.voice_mix, 92, "bar");
 put("volume", Vintage.knob(c.volume, { size: 132, kind: "amp" })).el.dataset.param = "volume";
 const surface = { Tones: "#d0ae6c", Tube: "#b4b6b8", Memory: "#7d4030", Input: "#7a4a28", Output: "#2c271f", Grid: "#d9d1bf", Overtones: "#ffb53a", Drift: "#3d93a6" };
 const call = (el, section, what, help) => { el.innerHTML = `<i style="background:${surface[section]}"></i>${section}<small>${what}</small>`; el.title = help; };
@@ -352,7 +354,8 @@ let said = "", saidAt = -1e9;
 for (const s of Object.values(c)) if (s.kind === "continuous") s.valueChangedEvent.addListener(() => { said = s.name + "  " + s.text(); saidAt = performance.now(); });
 const still = () => c.coupling.getScaledValue() < 0.005 ? "Coupling is at 0, so the grid moves nothing yet. Slide it to the right" : "";
 const idle = col => still() || (deaf(col) ? "Nothing is coming in, so this column moves nothing" : "");
-const works = Lab.working(c, { idle: { ...Object.fromEntries(sends.flatMap((column, col) => column.map(s => [s.id, () => idle(col)]))), rate: () => c.clock.getScaledValue() === 0 ? "" : "Step by is on " + c.clock.text() + ", so Rate does nothing" }, say: text => { said = text; saidAt = performance.now(); } });
+const unheard = () => silent ? "Nothing is coming in, so this does nothing yet" : "";
+const works = Lab.working(c, { idle: { voice_mix: unheard, tube_input: unheard, ...Object.fromEntries(sends.flatMap((column, col) => column.map(s => [s.id, () => idle(col)]))), rate: () => c.clock.getScaledValue() === 0 ? "" : "Step by is on " + c.clock.text() + ", so Rate does nothing" }, say: text => { said = text; saidAt = performance.now(); } });
 c.clock.valueChangedEvent.addListener(works.show);
 c.coupling.valueChangedEvent.addListener(works.show);
 patches.forEach(id => c[id].valueChangedEvent.addListener(works.show));
@@ -385,7 +388,7 @@ function showTip(el, e) {
   if (el.id === "screen") { const box = el.getBoundingClientRect(); [name, text] = screenParts((e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height, e); }
   else if (state) {
     name = state.name; text = state.help; value = state.kind === "trigger" || state.kind === "toggle" ? "" : state.text();
-    const why = state.id === "rate" || /^col\d_row/.test(state.id) ? (state.id === "rate" ? (c.clock.getScaledValue() ? "Step by is on " + c.clock.text() + ", so Rate does nothing now" : "") : idle(Number(state.id[3]) - 1)) : "";
+    const why = state.id === "voice_mix" || state.id === "tube_input" ? unheard() : state.id === "rate" || /^col\d_row/.test(state.id) ? (state.id === "rate" ? (c.clock.getScaledValue() ? "Step by is on " + c.clock.text() + ", so Rate does nothing now" : "") : idle(Number(state.id[3]) - 1)) : "";
     if (why) text = why + ". " + text;
     more = (state.kind === "continuous" ? "Double-click to reset, Shift for fine" : "") + (state.cc != null ? (state.kind === "continuous" ? ". " : "") + "CC " + state.cc : "");
   } else text = el.title || el.dataset.tip || "";

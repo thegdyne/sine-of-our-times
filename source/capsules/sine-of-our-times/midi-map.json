@@ -43,6 +43,7 @@
     {"id": "col4_row3", "name": "Column 4 to Row 3", "kind": "continuous", "cc": null},
     {"id": "col4_row4", "name": "Column 4 to Row 4", "kind": "continuous", "cc": null},
     {"id": "col4_row5", "name": "Column 4 to Row 5", "kind": "continuous", "cc": null},
+    {"id": "voice_mix", "name": "Voice", "kind": "continuous", "cc": 48},
     {"id": "ends", "name": "Ends", "kind": "choice", "cc": 81, "options": ["Open", "Half", "Shut"], "values": "pedal"},
     {"id": "clock", "name": "Step By", "kind": "choice", "cc": 84, "options": ["Rate", "Tones", "Input"], "values": "pedal"},
     {"id": "space", "name": "Room", "kind": "choice", "cc": 85, "options": ["Room", "Chamber", "Hall", "Plate", "Spring", "Shimmer", "Space"], "values": "pedal"},

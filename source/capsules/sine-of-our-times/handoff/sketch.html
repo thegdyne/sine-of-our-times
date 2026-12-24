@@ -335,7 +335,7 @@ const c = Lab.controls([
   { id: "space_level", name: "Space", min: 0, max: 1, def: 0.3, unit: "%", cc: 53, help: "How much of the room is heard" },
   { id: "space",    name: "Room",     labels: ["Room", "Chamber", "Hall", "Plate", "Spring", "Shimmer", "Space"], def: 2, cc: 85, help: "Which room it stands in" },
 
-  { id: "tube_input", name: "From input", min: 0, max: 1, def: 0.7, unit: "%", cc: 46, help: "How much of the sound coming in is sent through the tube. This is the way the input is heard" },
+  { id: "tube_input", name: "From input", min: 0, max: 1, def: 0.7, unit: "%", cc: 46, help: "How loud a voice, or anything else coming in, is heard. The drone gives way to it. Voice, under the meter, is what becomes of it" },
   { id: "drive",    name: "From tones",    min: 0, max: 1, def: 0.6, unit: "%", cc: 44, help: "How much of the tones is sent through the tube. At 0 only Strike and the input ring it" },
   { id: "coupling", name: "Coupling", min: 0, max: 1, def: 0.5, unit: "%", cc: 59, help: "How much of the grid is used, all of it at once. At the left nothing is modulated and every dial stays where you set it" },
   // Their names and help are written by patched(), as they depend on what the row is patched to.
@@ -352,6 +352,7 @@ const c = Lab.controls([
   { id: "web_example", name: "Example", kind: "trigger", cc: 105, help: "Sets the grid, its rows and its columns to a pattern to start from, replacing what is there. Reset takes it all back" },
   { id: "heard_reset", name: "Reset", kind: "trigger", cc: 106, help: "Puts Sift and the three levels back where they start" },
   { id: "volume",      name: "Volume", min: -60, max: 6, def: 0, unit: "dB", cc: 47, skew: 3, help: "How loud all of it is. It comes before the limiter that catches the peaks, so turning it down makes a hot sound cleaner too. All the way down is silent" },
+  { id: "voice_mix",   name: "Voice", min: 0, max: 1, def: 0.75, unit: "%", cc: 48, help: "What becomes of a voice coming in. At 0 it is heard as it came. Fully up, the drone says it, on its own notes, and every dial in Tones and Tube has a hand in how. From input is how loud" },
   { id: "fine",        name: "Fine",  kind: "toggle", cc: 99 }
 ]);
 </script>
@@ -396,6 +397,7 @@ const bars = cols.map(() => Vintage.neon({ height: 100, help: "What this column'
 put("web", Vintage.matrix(sends, { ins: cols, outs: rows, cell: 54, size: 42, sources: bars.map(b => b.el) }), true);
 // How loud it is, and the knob for it: numbers on a skirt that turns under the mark.
 const meter = put("volume", Vintage.meter({ size: 138, help: "How loud the whole thing is. Around 0 is a good level. Well into the red it is too hot: turn Volume down" }));
+dial("volume", c.voice_mix, 92, "bar");
 put("volume", Vintage.knob(c.volume, { size: 132, kind: "amp" })).el.dataset.param = "volume";
 const surface = { Tones: "#d0ae6c", Tube: "#b4b6b8", Memory: "#7d4030", Input: "#7a4a28", Output: "#2c271f", Grid: "#d9d1bf", Overtones: "#ffb53a", Drift: "#3d93a6" };
 const call = (el, section, what, help) => { el.innerHTML = `<i style="background:${surface[section]}"></i>${section}<small>${what}</small>`; el.title = help; };
@@ -539,7 +541,8 @@ let said = "", saidAt = -1e9;
 for (const s of Object.values(c)) if (s.kind === "continuous") s.valueChangedEvent.addListener(() => { said = s.name + "  " + s.text(); saidAt = performance.now(); });
 const still = () => c.coupling.getScaledValue() < 0.005 ? "Coupling is at 0, so the grid moves nothing yet. Slide it to the right" : "";
 const idle = col => still() || (deaf(col) ? "Nothing is coming in, so this column moves nothing" : "");
-const works = Lab.working(c, { idle: { ...Object.fromEntries(sends.flatMap((column, col) => column.map(s => [s.id, () => idle(col)]))), rate: () => c.clock.getScaledValue() === 0 ? "" : "Step by is on " + c.clock.text() + ", so Rate does nothing" }, say: text => { said = text; saidAt = performance.now(); } });
+const unheard = () => silent ? "Nothing is coming in, so this does nothing yet" : "";
+const works = Lab.working(c, { idle: { voice_mix: unheard, tube_input: unheard, ...Object.fromEntries(sends.flatMap((column, col) => column.map(s => [s.id, () => idle(col)]))), rate: () => c.clock.getScaledValue() === 0 ? "" : "Step by is on " + c.clock.text() + ", so Rate does nothing" }, say: text => { said = text; saidAt = performance.now(); } });
 c.clock.valueChangedEvent.addListener(works.show);
 c.coupling.valueChangedEvent.addListener(works.show);
 patches.forEach(id => c[id].valueChangedEvent.addListener(works.show));
@@ -572,7 +575,7 @@ function showTip(el, e) {
   if (el.id === "screen") { const box = el.getBoundingClientRect(); [name, text] = screenParts((e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height, e); }
   else if (state) {
     name = state.name; text = state.help; value = state.kind === "trigger" || state.kind === "toggle" ? "" : state.text();
-    const why = state.id === "rate" || /^col\d_row/.test(state.id) ? (state.id === "rate" ? (c.clock.getScaledValue() ? "Step by is on " + c.clock.text() + ", so Rate does nothing now" : "") : idle(Number(state.id[3]) - 1)) : "";
+    const why = state.id === "voice_mix" || state.id === "tube_input" ? unheard() : state.id === "rate" || /^col\d_row/.test(state.id) ? (state.id === "rate" ? (c.clock.getScaledValue() ? "Step by is on " + c.clock.text() + ", so Rate does nothing now" : "") : idle(Number(state.id[3]) - 1)) : "";
     if (why) text = why + ". " + text;
     more = (state.kind === "continuous" ? "Double-click to reset, Shift for fine" : "") + (state.cc != null ? (state.kind === "continuous" ? ". " : "") + "CC " + state.cc : "");
   } else text = el.title || el.dataset.tip || "";
@@ -695,6 +698,7 @@ for (const s of Object.values(c)) s.valueChangedEvent.addListener(() => { if (!p
 Lab.fit(document.getElementById("panel"), 40, 100);
 
 
+
 let quietSince = -1e9;
 Lab.sketch(c, (shown, peak) => {
   playing = true;
@@ -744,12 +748,13 @@ function setup(lab, rate) {
   return {
     lab, rate, taps, window, cos, sin, reversed, edge, rooms: [lab.reverb(), lab.reverb()], roomIn: 0, roomType: [-1, -1], roomFade: 1, room: null, roomOut: pair(), ready: true, turnAt: 0, flash: 0, ears: lab.freeze({ seconds: 1 }), bus: pair(),
     duckIn: 1 - Math.exp(-1 / (0.004 * rate)), duckBack: Math.exp(-1 / (0.45 * rate)), loudBack: Math.exp(-1 / (0.12 * rate)),
+    vox: makeVoice(rate), sifted: null,
     ph1: 0, ph2: 1.3, ph3: 2.1,
     right: new Float32Array(LINE), left: new Float32Array(LINE), at: 0, low0: 0, low1: 0, dcIn: 0, dcOut: 0,
     micL: new Float32Array(94), micR: new Float32Array(94), micAt: 0,
     toneL: new Float32Array(94), toneR: new Float32Array(94), fold: 0, feed: 0, wave: new Float32Array(180), pictures: 0,
     deep: 0.25, folding: 0, pitch: 82.4, length: 4.16, strain: 0.3, place: 0.21, drive: 0, damp: 0, tones: 0, tube: 0, lastIn: 0, hit: 0, blown: 0, struck: false,
-    body: { re: new Float64Array(2 * PARTIALS), im: new Float64Array(2 * PARTIALS), cos: new Float64Array(2 * PARTIALS), sin: new Float64Array(2 * PARTIALS), left: new Float64Array(PARTIALS), right: new Float64Array(PARTIALS), force: 0, at: 1e9, long: 1, bend: 0, surge: 0, duck: 0, duckTo: 0, loud: 0 },
+    body: { re: new Float64Array(2 * PARTIALS), im: new Float64Array(2 * PARTIALS), cos: new Float64Array(2 * PARTIALS), sin: new Float64Array(2 * PARTIALS), left: new Float64Array(PARTIALS), right: new Float64Array(PARTIALS), takes: new Float64Array(PARTIALS), force: 0, at: 1e9, long: 1, bend: 0, surge: 0, duck: 0, duckTo: 0, loud: 0 },
     level: 0, usual: 0, volume: 1, power: 0, v: null, push: new Float32Array(TARGETS.length), places: new Float32Array(TARGETS.length), much: 0,
     chaos: lab.lorenz(), drift: new Float32Array(2), sending: new Float32Array(7), turned: new Float32Array(4), stepOf: new Float32Array(4), behind: Array.from({ length: 7 }, () => new Float32Array(Math.round(0.3 * rate / 128))), behindAt: 0, middle: 0, usualMiddle: null, low: 0, hissing: 0, whole: 0, voice: 0, even: 0.5, offL: 0, offR: 0, beatWas: 0, turn: 0, memory: 0b10110100, step: 0.4, stepNow: 0.4, sift: 0,
     inL: new Float32Array(SIZE), inR: new Float32Array(SIZE), outL: new Float32Array(SIZE), outR: new Float32Array(SIZE),
@@ -790,6 +795,84 @@ function blow(s, c, v, n) {
     const place = 0.35 + 0.65 * Math.abs(Math.sin(Math.PI * (k + 1) * s.place));
     body.left[k] = place * (k % 2 ? 0.75 : 1); body.right[k] = place * (k % 2 ? 1 : 0.75);
   }
+}
+
+// The voice, or whatever comes in: the drone says it. The tube the drone is in has no room for it, so it is said on three
+// notes of its own, by splitting both into bands and making each band of the notes as loud as that band of the voice. The
+// drone gives way while it lasts. Every dial has a hand in it:
+//   Pitch, Interval, Beat  the three notes it is said on, the first left, the second right
+//   Fold                   how bright those are
+//   Length                 the size of the throat: shorter moves the vowels up, longer down; and the tube it then rings
+//   Listen                 where along that tube it is heard, which hollows it out in different places
+//   Ring                   how long each sound hangs on after it is said, from clipped to a held chord, and how long the tube rings
+//   Strain                 breaks it up
+//   Damp                   clips it short
+// c.voice_mix is how much of that is heard, against what is coming in as it is.
+const BANDS = 22, BANK = 8;   // BANK: one filter's memory
+function makeVoice(rate) {
+  const filters = [];
+  for (let b = 0; b < BANDS; b++) {
+    const f = 110 * Math.pow(75, b / (BANDS - 1)), w = 2 * Math.PI * Math.min(f, 0.45 * rate) / rate, q = 4.6, alpha = Math.sin(w) / (2 * q), a0 = 1 + alpha;
+    filters.push({ b0: alpha / a0, a1: -2 * Math.cos(w) / a0, a2: (1 - alpha) / a0, hiss: Math.max(0, Math.min(1, (f - 1800) / 3000)) });
+  }
+  return { filters, voice: new Float64Array(BANDS * BANK), left: new Float64Array(BANDS * BANK), right: new Float64Array(BANDS * BANK), loud: new Float64Array(BANDS), under: new Float64Array(BANDS),
+    line: new Float64Array(16384), at: 0, dull: 0, cutIn: 0, cutOut: 0, level: 0, gain: 1, duck: 0, said: 0, heard: 0, meant: 0, fit: 1, seed: 7,
+    up: 1 - Math.exp(-1 / (0.004 * rate)), down: 1 - Math.exp(-1 / (0.022 * rate)), slow: 1 - Math.exp(-1 / (0.03 * rate)), quick: 1 - Math.exp(-1 / (0.003 * rate)), let: 1 - Math.exp(-1 / (0.25 * rate)), outL: 0, outR: 0 };
+}
+// One band-pass, twice over.
+function band(k, m, at, x) {
+  const y = k.b0 * (x - m[at + 1]) - k.a1 * m[at + 2] - k.a2 * m[at + 3];
+  m[at + 1] = m[at]; m[at] = x; m[at + 3] = m[at + 2]; m[at + 2] = y;
+  const z = k.b0 * (y - m[at + 5]) - k.a1 * m[at + 6] - k.a2 * m[at + 7];
+  m[at + 5] = m[at + 4]; m[at + 4] = y; m[at + 7] = m[at + 6]; m[at + 6] = z;
+  return z;
+}
+function sing(o, x, feed, notes, set) {
+  const cut = x - o.cutIn + 0.99 * o.cutOut; o.cutIn = x; o.cutOut = cut;
+  const now = Math.abs(cut);
+  o.level += (now - o.level) * (now > o.level ? o.quick : o.slow * 0.25);
+  const wanted = o.level < 0.0012 ? 0 : Math.min(14, Math.pow(0.3 / (o.level + 0.004), 0.8));
+  o.gain += (wanted - o.gain) * (wanted > o.gain ? o.slow * 0.3 : o.quick);
+  const plain = cut * o.gain * feed;
+  o.seed ^= o.seed << 13; o.seed ^= o.seed >>> 17; o.seed ^= o.seed << 5;
+  const hiss = o.seed / 2147483648 * 0.14;
+  for (let b = 0; b < BANDS; b++) { const v = Math.abs(band(o.filters[b], o.voice, b * BANK, plain)); o.loud[b] += (v - o.loud[b]) * (v > o.loud[b] ? o.up : set.hangs); }
+  let sumL = 0, sumR = 0, all = 0;
+  for (let b = 0; b < BANDS; b++) {
+    const k = o.filters[b], at = b * BANK, l = band(k, o.left, at, notes[0] + hiss * k.hiss), r = band(k, o.right, at, notes[1] - hiss * k.hiss), u = 0.5 * (Math.abs(l) + Math.abs(r));
+    o.under[b] += (u - o.under[b]) * o.slow;
+    // The voice's own band, moved by the size of the throat.
+    const from = b - set.throat, i = Math.floor(from), f = from - i, a = i >= 0 && i < BANDS ? o.loud[i] : 0, c = i + 1 >= 0 && i + 1 < BANDS ? o.loud[i + 1] : 0, v = a + (c - a) * f;
+    const g = v / (Math.pow(o.under[b], 0.8) * 0.5 + 0.0006);
+    sumL += l * g; sumR += r * g; all += v;
+  }
+  let l = 1.25 * sumL, r = 1.25 * sumR;
+  if (set.rough > 0) { l += (Math.sin(l * set.bite) / Math.sqrt(set.bite) - l) * set.rough; r += (Math.sin(r * set.bite) / Math.sqrt(set.bite) - r) * set.rough; }
+  // Through a tube of its own.
+  const m = 16383, read = back => { const p = o.at - Math.max(1, back) + 16384, i = Math.floor(p), f = p - i; return o.line[i & m] + (o.line[(i + 1) & m] - o.line[i & m]) * f; };
+  o.dull += (read(set.round) - o.dull) * set.bright;
+  const mid = 0.5 * (l + r);
+  o.line[o.at] = mid + set.sign * set.keep * o.dull;
+  o.at = (o.at + 1) & m;
+  const ear = p => read(p * set.round / 2) + set.far * read((1 - p / 2) * set.round);
+  const p = set.place, q = p > 0.5 ? p - 0.035 : p + 0.035;
+  l = 0.6 * l + set.sings * ear(p); r = 0.6 * r + set.sings * ear(q);
+  // As loud whatever the dials are at: it learns how loud it comes out for how loud it went in, while there is a voice.
+  const heard = 0.5 * (Math.abs(l) + Math.abs(r)), meant = Math.abs(plain);
+  o.heard += (heard - o.heard) * o.let; o.meant += (meant - o.meant) * o.let;
+  if (o.meant > 0.004) o.fit += (Math.max(0.35, Math.min(6, 2.7 * o.meant / (o.heard + 1e-5))) - o.fit) * o.let * 2.5;
+  l *= o.fit; r *= o.fit;
+  o.said = 0.35 * mid;   // and a little of it strikes the bell
+  o.outL = 0.85 * Math.tanh(l / 0.85) * set.wet + 1.6 * plain * set.dry; o.outR = 0.85 * Math.tanh(r / 0.85) * set.wet + 1.6 * plain * set.dry;
+  const to = Math.min(1, all * 2.5) * 0.75;
+  o.duck += (to - o.duck) * (to > o.duck ? o.slow : o.let);
+}
+// A bright note from a phase, 0 to 2 pi, without the harshness of a bare ramp.
+function bright(phase, turn) {
+  const t = phase / (2 * Math.PI), d = turn / (2 * Math.PI);
+  let v = 2 * t - 1;
+  if (t < d) { const x = t / d; v -= x + x - x * x - 1; } else if (t > 1 - d) { const x = (t - 1) / d; v -= x * x + x + x + 1; }
+  return v;
 }
 
 // What the grid's rows can be patched to, in the page's order: the control, its range and its dial's curve (as in CONTROLS),
@@ -977,6 +1060,15 @@ function process(s, c, input, output, n) {
   const damp = v.damp, body = s.body;
   blow(s, c, v, n);
   const strain = Math.min(1, v.strain + body.surge);
+  const vox = s.vox, roundTrip = 2 * s.length / SOUND * rate, ringKeep = Math.pow(10, -3 * (2 * s.length / SOUND) / (0.04 + 0.05 * Math.pow(v.ring, 1.4))) * (1 - 0.65 * damp);
+  const voiced = { round: roundTrip, keep: ringKeep, bright: 0.55, sign: ends === 1 ? -1 : 1, far: ends === 2 ? 1 : -1, place: s.place,
+    sings: 0.75 * Math.sqrt(1 - ringKeep * ringKeep), rough: unit(s.strain * 1.2 - 0.2), bite: 1 + 7 * s.strain, wet: Math.sin(c.voice_mix * Math.PI / 2), dry: Math.cos(c.voice_mix * Math.PI / 2) };
+  voiced.throat = Math.max(-4.5, Math.min(4.5, 3.37 * 0.75 * Math.log2(4.16 / s.length)));
+  voiced.hangs = 1 - Math.exp(-1 / ((0.018 + 0.0011 * Math.pow(v.ring, 2.2)) * (1 - 0.9 * damp) * rate));
+  const step = twoPi * s.pitch / rate, notes = [0, 0];
+  for (let k = 0; k < PARTIALS; k++) { const keep = Math.hypot(body.cos[2 * k], body.sin[2 * k]); body.takes[k] = 1.5 / BELL.gain * Math.sqrt(1 - keep * keep) * voiced.wet; }
+  const sifting = c.sift > 0.002 || (c.coupling > 0 && ROWS.some(row => Math.round(c[row.target]) === 12 && row.sends.some(id => c[id] > 0)));
+  if (s.sifted === null) s.sifted = sifting ? 1 : 0;
 
   const glide = 1 - Math.exp(-1 / (0.02 * fast)), slow = 1 - Math.exp(-1 / (0.05 * fast)), fade = Math.exp(-1 / (0.0025 * fast));
   const near = ends === 2 || ends === 1 ? 1 : -1, far = ends === 2 ? 1 : -1;   // a shut end sends the wave back as it is, an open one upside down
@@ -1055,7 +1147,7 @@ function process(s, c, input, output, n) {
     for (let k = 0; k < PARTIALS; k++) {
       let out = 0;
       for (let q = 2 * k; q < 2 * k + 2; q++) {
-        const re = body.re[q] * body.cos[q] - body.im[q] * body.sin[q] + force;
+        const re = body.re[q] * body.cos[q] - body.im[q] * body.sin[q] + force + vox.said * body.takes[k];
         body.im[q] = body.re[q] * body.sin[q] + body.im[q] * body.cos[q];
         body.re[q] = re; out += q & 1 ? 0.45 * body.im[q] : body.im[q];
       }
@@ -1064,12 +1156,22 @@ function process(s, c, input, output, n) {
     const gives = 1 - body.duck, struckBy = BELL.gain;
     wetL = wetL * gives + 0.8 * Math.tanh(ringL * struckBy); wetR = wetR * gives + 0.8 * Math.tanh(ringR * struckBy);
     toneL *= gives; toneR *= gives;
+    // The voice, and the drone giving way to it.
+    const edge = 0.35 + 0.65 * Math.min(1, s.fold * 1.5), soft = (1 - edge) * 0.5;
+    const n1 = edge * bright(s.ph1, step) + soft * Math.sin(s.ph1), n2 = edge * bright(s.ph2, step) + soft * Math.sin(s.ph2), n3 = edge * bright(s.ph3, step * v.interval) + soft * Math.sin(s.ph3);
+    notes[0] = 0.2 * n1 + 0.07 * n2 + 0.15 * n3; notes[1] = 0.07 * n1 + 0.2 * n2 + 0.15 * n3;
+    sing(vox, now, s.feed, notes, voiced);
+    const yields = 1 - vox.duck;
     body.loud = Math.max(Math.abs(ringL * struckBy), body.loud * s.loudBack);
 
     const w = s.busAt;
-    s.bus.left[i] = s.outL[w]; s.bus.right[i] = s.outR[w];
+    // Through Sift, 85 ms late, or round it while it is off.
+    const nowL = (toneL * s.tones * 0.8 + wetL * s.tube) * yields + vox.outL * s.tube, nowR = (toneR * s.tones * 0.8 + wetR * s.tube) * yields + vox.outR * s.tube;
+    s.sifted = Math.max(0, Math.min(1, s.sifted + (sifting ? 4 : -4) / rate));
+    const late = Math.sin(s.sifted * Math.PI / 2), direct = s.sifted >= 1 ? 0 : Math.cos(s.sifted * Math.PI / 2);
+    s.bus.left[i] = s.outL[w] * late + nowL * direct; s.bus.right[i] = s.outR[w] * late + nowR * direct;
     s.outL[w] = s.outR[w] = 0;
-    s.inL[w] = toneL * s.tones * 0.8 + wetL * s.tube; s.inR[w] = toneR * s.tones * 0.8 + wetR * s.tube;
+    s.inL[w] = nowL; s.inR[w] = nowR;
     s.busAt = (w + 1) & (SIZE - 1);
   }
   s.level += (peak - s.level) * ease(peak > s.level ? 0.04 : 0.15);

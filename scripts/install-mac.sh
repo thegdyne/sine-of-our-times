@@ -15,7 +15,7 @@ set -euo pipefail
 # VERSION say, written out because the script runs on its own. Set VERSION for each release.
 REPO="thegdyne/sine-of-our-times"
 PRODUCT_NAME="Sine of Our Times"
-VERSION="0.1.0"
+VERSION="0.2.0"
 AU_CODES="aumf Sine Rmlb"   # type, plugin, manufacturer
 
 main() {

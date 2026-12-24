@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- **Give it a voice and the drone says it.** What came in was lost under the drone. Now the drone gives way to it and says it on notes
+  of its own, and Pitch, Interval, Beat, Fold, Length, Listen, Ring, Strain and Damp all shape how.
+- **Voice,** a new dial under the meter (CC 48): how much of that is heard, against the voice as it came in.
+- From input and Voice are dim while nothing is coming in.
+- With nothing coming in, it sounds the same as 0.1.0. A project that sends it a track sounds different.
+
 ## 0.1.0
 
 The first release.

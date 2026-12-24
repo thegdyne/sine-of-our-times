@@ -48,6 +48,8 @@ inline constexpr params::FloatParameter col4Row2 { "col4_row2", "Column 4 to Row
 inline constexpr params::FloatParameter col4Row3 { "col4_row3", "Column 4 to Row 3", 0.0f, 100.0f, 0.0f, 1.0f, "%", 1 };
 inline constexpr params::FloatParameter col4Row4 { "col4_row4", "Column 4 to Row 4", 0.0f, 100.0f, 0.0f, 1.0f, "%", 1 };
 inline constexpr params::FloatParameter col4Row5 { "col4_row5", "Column 4 to Row 5", 0.0f, 100.0f, 0.0f, 1.0f, "%", 1 };
+// Added after 0.1.0, so its version hint is 2.
+inline constexpr params::FloatParameter voiceMix { "voice_mix", "Voice", 0.0f, 100.0f, 75.0f, 1.0f, "%", 2 };
 
 #define SINE_SOURCES "Tones Beating", "Tube Level", "Overtones Bright", "Drift", "Memory Steps", "Input Level", "Input Bright"
 #define SINE_TARGETS "Pitch", "Interval", "Beat", "Fold", "From Tones", "From Input", "Length", "Listen", \
@@ -93,7 +95,7 @@ inline constexpr std::array floats {
     &pitch, &interval, &beat, &fold, &drive, &tubeInput, &length, &place, &ring, &strain, &rate, &hold, &sift,
     &tonesLevel, &tubeLevel, &spaceLevel, &coupling, &volume, &inputLevel, &col1Row1, &col1Row2, &col1Row3,
     &col1Row4, &col1Row5, &col2Row1, &col2Row2, &col2Row3, &col2Row4, &col2Row5, &col3Row1, &col3Row2,
-    &col3Row3, &col3Row4, &col3Row5, &col4Row1, &col4Row2, &col4Row3, &col4Row4, &col4Row5
+    &col3Row3, &col3Row4, &col3Row5, &col4Row1, &col4Row2, &col4Row3, &col4Row4, &col4Row5, &voiceMix
 };
 inline constexpr std::array stepped {
     &ends, &clock, &space, &col1Source, &col2Source, &col3Source, &col4Source, &row1Target, &row2Target,

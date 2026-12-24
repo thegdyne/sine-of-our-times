@@ -18,7 +18,7 @@
 
 // Sine of Our Times: a drone instrument. The library's input stage, then Sound.h: three tones and whatever comes in, through
 // a tube of air, with a grid that lets seven sources move twenty controls. It sounds with nothing coming in. The page is
-// ui/index.html, the sketch it came from handoff/sketch.html (v14).
+// ui/index.html, the sketch it came from handoff/sketch.html (v17).
 //
 // Sound.h works in blocks of 128 samples, whatever the host sends, so the host's buffer size doesn't change the sound.
 //
@@ -122,6 +122,7 @@ public:
         c.ends = index (param::ends);
         c.clock = index (param::clock);
         c.volumeDb = value (param::volume);
+        c.voiceMix = part (param::voiceMix);
         s.inputDb = value (param::inputLevel);
         s.inputMuted = isOn (param::inputMute);
         s.webReset = isOn (param::webReset);

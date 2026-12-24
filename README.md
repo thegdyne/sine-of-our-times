@@ -1,7 +1,7 @@
 # Sine of Our Times
 
 A drone instrument with the look of old laboratory equipment, by Rumination Lab. Three tones ring a tube of air, and a grid lets
-anything that moves in it move almost any control. It plays by itself. Send it a voice and that rings the tube too.
+anything that moves in it move almost any control. It plays by itself. Give it a voice and the drone says the words.
 
 ![The Sine of Our Times panel](docs/images/panel.jpg)
 
@@ -28,7 +28,7 @@ Not yet.
 ## Set it up
 
 **In Logic,** make a new software instrument track. In its Instrument slot, choose **AU MIDI-controlled Effects**, **Rumination
-Lab**, **Sine of Our Times**. It sounds straight away. To send a track through the tube, pick it in **Side Chain** in the plugin
+Lab**, **Sine of Our Times**. It sounds straight away. To give it a voice, pick its track in **Side Chain** in the plugin
 window's header.
 
 **In Bitwig, Ableton and most DAWs,** put it on a track as an effect. It sounds with nothing coming in.
@@ -39,6 +39,7 @@ window's header.
 2. Turn up **Fold** and **Strain** for more overtones. Past 70% Strain, the tube feeds itself.
 3. Hit **Strike**, then change **Ring** and hit it again.
 4. Press **Example** in Modulation, and slide **Coupling** to the right.
+5. Give it a voice. Turn **Length** and **Ring** while it speaks.
 
 Rest the pointer on anything to see what it does.
 
@@ -56,18 +57,33 @@ movement.
 
 A dial being moved lights from where you set it to where it has got to.
 
+## Give it a voice
+
+The drone gives way to whatever comes in, and says it on notes of its own. The dials you play the drone with shape the voice too:
+
+- **Pitch, Interval** and **Beat** are the chord it is said on. **Fold** is how bright.
+- **Length** is the size of the throat, from small and bright to big and dark.
+- **Listen** hollows it out in different places.
+- **Ring** is how long each sound hangs on, from clipped to a held chord.
+- **Strain** breaks it up, and **Damp** clips it.
+
+**From input** is how loud it is. **Voice**, under the meter, is how much of that you hear against the voice as it came in: at 0 it is
+left alone. Both are dim while nothing is coming in.
+
+A voice can also work the grid: patch a column to **Input level** or **Input bright**. Patch that to **Strike**, and words ring the bell.
+
 ## The controls
 
 - **Tones:** **Pitch**, **Interval** (the third tone, as a multiple of Pitch), **Beat** (how often the first two swell against each
   other) and **Fold** (folds the tops of the wave back down on themselves).
 - **Memory:** a loop of eight steps. **Hold** fully up repeats it for ever; lower, it gets rewritten as it goes. **Step by** its
   own **Rate**, the tones' beating, or hits in the input.
-- **Tube:** **From tones** and **From input** are what goes in. **Length**, **Listen** (where along it the microphone is: you can
+- **Tube:** **From tones** is how much of the tones goes in, **From input** how loud a voice is. **Length**, **Listen** (where along it the microphone is: you can
   drag it on the screen), **Ring**, **Strain** and **Ends** (open, or shut at one end or both). **Strike** hits it like a bell, tuned
   to the tube, and the drone gives way. **Damp** is a hand on it.
 - **Output:** **Sift** drops the quieter overtones first, until only the strongest are left. Then the levels of the tones, the
   tube and the room, and which **Room**.
-- **Level:** the meter and **Volume**. All the way down is silent.
+- **Level:** the meter, **Voice** and **Volume**. All the way down is silent.
 - **FINE** (CC 99): while it is held, the knobs on your MIDI controller move in fine steps.
 
 Sift takes 85 ms to work. While it is up, or the grid is turned up into it, everything is heard that much later. Leave it at 0 to

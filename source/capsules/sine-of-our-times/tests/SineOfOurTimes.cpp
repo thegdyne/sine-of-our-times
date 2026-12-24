@@ -28,6 +28,12 @@ constexpr double rate = 48000.0;
 double silence (double) { return 0.0; }
 // A note twice a second.
 double bursts (double t) { return std::fmod (t, 0.5) < 0.12 ? 0.4 * std::sin (2.0 * std::numbers::pi * 220.0 * t) : 0.0; }
+// Something like a voice: syllables, with more than one overtone.
+double talk (double t)
+{
+    const auto into = std::fmod (t, 0.6), turn = 2.0 * std::numbers::pi * t;
+    return into < 0.38 ? std::sin (std::numbers::pi * into / 0.38) * (0.2 * std::sin (130.0 * turn) + 0.15 * std::sin (520.0 * turn) + 0.1 * std::sin (1700.0 * turn)) : 0.0;
+}
 
 struct Heard
 {
@@ -124,6 +130,27 @@ Controls controlsFor (const std::string& take)
         c.set[toBeat] = 2.0;
         c.set[toLength] = 3.0;
     }
+    else if (take == "spoken")
+    {
+        c.set[toRing] = 6.0;
+        c.set[toStrain] = 0.5;
+        c.set[toLength] = 3.0;
+        c.set[toInterval] = 2.0;
+        c.set[toBeat] = 2.0;
+        c.set[toFold] = 0.2;
+        c.voiceMix = 0.9;
+    }
+    else if (take == "sung")
+    {
+        c.set[toCoupling] = 0.6;
+        c.set[toRing] = 14.0;
+        c.set[toSift] = 0.2;
+        c.set[toPlace] = 0.6;
+        c.ends = 1;
+        c.voiceMix = 0.6;
+        c.sends[3][2] = 0.8;
+        c.sends[0][0] = 0.4;
+    }
     else if (take == "roomy")
     {
         c.set[toCoupling] = 1.0;
@@ -137,11 +164,6 @@ Controls controlsFor (const std::string& take)
     }
     else
         FAIL ("no settings for " << take);
-    // The sketch always went through Sift: a row turned up into it by next to nothing sends this through it too.
-    const auto row = c.targets[4] == toSift ? std::size_t { 4 } : std::size_t { 1 };
-    c.targets[row] = toSift;
-    c.sends[0][row] += 1e-9;
-    c.set[toCoupling] = std::max (c.set[toCoupling], 1e-9);
     return c;
 }
 
@@ -212,7 +234,9 @@ TEST_CASE ("It plays what the sketch plays", "[capsule][sketch]")
         // Past 70% Strain the tube feeds itself, and the last digit of a sum decides what it does seconds later. The
         // sketch differs from itself as much (0.4 dB, with its lines kept in doubles), so only its loudness is held to.
         const auto wild = std::string (take.name) == "strained";
-        const auto heard = playSound (controlsFor (take.name), 4.0, std::string (take.name) == "played" ? Input (bursts) : Input (silence), std::string (take.name) == "struck");
+        const std::string name = take.name;
+        const Input input = name == "played" ? Input (bursts) : name == "spoken" || name == "sung" ? Input (talk) : Input (silence);
+        const auto heard = playSound (controlsFor (name), 4.0, input, name == "struck");
 
         auto worst = 0.0;
         for (std::size_t w = 0; w < take.loud.size() / 2; ++w)
@@ -357,6 +381,67 @@ TEST_CASE ("Strike stands clear of the drone, and Damp chokes it", "[capsule]")
     damped.set[capsule::toDamp] = 1.0;
     const auto open = playSound (ringing, 3.0, silence, true), choked = playSound (damped, 3.0, silence, true);
     CHECK (loudness (choked.left, 72000, 4800) < 0.1 * loudness (open.left, 72000, 4800));
+}
+
+TEST_CASE ("A voice is heard over the drone, and every dial has a hand in it", "[capsule][voice]")
+{
+    const Controls drone;
+    const auto alone = playSound (drone, 3.0, silence).left, spoken = playSound (drone, 3.0, talk).left;
+    // How much a voice changes the sound, against how loud the drone is, while there is one.
+    const auto change = [] (const std::vector<double>& a, const std::vector<double>& b) {
+        std::vector<double> apart (a.size());
+        for (std::size_t i = 0; i < a.size(); ++i)
+            apart[i] = a[i] - b[i];
+        return loudness (apart, 60000, 14000) / loudness (b, 60000, 14000);   // from 1.25 s, a syllable's middle
+    };
+    CHECK (change (spoken, alone) > 0.5);
+
+    // The drone off, so only the voice is left to change.
+    auto quiet = drone;
+    quiet.set[capsule::toDrive] = quiet.set[capsule::toTonesLevel] = quiet.set[capsule::toSpaceLevel] = 0.0;
+    const auto plain = playSound (quiet, 3.0, talk).left;
+    CHECK (loudness (plain, 60000, 14000) > 0.05);
+    for (const auto& [dial, to] : { std::pair { capsule::toPitch, 140.0 }, std::pair { capsule::toInterval, 2.5 }, std::pair { capsule::toBeat, 6.0 },
+                                    std::pair { capsule::toLength, 1.5 }, std::pair { capsule::toPlace, 0.5 }, std::pair { capsule::toRing, 15.0 },
+                                    std::pair { capsule::toStrain, 0.8 } })
+    {
+        INFO (dial);
+        auto turned = quiet;
+        turned.set[dial] = to;
+        CHECK (change (playSound (turned, 3.0, talk).left, plain) > 0.15);
+    }
+}
+
+TEST_CASE ("Voice at 0 is the voice as it came, and does nothing with nothing coming in", "[capsule][voice]")
+{
+    Controls quiet;
+    quiet.set[capsule::toDrive] = quiet.set[capsule::toTonesLevel] = quiet.set[capsule::toSpaceLevel] = 0.0;
+    quiet.voiceMix = 0.0;
+    const auto heard = playSound (quiet, 3.0, talk).left;
+    // Alike, wherever it is loud: the most a delayed copy of what went in agrees with what came out.
+    auto best = 0.0;
+    for (std::size_t late = 0; late < 64; ++late)
+    {
+        auto both = 0.0, in = 0.0, out = 0.0;
+        for (std::size_t i = 60000; i < 74000; ++i)
+        {
+            const auto was = talk (static_cast<double> (i - late) / rate);
+            both += was * heard[i];
+            in += was * was;
+            out += heard[i] * heard[i];
+        }
+        best = std::max (best, both / std::sqrt (in * out));
+    }
+    CHECK (best > 0.8);
+
+    Controls none, all;
+    none.voiceMix = 0.0;
+    all.voiceMix = 1.0;
+    const auto a = playSound (none, 2.0, silence).left, b = playSound (all, 2.0, silence).left;
+    auto most = 0.0;
+    for (std::size_t i = 0; i < a.size(); ++i)
+        most = std::max (most, std::abs (a[i] - b[i]));
+    CHECK (most < 1e-9);
 }
 
 TEST_CASE ("The grid's buttons work with the window closed", "[capsule]")
