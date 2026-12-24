@@ -103,23 +103,6 @@ window.Lab = (() => {
   // size) and headers ("inline": a section's name and its buttons on one line; a plate with the class float-label
   // floats that line over its controls, and a header with the class fixed-buttons keeps its buttons at the right).
   const look = {};
-  // Each part's pictures are one tall strip of frames, up to 16,000 pixels. Only the frame showing is ever on the page, drawn
-  // once at the size it is seen at: moving the whole strip behind a hole made every turn of a knob cost as much as drawing
-  // all of it, which WebKitGTK (the Linux builds) can't keep up with.
-  const strips = {}, drawn = new Set(), stills = [];
-  let settling = 0;
-  function stripOf(file) {
-    return strips[file] ??= new Promise(done => {
-      let tries = 0;
-      const img = new Image();
-      img.onload = () => done(img);
-      // From the web, one now and then doesn't arrive: it is asked for again, three times.
-      img.onerror = () => { if (tries++ < 3) setTimeout(() => { img.src = here + file + "?again=" + tries; }, 400 * tries); };
-      img.src = here + file;
-    });
-  }
-  let resizing = 0;
-  window.addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => drawn.forEach(draw => draw()), 120); });
   function picture(el, kind, height, width) {
     if (look[kind] && pictures[look[kind]]) kind = look[kind];
     const { file, frames, part: [x, y, w, h], round } = pictures[kind];
@@ -266,6 +249,24 @@ window.Lab = (() => {
     img.onload = () => begin(img);
     img.src = file;
   }
+
+  // Each part's pictures are one tall strip of frames, up to 16,000 pixels. Only the frame showing is ever on the page, drawn
+  // once at the size it is seen at: moving the whole strip behind a hole made every turn of a knob cost as much as drawing
+  // all of it, which WebKitGTK (the Linux builds) can't keep up with.
+  const strips = {}, drawn = new Set(), stills = [];
+  let settling = 0;
+  function stripOf(file) {
+    return strips[file] ??= new Promise(done => {
+      let tries = 0;
+      const img = new Image();
+      img.onload = () => done(img);
+      // From the web, one now and then doesn't arrive: it is asked for again, three times.
+      img.onerror = () => { if (tries++ < 3) setTimeout(() => { img.src = here + file + "?again=" + tries; }, 400 * tries); };
+      img.src = here + file;
+    });
+  }
+  let resizing = 0;
+  window.addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => drawn.forEach(draw => draw()), 120); });
 
   // Calls move(event, the event it began with) while the pointer is down, wherever it goes.
   function dragging(el, begin) {
