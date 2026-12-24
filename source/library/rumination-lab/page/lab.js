@@ -106,7 +106,8 @@ window.Lab = (() => {
   // Each part's pictures are one tall strip of frames, up to 16,000 pixels. Only the frame showing is ever on the page, drawn
   // once at the size it is seen at: moving the whole strip behind a hole made every turn of a knob cost as much as drawing
   // all of it, which WebKitGTK (the Linux builds) can't keep up with.
-  const strips = {}, drawn = new Set();
+  const strips = {}, drawn = new Set(), stills = [];
+  let settling = 0;
   function stripOf(file) {
     return strips[file] ??= new Promise(done => {
       let tries = 0;
@@ -140,7 +141,13 @@ window.Lab = (() => {
     };
     drawn.add(draw);
     // Once it is on the page, and again when the panel has been scaled to its window.
-    stripOf(file).then(it => { img = it; draw(); requestAnimationFrame(() => requestAnimationFrame(draw)); });
+    stripOf(file).then(it => {
+      img = it;
+      draw();
+      requestAnimationFrame(() => requestAnimationFrame(draw));
+      clearTimeout(settling);
+      settling = setTimeout(() => stills.forEach(again => again()), 120);   // their shadows, once the last is in
+    });
     return n => {
       const frame = Math.round(unit01(n) * (frames - 1));
       if (frame === shown) return false;
@@ -152,7 +159,7 @@ window.Lab = (() => {
   // What moves by itself (meters, lit slots, screens) is drawn through inTurn(el, draw). On Linux, JUCE's web view has no
   // graphics card behind it, and repaints everything between the first moving thing and the last: a panel with something
   // moving in every corner was painted whole, shadows and all, for each frame. So there it draws about 30 times a second,
-  // the screen (a canvas in .display) one time and two sections (.pane, .plate, .well, the header) the next, each in its
+  // the screen (a canvas in .display) one time and one section (.pane, .plate, .well, the header) the next, each in its
   // turn. draw() returns false when nothing had changed, and the next section has the turn. Elsewhere it is drawn straight away.
   // Such a page has the class lab-light, which also takes the widest shadows off (lab.css). scripts/weight.sh measures it.
   const takesTurns = /Linux/.test(navigator.userAgent), waiting = new Map();
@@ -167,11 +174,11 @@ window.Lab = (() => {
     if (screen && !screenLast) { screenLast = true; take(screen); }
     else {
       screenLast = false;
-      for (let left = 2; left > 0;) {
+      for (let drew = false; !drew;) {
         const rest = [...waiting.keys()].filter(el => !isScreen(el));
         if (!rest.length) break;
         const section = rest[0].closest(".pane, .plate, .well, .panel-header") ?? rest[0];
-        if (rest.filter(el => section.contains(el)).map(take).some(Boolean)) left--;
+        drew = rest.filter(el => section.contains(el)).map(take).some(Boolean);
       }
     }
     turning = waiting.size > 0;
@@ -183,8 +190,43 @@ window.Lab = (() => {
     if (!turning) { turning = true; requestAnimationFrame(nextTurn); }
   }
 
+  // On Linux, the pictures in an element's background (the panel's wood) at about the size they are seen at. They are kept
+  // big enough for a big window, and a big one was shrunk again for every repaint of anything over it. `drawnAt` is the
+  // width in the stylesheet's pixels that the widest of them is stretched to at least.
+  function shrink(el, drawnAt = 1400) {
+    const from = getComputedStyle(el).backgroundImage, files = [...new Set([...from.matchAll(/url\("([^"]+)"\)/g)].map(m => m[1]))];
+    if (!takesTurns || !files.length) return;
+    Promise.all(files.map(src => new Promise((done, no) => { const img = new Image(); img.onload = () => done(img); img.onerror = no; img.src = src; }))).then(images => {
+      let made = [], last = 0;
+      const widest = Math.max(...images.map(img => img.naturalWidth));
+      const draw = async () => {
+        const seen = el.getBoundingClientRect().width * (window.devicePixelRatio || 1);
+        const by = Math.min(1, Math.max(drawnAt, el.offsetWidth) * seen / el.offsetWidth / widest);
+        if (!seen || Math.abs(by - last) < 0.01) return;
+        last = by;
+        const next = await Promise.all(images.map(img => new Promise(done => {
+          const canvas = document.createElement("canvas"), g = canvas.getContext("2d");
+          canvas.width = Math.ceil(img.naturalWidth * by);
+          canvas.height = Math.ceil(img.naturalHeight * by);
+          g.imageSmoothingQuality = "high";
+          g.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob(blob => done(URL.createObjectURL(blob)), "image/jpeg", 0.95);
+        })));
+        if (by !== last) return next.forEach(URL.revokeObjectURL);
+        // Loaded before it is shown, so the bare colour never is.
+        await Promise.all(next.map(src => { const img = new Image(); img.src = src; return img.decode(); }));
+        el.style.backgroundImage = files.reduce((text, file, i) => text.replaceAll(`url("${file}")`, `url("${next[i]}")`), from);
+        made.forEach(URL.revokeObjectURL);
+        made = next;
+      };
+      drawn.add(draw);
+      draw();
+    }).catch(() => {});   // the stylesheet's own stay
+  }
+
   // On Linux, a pane's background drawn once at the size it is seen at: its picture, which was stretched to fit again each
-  // time anything over it moved, and the soft shadows of the parts on it that move (.v-lively), which were blurred again.
+  // time anything over it moved, and the soft shadows of the parts on it, which were blurred again. From WebKitGTK 2.54 two
+  // things moving repaint everything between them, so it is all of a pane's shadows that count, not only the moving parts'.
   function still(el) {
     if (!takesTurns) return;
     const style = getComputedStyle(el), file = style.backgroundImage.match(/^url\("([^"]+)"\)$/)?.[1], wide = parseFloat(style.backgroundSize);
@@ -198,13 +240,14 @@ window.Lab = (() => {
       const g = canvas.getContext("2d"), by = canvas.width / el.offsetWidth;
       g.imageSmoothingQuality = "high";
       if (img) g.drawImage(img, left * by, top * by, wide * by, wide * by * img.naturalHeight / img.naturalWidth);
-      for (const part of el.querySelectorAll(".v-lively")) {
-        const at = part.getBoundingClientRect(), box = [(at.left - seen.left) * dots + 1, (at.top - seen.top) * dots + 1, at.width * dots - 2, at.height * dots - 2];
-        for (const [x, y, blur, dark] of [[0, 1, 2, 0.55], [4, 7, 12, 0.42]]) {
+      // Each part's own outline throws its shadow, so it is drawn here from its picture, right under where it sits.
+      for (const part of el.querySelectorAll(".v-face")) {
+        const picture = part.querySelector(":scope > .strip > canvas");
+        if (!picture?.width || !part.offsetParent) continue;
+        const at = picture.getBoundingClientRect();
+        for (const [x, y, blur, dark] of [[1, 2, 2, 0.55], [4, 7, 12, 0.4]]) {
           Object.assign(g, { shadowOffsetX: x * by, shadowOffsetY: y * by, shadowBlur: blur * by, shadowColor: `rgba(0,0,0,${dark})` });
-          g.beginPath();
-          g.roundRect(...box, part.matches(".v-square") ? 6 * by : box[2] / 2);
-          g.fill();
+          g.drawImage(picture, (at.left - seen.left) * dots, (at.top - seen.top) * dots, at.width * dots, at.height * dots);
         }
       }
     };
@@ -215,6 +258,7 @@ window.Lab = (() => {
       const again = () => draw(img);
       again();
       drawn.add(again);
+      stills.push(again);
       requestAnimationFrame(() => requestAnimationFrame(again));
     };
     if (!file || !wide) return begin(null);
@@ -657,6 +701,7 @@ window.Lab = (() => {
 
   // Scales a panel to fill the window, less a margin across and down.
   function fit(stage, across = 0, down = 0) {
+    shrink(stage);
     const scale = () => {
       const s = Math.min((window.innerWidth - across) / stage.offsetWidth, (window.innerHeight - down) / stage.offsetHeight);
       stage.style.transform = `scale(${Math.max(0.45, Math.min(2, s)).toFixed(3)})`;
