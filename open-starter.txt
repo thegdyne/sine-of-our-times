@@ -1,5 +1,5 @@
-==> open-starter 677d59f, 24 Dec 15:55
-HEAD is now at 677d59f MIDI map test: allows for a steeply curved first knob, where a float can't hold the bottom steps exactly
+==> open-starter fe95b01, 24 Dec 18:09
+HEAD is now at fe95b01 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh
 ==> Building the library's unit tests
 -- Version: 0.2.0
 -- CMake version: 4.5.1
@@ -22,14 +22,14 @@ HEAD is now at 677d59f MIDI map test: allows for a steeply curved first knob, wh
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.7s)
+-- Configuring done (1.6s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/open-starter-next-auto/Builds/local
 [0/2] Re-checking globbed directories...
-ninja: no work to do.
+[1/2] Linking CXX executable Tests
 ==> Unit tests
-Randomness seeded to: 1065844847
+Randomness seeded to: 2424823981
 ===============================================================================
 All tests passed (608591 assertions in 171 test cases)
 
-==> ALL PASSED: 677d59f MIDI map test: allows for a steeply curved first knob, where a float can't hold the bottom steps exactly
+==> ALL PASSED: fe95b01 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh
