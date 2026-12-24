@@ -17,7 +17,7 @@ builds only that capsule's sources, `ui/` folder, map and tests. This plugin's i
 
 Sine of Our Times' sound is `Sound.h` in its capsule, a port of the sketch's (`handoff/sketch.html`) that works in blocks of 128
 samples. `Capsule.h` fills those from the host's and does the buttons. `tests/SketchTakes.h` holds what the sketch plays with
-eight settings, and the tests compare the two.
+nine settings, and the tests compare the two.
 
 ## Signal path
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Sine of Our Times</title>
-<!-- Sine of Our Times' page, made from sketch v12 (../handoff/sketch.html): the same panel, controls and screen, linked to
+<!-- Sine of Our Times' page, made from sketch v14 (../handoff/sketch.html): the same panel, controls and screen, linked to
      the plugin. Opened in a browser there is no plugin: the panel works, with no sound (the sketch has sound). -->
 <script type="module" src="./plugin/plugin.js"></script>
 <!-- The panel parts. These addresses work from disk and in the plugin (source/ui/PageFiles.cmake). -->
@@ -141,8 +141,8 @@ const c = Lab.controls([
   { id: "ring",     name: "Ring",     min: 0.1, max: 30, def: 4, unit: "s", cc: 26, skew: 0.35, help: "How long the tube goes on ringing" },
   { id: "strain",   name: "Strain",   min: 0, max: 1, def: 0.3, unit: "%", cc: 27, help: "How far the wave bends and folds inside the tube, more the louder it rings. Past 70% the tube feeds itself" },
   { id: "ends",     name: "Ends",     labels: ["Open", "Half", "Shut"], cc: 81, help: "Open and Shut ring at every overtone, heard from different places. Half, one end shut, rings an octave lower with only the odd ones" },
-  { id: "strike",   name: "Strike",   kind: "trigger", cc: 82, help: "Hits the tube" },
-  { id: "damp",     name: "Damp",     kind: "trigger", cc: 83, help: "A hand on the tube, for as long as it is held" },
+  { id: "strike",   name: "Strike",   kind: "trigger", cc: 82, help: "Hits the tube like a bell, and the drone gives way to it. Length and Ends tune it, Ring is how long it lasts, Beat makes it swell and Damp chokes it" },
+  { id: "damp",     name: "Damp",     kind: "trigger", cc: 83, help: "A hand on the tube, for as long as it is held. It chokes a strike too" },
 
   { id: "rate",     name: "Rate",     min: 0.1, max: 12, def: 1.5, unit: "Hz", cc: 41, skew: 0.4, help: "Steps a second, when Step by is on Rate" },
   { id: "hold",     name: "Hold",     min: 0, max: 1, def: 0.8, unit: "%", cc: 42, help: "The memory is a loop of eight steps, used by the Memory column of the grid. Fully up, the same loop repeats for ever. Turn it down and new steps get written over the old ones" },

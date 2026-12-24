@@ -34,7 +34,8 @@ struct Heard
     std::vector<double> left, right;
 };
 
-Heard playSound (const Controls& controls, double seconds, const Input& input)
+// struck: the Strike button held for a tenth of a second from 1 s.
+Heard playSound (Controls controls, double seconds, const Input& input, bool struck = false)
 {
     const auto sound = std::make_unique<Sound>();
     sound->prepare (rate, 0u);
@@ -45,6 +46,9 @@ Heard playSound (const Controls& controls, double seconds, const Input& input)
     {
         for (std::size_t i = 0; i < capsule::blockSize; ++i)
             in[i] = input (static_cast<double> (b * capsule::blockSize + i) / rate);
+        const auto time = static_cast<double> (b * capsule::blockSize) / rate;
+        if (struck)
+            controls.set[capsule::toStrike] = time >= 1.0 && time < 1.1 ? 1.0 : 0.0;
         sound->process (in, in, left, right, controls);
         heard.left.insert (heard.left.end(), left.begin(), left.end());
         heard.right.insert (heard.right.end(), right.begin(), right.end());
@@ -113,6 +117,12 @@ Controls controlsFor (const std::string& take)
         c.targets[0] = toStrike;
         c.sends[0][0] = 1.0;
         c.sends[1][3] = 0.5;
+    }
+    else if (take == "struck")
+    {
+        c.set[toRing] = 6.0;
+        c.set[toBeat] = 2.0;
+        c.set[toLength] = 3.0;
     }
     else if (take == "roomy")
     {
@@ -202,7 +212,7 @@ TEST_CASE ("It plays what the sketch plays", "[capsule][sketch]")
         // Past 70% Strain the tube feeds itself, and the last digit of a sum decides what it does seconds later. The
         // sketch differs from itself as much (0.4 dB, with its lines kept in doubles), so only its loudness is held to.
         const auto wild = std::string (take.name) == "strained";
-        const auto heard = playSound (controlsFor (take.name), 4.0, std::string (take.name) == "played" ? Input (bursts) : Input (silence));
+        const auto heard = playSound (controlsFor (take.name), 4.0, std::string (take.name) == "played" ? Input (bursts) : Input (silence), std::string (take.name) == "struck");
 
         auto worst = 0.0;
         for (std::size_t w = 0; w < take.loud.size() / 2; ++w)
@@ -330,6 +340,23 @@ TEST_CASE ("Strike rings the tube, and the grid can hit it", "[capsule]")
     patched["coupling"] = 100.0f;
     Rig beaten (patched);
     CHECK (peak (beaten.play (3.0)) > 0.02f);
+}
+
+TEST_CASE ("Strike stands clear of the drone, and Damp chokes it", "[capsule]")
+{
+    const Controls drone;
+    const auto alone = playSound (drone, 3.0, silence), struck = playSound (drone, 3.0, silence, true);
+    // The drone beats, so each is held to itself unstruck at the same moment.
+    const auto over = [&] (std::size_t from) { return 20.0 * std::log10 (loudness (struck.left, from, 2400) / loudness (alone.left, from, 2400)); };
+    CHECK (std::abs (over (40000)) < 0.01);
+    CHECK (over (48000) > 3.0);
+
+    auto ringing = drone;
+    ringing.set[capsule::toDrive] = ringing.set[capsule::toTonesLevel] = ringing.set[capsule::toSpaceLevel] = 0.0;
+    auto damped = ringing;
+    damped.set[capsule::toDamp] = 1.0;
+    const auto open = playSound (ringing, 3.0, silence, true), choked = playSound (damped, 3.0, silence, true);
+    CHECK (loudness (choked.left, 72000, 4800) < 0.1 * loudness (open.left, 72000, 4800));
 }
 
 TEST_CASE ("The grid's buttons work with the window closed", "[capsule]")

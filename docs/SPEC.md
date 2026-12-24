@@ -25,6 +25,7 @@ Name Sine of Our Times, bundle `com.ruminationlab.sineofourtimes`, codes `Sine` 
 1. Input and Mute.
 2. Three tones (Pitch, Interval, Beat), then Fold.
 3. The tones (From tones), the input (From input) and Strike go into the tube: a two-way waveguide with a fold inside it (Strain).
+   Strike also rings a bell of its own, tuned by Length and Ends, that the drone gives way to.
 4. Tones and Tube levels, then Sift, which keeps the overtones nearest the loudest one.
 5. A room, crossing over in half a second when it changes; Volume; a ceiling just under 0 dB.
 

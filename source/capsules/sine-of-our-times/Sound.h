@@ -61,6 +61,21 @@ inline constexpr std::array<Travel, targetCount> travels { {
     { 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0 }                  // Damp
 } };
 
+// Strike has a body of its own, as the tube is ringing too hard already for a hit in it to be heard: a bell's partials, in
+// tune with the tube (Length, Ends), for as long as Ring says, and choked by Damp. Each is a pair, Beat apart and one softer,
+// so the hit swells as the tones do. The drone gives way to it and comes back.
+struct Bell
+{
+    static constexpr std::array<double, 9> ratios { 0.5, 1.0, 1.19, 1.5, 2.0, 2.74, 3.76, 5.4, 8.93 };   // times twice the tube's own lowest note
+    static constexpr double contact = 3.0;   // ms the blow touches for
+    static constexpr double grit = 0.5;      // noise in it
+    static constexpr double bend = 0.03;     // how far the pitch is pushed up as it lands
+    static constexpr double fall = 0.3;      // how much sooner the high partials die
+    static constexpr double duck = 0.65;     // how far the drone gives way
+    static constexpr double surge = 0.4;     // how much Strain the hit adds to the tube for a moment
+    static constexpr double gain = 0.17;
+};
+
 // The controls as set. Percentages are 0 to 1 here.
 struct Controls
 {
@@ -157,6 +172,9 @@ public:
         rests = std::pow (0.985, per48);
         siftStep = at48 (0.35);
         topFalls = std::pow (0.9, per48);
+        duckIn = 1.0 - std::exp (-1.0 / (0.004 * rate));
+        duckBack = std::exp (-1.0 / (0.45 * rate));
+        bellFades = std::exp (-1.0 / (0.12 * rate));
     }
 
     // One block. The controls are read at its start.
@@ -407,7 +425,7 @@ private:
             {
                 ready = false;
                 turnedAt = drives;
-                hit = std::max (hit, std::min (1.0, 0.12 + weight));
+                hit = blown = std::max (hit, std::min (1.0, 0.3 + 0.7 * weight));
                 flash = 1.0;
             }
         }
@@ -420,16 +438,83 @@ private:
             room = static_cast<int> (std::lround (now[toRoom]));
         shownPlaces[toRoom] = static_cast<double> (room) / 6.0;
 
-        // The Strike button is a short burst of noise, as a hit from the grid is.
+        // The Strike button. A hit is a short burst of noise into the tube as well.
         const auto pressed = c.set[toStrike] >= 0.5;
         if (pressed && ! wasPressed)
-            hit = 1.0;
+            hit = blown = 1.0;
         wasPressed = pressed;
+    }
+
+    // Once a block: a new blow, and where the bell's partials are now.
+    void tuneBell (const Controls& c) noexcept
+    {
+        if (blown > 0.0)
+        {
+            blowForce = blown;
+            blowAt = 0;
+            blowLong = std::max (1, static_cast<int> (std::lround (Bell::contact * (1.35 - 0.5 * blown) * rate / 1000.0)));
+            bellBend = Bell::bend * blown;
+            duckTo = Bell::duck * std::sqrt (blown);
+            surge = Bell::surge * blown;
+            blown = 0.0;
+        }
+        const auto seconds = static_cast<double> (blockSize) / rate;
+        bellBend *= std::exp (-seconds / 0.05);
+        surge *= std::exp (-seconds / 0.35);
+        const auto lowest = soundSpeed / length * (c.ends == 1 ? 0.5 : 1.0);   // twice the tube's own, an octave lower with one end shut
+        for (std::size_t k = 0; k < partialCount; ++k)
+        {
+            const auto f = lowest * Bell::ratios[k] * (1.0 + bellBend);
+            // Higher partials die sooner, as they do in anything solid.
+            const auto lasts = now[toRing] * std::pow (1.0 + f / 400.0, -2.0 * Bell::fall) * (1.0 - now[toDamp]) + 0.06;
+            const auto keep = f < 9000.0 ? std::pow (10.0, -3.0 / (lasts * rate)) : 0.0;
+            for (std::size_t p = 0; p < 2; ++p)
+            {
+                const auto w = twoPi * (f + (p == 1 ? std::min (now[toBeat], 0.03 * f) : 0.0)) / rate;
+                bellCos[2 * k + p] = keep * std::cos (w);
+                bellSin[2 * k + p] = keep * std::sin (w);
+            }
+            // Where it is heard from, and how much of the blow each takes.
+            const auto heard = 0.35 + 0.65 * std::abs (std::sin (pi * static_cast<double> (k + 1) * place));
+            bellLeft[k] = heard * (k % 2 == 1 ? 0.75 : 1.0);
+            bellRight[k] = heard * (k % 2 == 1 ? 1.0 : 0.75);
+        }
+    }
+
+    // The next sample of the bell, and how far the drone gives way to it.
+    void ringBell (double& ringLeft, double& ringRight) noexcept
+    {
+        auto force = 0.0;
+        if (blowAt < blowLong)
+        {
+            const auto x = static_cast<double> (blowAt++) / static_cast<double> (blowLong);
+            force = blowForce * (std::sin (twoPi * x) + Bell::grit * noise() * std::sin (pi * x)) * 9.0 / static_cast<double> (blowLong);
+        }
+        else
+            duckTo *= duckBack;
+        ducked += (duckTo - ducked) * duckIn;
+        ringLeft = ringRight = 0.0;
+        for (std::size_t k = 0; k < partialCount; ++k)
+        {
+            auto out = 0.0;
+            for (std::size_t q = 2 * k; q < 2 * k + 2; ++q)
+            {
+                const auto real = bellRe[q] * bellCos[q] - bellIm[q] * bellSin[q] + force;
+                bellIm[q] = bellRe[q] * bellSin[q] + bellIm[q] * bellCos[q];
+                bellRe[q] = real;
+                out += bellIm[q] * (q % 2 == 1 ? 0.45 : 1.0);
+            }
+            ringLeft += out * bellLeft[k] * Bell::gain;
+            ringRight += out * bellRight[k] * Bell::gain;
+        }
+        bellLoud = std::max (std::abs (ringLeft), bellLoud * bellFades);
     }
 
     void ringTube (const Block& inputLeft, const Block& inputRight, const Controls& c) noexcept
     {
         const auto damp = now[toDamp];
+        tuneBell (c);
+        const auto strainTo = std::min (1.0, now[toStrain] + surge);
         const auto glide = 1.0 - std::exp (-1.0 / (0.02 * fast)), slow = 1.0 - std::exp (-1.0 / (0.05 * fast)), fade = std::exp (-1.0 / (0.0025 * fast));
         const auto nearEnd = c.ends >= 1 ? 1.0 : -1.0, farEnd = c.ends == 2 ? 1.0 : -1.0;   // a shut end sends the wave back as it is, an open one upside down
         const auto detune = twoPi * now[toBeat] / fast;
@@ -449,7 +534,7 @@ private:
             {
                 pitch += (now[toPitch] - pitch) * glide;
                 length += (now[toLength] - length) * slow;
-                strain += (now[toStrain] - strain) * glide;
+                strain += (strainTo - strain) * glide;
                 place += (now[toPlace] - place) * slow;
                 fold += (now[toFold] - fold) * glide;
                 feed += (now[toTubeInput] - feed) * glide;
@@ -513,6 +598,16 @@ private:
             offRight += (wetRight - offRight) * centring;
             wetLeft = (wetLeft - offLeft) * even;
             wetRight = (wetRight - offRight) * even;
+
+            // Strike's bell, and the drone giving way to it.
+            auto ringLeft = 0.0, ringRight = 0.0;
+            ringBell (ringLeft, ringRight);
+            const auto gives = 1.0 - ducked;
+            wetLeft = wetLeft * gives + 0.8 * std::tanh (ringLeft);
+            wetRight = wetRight * gives + 0.8 * std::tanh (ringRight);
+            plainLeft *= gives;
+            plainRight *= gives;
+
             tones += (now[toTonesLevel] - tones) * easing;
             tube += (now[toTubeLevel] - tube) * easing;
 
@@ -699,7 +794,7 @@ private:
             const auto x = static_cast<double> (p) / static_cast<double> (points - 1);
             const auto here = (tapAt (rightLine, at, x * one) + tapAt (leftLine, at, (1.0 - x) * one)) * makeUp;
             pictures.shape[p] = here;
-            pictures.swing[p] = std::max (std::abs (here), pictures.swing[p] * rests);
+            pictures.swing[p] = std::max (std::abs (here) + 0.8 * std::tanh (bellLoud) * std::sin (pi * x), pictures.swing[p] * rests);
         }
         if (++sincePicture < 6)
             return;
@@ -728,6 +823,14 @@ private:
     bool wasPressed = false;
     Mic micLeft {}, micRight {}, toneLeft {}, toneRight {};
     double even = 0.5, offLeft = 0.0, offRight = 0.0, tones = 0.0, tube = 0.0, level = 0.0, usual = 0.0;
+
+    // Strike's bell. blown is a hit waiting to be rung, and how hard.
+    static constexpr std::size_t partialCount = Bell::ratios.size();
+    std::array<double, 2 * partialCount> bellRe {}, bellIm {}, bellCos {}, bellSin {};
+    std::array<double, partialCount> bellLeft {}, bellRight {};
+    double blown = 0.0, blowForce = 0.0, bellBend = 0.0, surge = 0.0, ducked = 0.0, duckTo = 0.0, bellLoud = 0.0;
+    double duckIn = 0.005, duckBack = 0.99995, bellFades = 0.9998;
+    int blowAt = 0, blowLong = 0;
 
     // The grid.
     std::array<double, targetCount> now {}, shownPlaces {};   // the controls as the grid has moved them, and in their dials' own travel
