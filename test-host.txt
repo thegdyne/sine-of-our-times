@@ -1,19 +1,18 @@
-==> test-host 656a778, 24 Dec 15:15
+==> test-host 656a778, 24 Dec 16:02
 ==> Building the test host
-Previous HEAD position was a75b589 Sketch: loads the new vintage parts, and its guide says how to use them [skip ci]
 HEAD is now at 656a778 A plugin can use the vintage set; stepped controls up to 24 positions; auto-test.sh knows Sine of Our Times [skip ci]
 -- Configuring juceaide
 -- Building juceaide
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (0.5s)
+-- Configuring done (0.4s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
 ==> Proving its tests
-Proving the tests on Sine of Our Times 0.1.0
+Proving the tests on Sine of Our Times 0.2.0
 PROVED  Every plugin: opens, and drums come through
           drums go in and nothing comes out, with every control as it opens
 PROVED  Every plugin: any sample rate and block size
@@ -21,7 +20,7 @@ PROVED  Every plugin: any sample rate and block size
 PROVED  Every plugin: play, stop, cycle, jump, tempo, meter
           going round a one bar cycle: the sound broke (not a number)
 PROVED  Every plugin: each control, end to end
-          Column 4 Next Source, end to end: the sound blew up (over +24 dB)
+          Voice, end to end: the sound blew up (over +24 dB)
 PROVED  Every plugin: controls thrown about at once
           10.0 s in: the sound broke (not a number)
 PROVED  Every plugin: a project saved and opened again
@@ -30,14 +29,14 @@ PROVED  Every plugin: a project loaded while it is playing
           not the same loaded while it plays as opened: Beat (0.1974028 opened, 12.6750736 loaded)
 PROVED  expect no clicks: quiet when there is nothing
 PROVED  expect no clicks: hears one 28 dB under the tone
-          14 jump(s) in the tone: -33 dB at bar 1 beat 4 (1.480 s), -33 dB at bar 2 beat 4 (3.330 s), -33 dB at bar 3 beat 1 (4.070 s), -33 dB at bar 1 beat 3 (1.110 s), -33 dB at bar 2 beat 3 (2.960 s), -33 dB at bar 2 beat 1 (2.220 s)
+          14 jump(s) in the tone: -38 dB at bar 1 beat 4 (1.480 s), -39 dB at bar 2 beat 3 (2.960 s), -39 dB at bar 2 beat 4 (3.700 s), -39 dB at bar 3 beat 4 (5.550 s), -39 dB at bar 2 beat 4 (3.330 s), -39 dB at bar 3 beat 1 (4.070 s)
 MISSED  expect nothing between beats: quiet when there is nothing
           prove  expect nothing between beats: no beats heard
 PROVED  expect nothing between beats: hears one 28 dB under the tone
           prove  expect nothing between beats: no beats heard
 NOT ALL PROVED
 ==> Playing Bad Channel as installed
-Bad Channel 0.1.0, AudioUnit, 24 Dec 2026 3:15:20pm
+Bad Channel 0.1.0, AudioUnit, 24 Dec 2026 4:02:13pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -58,7 +57,7 @@ PASS  Every plugin: a project loaded while it is playing
 
 6 passed, 1 failed
 ==> Playing Sloth No More as installed
-Sloth No More 0.1.0, AudioUnit, 24 Dec 2026 3:15:26pm
+Sloth No More 0.1.0, AudioUnit, 24 Dec 2026 4:02:20pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -78,7 +77,7 @@ PASS  Every plugin: a project loaded while it is playing
 
 7 passed, 0 failed
 ==> Playing Spectral Five as installed
-Spectral Five 0.2.0, AudioUnit, 24 Dec 2026 3:15:34pm
+Spectral Five 0.2.0, AudioUnit, 24 Dec 2026 4:02:29pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -99,7 +98,7 @@ PASS  Every plugin: a project loaded while it is playing
 
 6 passed, 1 failed
 ==> Playing ForeHead Looper as installed
-ForeHead Looper 1.2.0, AudioUnit, 24 Dec 2026 3:15:40pm
+ForeHead Looper 1.2.0, AudioUnit, 24 Dec 2026 4:02:35pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -119,7 +118,7 @@ PASS  Every plugin: a project loaded while it is playing
 
 7 passed, 0 failed
 ==> Playing Hold Music as installed
-Hold Music 0.1.0, AudioUnit, 24 Dec 2026 3:15:48pm
+Hold Music 0.1.0, AudioUnit, 24 Dec 2026 4:02:43pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
