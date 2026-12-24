@@ -1,19 +1,97 @@
 # Sine of Our Times
 
-A drone instrument by Rumination Lab, with the look of old laboratory equipment. Three tones ring a tube of air, and a grid lets
-anything that moves in it move almost any control: press a row, click a dial; press a column, click a display. It plays by itself,
-and whatever you send it rings the tube too.
+A drone instrument with the look of old laboratory equipment, by Rumination Lab. Three tones ring a tube of air, and a grid lets
+anything that moves in it move almost any control. It plays by itself. Send it a voice and that rings the tube too.
 
-Not released yet.
+![The Sine of Our Times panel](docs/images/panel.jpg)
 
-## In Logic
+For macOS (AU, VST3 and a standalone app). Free and open source.
 
-Make a software instrument track and choose **AU MIDI-controlled Effects**, **Rumination Lab**, **Sine of Our Times** in its Instrument
-slot. It sounds straight away. To send a track through the tube, pick it in **Side Chain** at the top of the plugin's window.
+## Install
 
-## Build
+### macOS 11 or newer, Apple Silicon or Intel
 
-On a Mac: `git submodule update --init --recursive`, then `scripts/build-local.sh`. `scripts/test-plugin.sh` tests it as well.
-How it works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What it does: [docs/SPEC.md](docs/SPEC.md).
+Paste this into Terminal, then quit and reopen your DAW:
 
-Made with [Open Starter](https://github.com/thegdyne/open-starter). Licence: [LICENSE](LICENSE).
+```bash
+curl -fsSL https://raw.githubusercontent.com/thegdyne/sine-of-our-times/main/scripts/install-mac.sh | bash
+```
+
+It installs the AU and the VST3 for you only, with no password. Logic uses the AU; Ableton and Bitwig
+can use the VST3. The plugin isn't signed by Apple. If you download the zip with a browser instead,
+macOS will block it until you clear that.
+
+### Linux and Windows
+
+Not yet.
+
+## Set it up
+
+**In Logic,** make a new software instrument track. In its Instrument slot, choose **AU MIDI-controlled Effects**, **Rumination
+Lab**, **Sine of Our Times**. It sounds straight away. To send a track through the tube, pick it in **Side Chain** in the plugin
+window's header.
+
+**In Bitwig, Ableton and most DAWs,** put it on a track as an effect. It sounds with nothing coming in.
+
+## Start here
+
+1. Turn **Pitch** and **Length**. The tube rings loudest when the two agree, and the screen says how close they are.
+2. Turn up **Fold** and **Strain** for more overtones. Past 70% Strain, the tube feeds itself.
+3. Hit **Strike**, then change **Ring** and hit it again.
+4. Press **Example** in Modulation, and slide **Coupling** to the right.
+
+Rest the pointer on anything to see what it does.
+
+## The grid
+
+Four columns are what moves. Five rows are what gets moved. A knob where they cross says how far. It carries no sound, only
+movement.
+
+- **Patch a row:** press its name, then click the dial, fader, switch or button it should move. There are twenty.
+- **Patch a column:** press its name, then click one of the displays on the screen: the tones beating, the tube's level, the
+  overtones, Drift, the Memory's steps, or how loud or how bright the input is.
+- **The same source in two columns** gives two versions of it, spread round the circle, so they never move alike.
+- **Coupling** is how much of the grid is at work. At None, everything stays where you set it.
+- **Reset** empties the grid and patches it back as it was at the start.
+
+A dial being moved lights from where you set it to where it has got to.
+
+## The controls
+
+- **Tones:** **Pitch**, **Interval** (the third tone, as a multiple of Pitch), **Beat** (how often the first two swell against each
+  other) and **Fold** (folds the tops of the wave back down on themselves).
+- **Memory:** a loop of eight steps. **Hold** fully up repeats it for ever; lower, it gets rewritten as it goes. **Step by** its
+  own **Rate**, the tones' beating, or hits in the input.
+- **Tube:** **From tones** and **From input** are what goes in. **Length**, **Listen** (where along it the microphone is: you can
+  drag it on the screen), **Ring**, **Strain** and **Ends** (open, or shut at one end or both). **Strike** hits it like a bell, tuned
+  to the tube, and the drone gives way. **Damp** is a hand on it.
+- **Output:** **Sift** drops the quieter overtones first, until only the strongest are left. Then the levels of the tones, the
+  tube and the room, and which **Room**.
+- **Level:** the meter and **Volume**. All the way down is silent.
+- **FINE** (CC 99): while it is held, the knobs on your MIDI controller move in fine steps.
+
+Sift takes 85 ms to work. While it is up, or the grid is turned up into it, everything is heard that much later. Leave it at 0 to
+play Strike in time.
+
+Hold Shift while dragging for fine control, and double-click a control to reset it. Right-click a control to learn a MIDI CC.
+A control's tooltip has its CC; the grid's own knobs have none until you give them one. To patch a row from a controller (CC 91 to 95), keep the window open: press, then move the
+control it should have.
+Every control, its range and default: [docs/CONTROLS.md](docs/CONTROLS.md). Default CCs:
+[source/capsules/sine-of-our-times/midi-map.json](source/capsules/sine-of-our-times/midi-map.json).
+
+## Build it
+
+It is a JUCE plugin made from [Open Starter](https://github.com/thegdyne/open-starter) and
+[Pamplejuce](https://github.com/sudara/pamplejuce).
+
+- macOS: `scripts/build-local.sh` builds and installs the AU and the VST3, and validates the AU.
+  `scripts/package-mac.sh` makes the release zip.
+- Tests: `scripts/auto-test.sh` tests every push to `sine-of-our-times-next` on your own Mac: the unit tests, then the plugin played
+  in a test host.
+- How the code works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+- The browser sketch it was made from, with sound: [sketch.html](source/capsules/sine-of-our-times/handoff/sketch.html). Download it
+  and open it in Chrome.
+
+## Licence
+
+[AGPL-3.0](LICENSE).
