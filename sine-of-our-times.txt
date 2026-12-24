@@ -1,6 +1,6 @@
-==> sine-of-our-times f9a2765, 24 Dec 14:32
-Previous HEAD position was 14ed9ce Merge branch 'starter-next' of https://github.com/thegdyne/open-starter into sine-of-our-times-next
-HEAD is now at f9a2765 The sound goes round Sift while it is off: 3 ms late, not 88; docs/CONTROLS.md from the plugin
+==> sine-of-our-times 8bb8ec5, 24 Dec 14:48
+Previous HEAD position was f9a2765 The sound goes round Sift while it is off: 3 ms late, not 88; docs/CONTROLS.md from the plugin
+HEAD is now at 8bb8ec5 Strike rings a bell of its own, tuned to the tube, and the drone gives way to it (sketch v14)
 ==> Building the test host
 HEAD is now at a75b589 Sketch: loads the new vintage parts, and its guide says how to use them [skip ci]
 -- Configuring juceaide
@@ -13,7 +13,7 @@ HEAD is now at a75b589 Sketch: loads the new vintage parts, and its guide says h
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-HEAD is now at f9a2765 The sound goes round Sift while it is off: 3 ms late, not 88; docs/CONTROLS.md from the plugin
+HEAD is now at 8bb8ec5 Strike rings a bell of its own, tuned to the tube, and the drone gives way to it (sketch v14)
 ==> Building the unit tests
 -- Version: 0.1.0
 -- CMake version: 4.5.1
@@ -36,7 +36,7 @@ HEAD is now at f9a2765 The sound goes round Sift while it is off: 3 ms late, not
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.7s)
+-- Configuring done (1.6s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/sine-of-our-times-auto/Builds/local
 [0/2] Re-checking globbed directories...
@@ -47,32 +47,41 @@ HEAD is now at f9a2765 The sound goes round Sift while it is off: 3 ms late, not
 [5/21] Building CXX object CMakeFiles/Tests.dir/tests/PageFiles.cpp.o
 [6/21] Building CXX object CMakeFiles/Tests.dir/tests/ArchitectureDocs.cpp.o
 [7/21] Building CXX object CMakeFiles/Tests.dir/tests/EditorBurst.cpp.o
-[8/21] Building CXX object CMakeFiles/Tests.dir/tests/PluginBasics.cpp.o
-[9/21] Building CXX object CMakeFiles/Tests.dir/tests/StateAndLatency.cpp.o
-[10/21] Building CXX object CMakeFiles/Tests.dir/tests/StateData.cpp.o
+[8/21] Building CXX object CMakeFiles/Tests.dir/tests/StateAndLatency.cpp.o
+[9/21] Building CXX object CMakeFiles/Tests.dir/tests/StateData.cpp.o
+[10/21] Building CXX object CMakeFiles/Tests.dir/tests/PluginBasics.cpp.o
 [11/21] Building CXX object CMakeFiles/Tests.dir/tests/PluginFoundation.cpp.o
 [12/21] Building CXX object CMakeFiles/Tests.dir/tests/MidiThreads.cpp.o
 [13/21] Building CXX object CMakeFiles/Tests.dir/tests/MidiMap.cpp.o
-[14/21] Building CXX object CMakeFiles/Tests.dir/tests/WebParameterSync.cpp.o
-[15/21] Building CXX object CMakeFiles/Tests.dir/tests/TypedValues.cpp.o
-[16/21] Building CXX object CMakeFiles/Tests.dir/tests/MidiLearn.cpp.o
+[14/21] Building CXX object CMakeFiles/Tests.dir/tests/TypedValues.cpp.o
+[15/21] Building CXX object CMakeFiles/Tests.dir/tests/MidiLearn.cpp.o
+[16/21] Building CXX object CMakeFiles/Tests.dir/tests/WebParameterSync.cpp.o
 [17/21] Building CXX object CMakeFiles/Tests.dir/source/capsules/sine-of-our-times/tests/SineOfOurTimes.cpp.o
 [18/21] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
 [19/21] Building CXX object CMakeFiles/Tests.dir/source/PluginProcessor.cpp.o
 [20/21] Linking CXX executable Tests
 ==> Unit tests
-Randomness seeded to: 2444607775
+Randomness seeded to: 3282917181
 ===============================================================================
-All tests passed (203526 assertions in 179 test cases)
+All tests passed (203532 assertions in 180 test cases)
 
 Filters: [.write-controls-doc] [.write-controls-doc]
-Randomness seeded to: 615428993
+Randomness seeded to: 1541181178
 ===============================================================================
 All tests passed (2 assertions in 1 test case)
 
 ==> docs/CONTROLS.md is up to date
+==> Logic is open: waiting for it to be quit before installing
+==> Logic is open: waiting for it to be quit before installing
+==> Logic is open: waiting for it to be quit before installing
+==> Logic is open: waiting for it to be quit before installing
+==> Logic is open: waiting for it to be quit before installing
+==> Logic is open: waiting for it to be quit before installing
+==> Logic is open: waiting for it to be quit before installing
+==> Logic is open: waiting for it to be quit before installing
+==> Logic is open: waiting for it to be quit before installing
 ==> Building and installing the plugin
-==> Building f9a2765 The sound goes round Sift while it is off: 3 ms late, not 88; docs/CONTROLS.md from the plugin
+==> Building 8bb8ec5 Strike rings a bell of its own, tuned to the tube, and the drone gives way to it (sketch v14)
 -- Version: 0.1.0
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
@@ -147,8 +156,8 @@ creating ~/src/sine-of-our-times-auto/Builds/local/Pamplejuce_artefacts/Release/
 ==> Building the test host
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-==> Playing Sine of Our Times, installed 24 Dec 14:33, 1 script(s) of its own
-Sine of Our Times 0.1.0, AudioUnit, 24 Dec 2026 2:33:26pm
+==> Playing Sine of Our Times, installed 24 Dec 14:58, 1 script(s) of its own
+Sine of Our Times 0.1.0, AudioUnit, 24 Dec 2026 2:58:21pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -174,4 +183,4 @@ PASS  What the grid is patched to comes back with the project
 
 10 passed, 0 failed
 ==> ALL PASSED
-==> ALL PASSED: f9a2765 The sound goes round Sift while it is off: 3 ms late, not 88; docs/CONTROLS.md from the plugin
+==> ALL PASSED: 8bb8ec5 Strike rings a bell of its own, tuned to the tube, and the drone gives way to it (sketch v14)
