@@ -1,6 +1,6 @@
-==> forehead-looper 6267c71, 24 Dec 18:46
-Previous HEAD position was 1eab521 1.2.1: Light on Linux [package]
-HEAD is now at 6267c71 1.2.1: its version everywhere a release has it, and the Mac zip's script [package]
+==> forehead-looper 83490d2, 24 Dec 19:13
+Previous HEAD position was 6267c71 1.2.1: its version everywhere a release has it, and the Mac zip's script [package]
+HEAD is now at 83490d2 1.2.1: the panel redraws only what has changed [package]
 ==> Building the test host
 HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
 -- Configuring juceaide
@@ -8,52 +8,13 @@ HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (0.5s)
+-- Configuring done (0.4s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-HEAD is now at 6267c71 1.2.1: its version everywhere a release has it, and the Mac zip's script [package]
+HEAD is now at 83490d2 1.2.1: the panel redraws only what has changed [package]
 ==> Building the unit tests
--- Version: 1.2.1
--- CMake version: 4.5.1
--- CMAKE_BUILD_TYPE: Release
--- Compiler: AppleClang 21.0.0.21000401
--- System: Darwin arm64
--- Generator: Ninja
--- CPM: Adding package Catch2@3.8.1 (v3.8.1)
--- Configuring juceaide
--- Building juceaide
--- Exporting juceaide
--- Testing juceaide
--- Finished setting up juceaide
--- Building CLAP with CLAP_CXX_STANDARD=17
--- CLAP version: 1.2.7
--- Creating CLAP Pamplejuce_CLAP from Pamplejuce
--- Setting Misbehaviour handler level to 'Ignore'
--- Setting Checking handler level to 'Minimal'
--- Setting event resolution to 0 samples (no sample-accurate automation)
--- Setting "Always split block" to OFF
--- Setting "Use JUCE parameter ranges" to OFF
--- Copy After Build
--- Configuring done (3.5s)
--- Generating done (0.2s)
--- Build files have been written to: ~/src/forehead-looper-auto/Builds/local
-[0/2] Re-checking globbed directories...
-ninja: no work to do.
-==> Unit tests
-Randomness seeded to: 385507745
-===============================================================================
-All tests passed (368616 assertions in 79 test cases)
-
-Filters: [.write-controls-doc] [.write-controls-doc]
-Randomness seeded to: 427343361
-===============================================================================
-All tests passed (2 assertions in 1 test case)
-
-==> docs/CONTROLS.md is up to date
-==> Building and installing the plugin
-==> Building 6267c71 1.2.1: its version everywhere a release has it, and the Mac zip's script [package]
 -- Version: 1.2.1
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
@@ -79,11 +40,93 @@ All tests passed (2 assertions in 1 test case)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/forehead-looper-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/2] Building VST3 manifest helper for Pamplejuce
+[1/19] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
+[2/10] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp.o
+[3/10] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp.o
+[4/10] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp.o
+[5/10] Building CXX object CMakeFiles/Tests.dir/tests/PageFiles.cpp.o
+[6/10] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
+[7/10] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
+[8/10] Linking CXX static library libCapsulePage.a
+[9/10] Linking CXX executable Tests
+==> Unit tests
+Randomness seeded to: 2982836328
+===============================================================================
+All tests passed (368616 assertions in 79 test cases)
+
+Filters: [.write-controls-doc] [.write-controls-doc]
+Randomness seeded to: 4253940846
+===============================================================================
+All tests passed (2 assertions in 1 test case)
+
+==> docs/CONTROLS.md is up to date
+==> Building and installing the plugin
+==> Building 83490d2 1.2.1: the panel redraws only what has changed [package]
+-- Version: 1.2.1
+-- CMake version: 4.5.1
+-- CMAKE_BUILD_TYPE: Release
+-- Compiler: AppleClang 21.0.0.21000401
+-- System: Darwin arm64
+-- Generator: Ninja
+-- CPM: Adding package Catch2@3.8.1 (v3.8.1)
+-- Configuring juceaide
+-- Building juceaide
+-- Exporting juceaide
+-- Testing juceaide
+-- Finished setting up juceaide
+-- Building CLAP with CLAP_CXX_STANDARD=17
+-- CLAP version: 1.2.7
+-- Creating CLAP Pamplejuce_CLAP from Pamplejuce
+-- Setting Misbehaviour handler level to 'Ignore'
+-- Setting Checking handler level to 'Minimal'
+-- Setting event resolution to 0 samples (no sample-accurate automation)
+-- Setting "Always split block" to OFF
+-- Setting "Use JUCE parameter ranges" to OFF
+-- Copy After Build
+-- Configuring done (3.4s)
+-- Generating done (0.2s)
+-- Build files have been written to: ~/src/forehead-looper-auto/Builds/local
+[0/2] Re-checking globbed directories...
+[1/6] Building VST3 manifest helper for Pamplejuce
 -- Configuring done (0.0s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/forehead-looper-auto/Builds/local/vst3_helpers/Pamplejuce
 ninja: no work to do.
+[2/6] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[3/6] Linking CXX static library "Pamplejuce_artefacts/Release/libForeHead Looper_SharedCode.a"
+[4/6] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/ForeHead Looper.component/Contents/MacOS/ForeHead Looper"
+~/src/forehead-looper-auto/Builds/local/Pamplejuce_artefacts/Release/AU/ForeHead Looper.component: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+~/src/forehead-looper-auto/Builds/local/Pamplejuce_artefacts/Release/AU/ForeHead Looper.component: replacing existing signature
+-- Destination ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/MacOS/ForeHead Looper
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/PkgInfo
+[5/6] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3/Contents/MacOS/ForeHead Looper"
+~/src/forehead-looper-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+~/src/forehead-looper-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3: replacing existing signature
+removing moduleinfo.json
+creating ~/src/forehead-looper-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3/Contents/Resources/moduleinfo.json
+-- Destination ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3 exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/MacOS/ForeHead Looper
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/Resources/moduleinfo.json
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/PkgInfo
 ==> Installed ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component
 ==> Installed ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3
 ==> Running auval aumf Fhlp Rmlb (try 1)
@@ -92,8 +135,8 @@ ninja: no work to do.
 ==> Building the test host
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-==> Playing ForeHead Looper, installed 24 Dec 18:29, 0 script(s) of its own
-ForeHead Looper 1.2.1, AudioUnit, 24 Dec 2026 6:46:55pm
+==> Playing ForeHead Looper, installed 24 Dec 19:14, 0 script(s) of its own
+ForeHead Looper 1.2.1, AudioUnit, 24 Dec 2026 7:14:06pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -115,26 +158,12 @@ PASS  Every plugin: a project loaded while it is playing
 ==> ALL PASSED
 ==> Making the release zip
 -- Version: 1.2.1
--- The C compiler identification is AppleClang 21.0.0.21000401
--- The CXX compiler identification is AppleClang 21.0.0.21000401
--- Detecting C compiler ABI info
--- Detecting C compiler ABI info - done
--- Check for working C compiler: /usr/bin/cc - skipped
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /usr/bin/c++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
 -- Compiler: AppleClang 21.0.0.21000401
 -- System: Darwin arm64
 -- Generator: Ninja
 -- CPM: Adding package Catch2@3.8.1 (v3.8.1)
--- Performing Test HAVE_FLAG__ffile_prefix_map__Users_user_src_forehead_looper_auto_Builds_package__deps_catch2_src__
--- Performing Test HAVE_FLAG__ffile_prefix_map__Users_user_src_forehead_looper_auto_Builds_package__deps_catch2_src__ - Success
 -- Configuring juceaide
 -- Building juceaide
 -- Exporting juceaide
@@ -150,130 +179,24 @@ PASS  Every plugin: a project loaded while it is playing
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
 -- INTEL IPP FOUND at ~/src/forehead-looper-auto/Builds/package/_deps/ipp_include-src
--- Configuring done (23.3s)
+-- Configuring done (3.6s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/forehead-looper-auto/Builds/package
 [0/2] Re-checking globbed directories...
-[1/112] Copying OS X Content 'Pamplejuce_artefacts/Release/Standalone/ForeHead Looper.app/Contents/Resources/RecentFilesMenuTemplate.nib'
-[2/112] Copying OS X Content 'Pamplejuce_artefacts/Release/AU/ForeHead Looper.component/Contents/Resources/AppIcon.icns'
-[3/112] Copying OS X Content 'Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3/Contents/Resources/AppIcon.icns'
-[4/112] Copying OS X Content 'Pamplejuce_artefacts/Release/Standalone/ForeHead Looper.app/Contents/Resources/AppIcon.icns'
-[5/112] Generating juce_binarydata_PluginUI/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_PluginUI/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_PluginUI/JuceLibraryCode/PluginUI.h
-[6/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData5.cpp.o
-[7/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData2.cpp.o
-[8/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData4.cpp.o
-[9/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData6.cpp.o
-[10/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData7.cpp.o
-[11/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData8.cpp.o
-[12/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData1.cpp.o
-[13/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData9.cpp.o
-[14/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData3.cpp.o
-[15/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData10.cpp.o
-[16/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData11.cpp.o
-[17/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData12.cpp.o
-[18/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData13.cpp.o
-[19/112] Building CXX object CMakeFiles/PluginUI.dir/juce_binarydata_PluginUI/JuceLibraryCode/BinaryData14.cpp.o
-[20/112] Linking CXX static library libPluginUI.a
-[21/112] Building CXX object modules/clap-juce-extensions/CMakeFiles/clap_juce_extensions.dir/src/extensions/clap-juce-extensions.cpp.o
-[22/112] Linking CXX static library modules/clap-juce-extensions/libclap_juce_extensions.a
-[23/112] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
-[24/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp.o
-[25/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp.o
-[26/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp.o
-[27/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp.o
-[28/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp.o
-[29/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp.o
-[30/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp.o
-[31/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp.o
-[32/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp.o
-[33/112] Building VST3 manifest helper for Pamplejuce
--- The CXX compiler identification is AppleClang 21.0.0.21000401
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /usr/bin/c++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- Configuring done (0.3s)
+[1/22] Building VST3 manifest helper for Pamplejuce
+-- Configuring done (0.0s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/forehead-looper-auto/Builds/package/vst3_helpers/Pamplejuce
-[1/2] Building CXX object CMakeFiles/vst3_helper.dir~/src/forehead-looper-auto/JUCE/modules/juce_audio_plugin_client/VST3/juce_VST3ManifestHelper.cpp.o
-[2/2] Linking CXX executable vst3_helper
-[34/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp.o
-[35/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp.o
-[36/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
-[37/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_2.c.o
-[38/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_3.c.o
-[39/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libjpg_1.c.o
-[40/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_libpng.c.o
-[41/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
-[42/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp.o
-[43/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
-[44/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core_zlib.c.o
-[45/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
-[46/112] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
-[47/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
-[48/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
-[49/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_lunasvg.c.o
-[50/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
-[51/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
-[52/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
-[53/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_events/juce_events.mm.o
-[54/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
-[55/112] Building CXX object CMakeFiles/Pamplejuce.dir/modules/melatonin_inspector/melatonin_inspector.cpp.o
-[56/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_1.c.o
-[57/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
-[58/112] Building C object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats_flac_2.c.o
-[59/112] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
-[60/112] Linking CXX static library libCapsulePage.a
-[61/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
-[62/112] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginProcessor.cpp.o
-[63/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
-[64/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
-[65/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_utils/juce_audio_utils.mm.o
-[66/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_core/juce_core.mm.o
-[67/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_formats/juce_audio_formats.mm.o
-[68/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_dsp/juce_dsp.mm.o
-[69/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_audio_devices/juce_audio_devices.mm.o
-[70/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
-[71/112] Building CXX object CMakeFiles/Pamplejuce.dir/JUCE/modules/juce_graphics/juce_graphics.mm.o
-[72/112] Linking CXX static library "Pamplejuce_artefacts/Release/libForeHead Looper_SharedCode.a"
-[73/112] Generating Pamplejuce_artefacts/JuceLibraryCode/Pamplejuce_Standalone/PkgInfo
-[74/112] Generating Pamplejuce_artefacts/JuceLibraryCode/Pamplejuce_AU/PkgInfo
-[75/112] Generating Pamplejuce_artefacts/JuceLibraryCode/Pamplejuce_VST3/PkgInfo
-[76/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[77/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[78/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[79/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[80/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[81/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[82/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[83/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[84/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[85/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[86/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[87/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[88/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[89/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[90/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[91/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[92/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[93/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[94/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[95/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[96/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[97/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[98/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[99/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.mm.o
-[100/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[101/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[102/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AUv3.mm.o
-[103/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.mm.o
-[104/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.mm.o
-[105/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_2.mm.o
-[106/112] Building CXX object CMakeFiles/Pamplejuce_Standalone.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[107/112] Building CXX object CMakeFiles/Pamplejuce_AU.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_AU_1.mm.o
-[108/112] Building CXX object CMakeFiles/Pamplejuce_VST3.dir/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.mm.o
-[109/112] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/ForeHead Looper.component/Contents/MacOS/ForeHead Looper"
+ninja: no work to do.
+[2/22] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
+[3/13] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp.o
+[4/13] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp.o
+[5/13] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp.o
+[6/13] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[7/13] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
+[8/13] Linking CXX static library libCapsulePage.a
+[9/13] Linking CXX static library "Pamplejuce_artefacts/Release/libForeHead Looper_SharedCode.a"
+[10/13] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/ForeHead Looper.component/Contents/MacOS/ForeHead Looper"
 ~/src/forehead-looper-auto/Builds/package/Pamplejuce_artefacts/Release/AU/ForeHead Looper.component: code object is not signed at all
 -- Replacing invalid signature with ad-hoc signature
 ~/src/forehead-looper-auto/Builds/package/Pamplejuce_artefacts/Release/AU/ForeHead Looper.component: replacing existing signature
@@ -288,16 +211,12 @@ PASS  Every plugin: a project loaded while it is playing
 -- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/Resources/AppIcon.icns
 -- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/Info.plist
 -- Installing: ~/Library/Audio/Plug-Ins/Components/ForeHead Looper.component/Contents/PkgInfo
-[110/112] Linking CXX executable "Pamplejuce_artefacts/Release/Standalone/ForeHead Looper.app/Contents/MacOS/ForeHead Looper"
-[111/112] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3/Contents/MacOS/ForeHead Looper"
+[11/13] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3/Contents/MacOS/ForeHead Looper"
 ~/src/forehead-looper-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3: code object is not signed at all
 -- Replacing invalid signature with ad-hoc signature
 ~/src/forehead-looper-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3: replacing existing signature
 removing moduleinfo.json
 creating ~/src/forehead-looper-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3/Contents/Resources/moduleinfo.json
-~/src/forehead-looper-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3: a sealed resource is missing or invalid
--- Replacing invalid signature with ad-hoc signature
-~/src/forehead-looper-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/ForeHead Looper.vst3: replacing existing signature
 -- Destination ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3 exists, overwriting
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents
@@ -310,8 +229,9 @@ creating ~/src/forehead-looper-auto/Builds/package/Pamplejuce_artefacts/Release/
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/Resources/moduleinfo.json
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/Info.plist
 -- Installing: ~/Library/Audio/Plug-Ins/VST3/ForeHead Looper.vst3/Contents/PkgInfo
+[12/13] Linking CXX executable "Pamplejuce_artefacts/Release/Standalone/ForeHead Looper.app/Contents/MacOS/ForeHead Looper"
 Builds/package/zip/AU/ForeHead Looper.component: replacing existing signature
 Builds/package/zip/VST3/ForeHead Looper.vst3: replacing existing signature
 Builds/package/zip/Standalone/ForeHead Looper.app: replacing existing signature
-PACKAGED: ~/Desktop/ForeHead Looper-1.2.1-macOS.zip, 113M, e9d75ac64ba4e9b1d35ab9442c4ac21a69a3380396ac10964b61c6c56d669241
-==> ALL PASSED: 6267c71 1.2.1: its version everywhere a release has it, and the Mac zip's script [package]
+PACKAGED: ~/Desktop/ForeHead Looper-1.2.1-macOS.zip,  97M, 5ad112eb8f0b866cd82b788b9047ce732ae67c2af7a704b6ccde580011b07cd0
+==> ALL PASSED: 83490d2 1.2.1: the panel redraws only what has changed [package]
