@@ -1,0 +1,29 @@
+# It is a drone: it sounds with nothing coming in, and its ceiling is just under 0 dB.
+loudest 0 dB
+
+test It sounds with nothing coming in, playing or not
+run 2 seconds
+listen 2 seconds
+expect sound
+play
+listen 2 seconds
+expect sound
+stop
+listen 2 seconds
+expect sound
+
+test Volume all the way down is silent
+set Volume -60
+run 2 seconds
+listen 2 seconds
+expect silence
+
+test What the grid is patched to comes back with the project
+set Row 1 Target Strike
+set Column 1 Source Drift
+set Column 1 to Row 1 80
+run 1 second
+reopen
+run 2 seconds
+listen 2 seconds
+expect sound

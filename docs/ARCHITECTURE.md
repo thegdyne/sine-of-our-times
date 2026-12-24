@@ -12,7 +12,12 @@ in every capsule, all in namespace `capsule`: its parameter lists (`Parameters.h
 (`midi-map.json`), its page or its controls, with its images and fonts (`ui/`), and its own tests (`tests/`). Everything else
 in `source/` is the framework. `CAPSULE_DIR` in CMakeLists.txt picks the capsule: it is on the
 include path, so the framework includes `<Capsule.h>` and `<Parameters.h>` by name, and CMake
-builds only that capsule's sources, `ui/` folder, map and tests. There is one capsule, `example`.
+builds only that capsule's sources, `ui/` folder, map and tests. This plugin's is
+`sine-of-our-times`; `example` is the starter's.
+
+Sine of Our Times' sound is `Sound.h` in its capsule, a port of the sketch's (`handoff/sketch.html`) that works in blocks of 128
+samples. `Capsule.h` fills those from the host's and does the buttons. `tests/SketchTakes.h` holds what the sketch plays with
+nine settings, and the tests compare the two.
 
 ## Signal path
 
@@ -125,6 +130,10 @@ Files that several capsules' pages use go in `source/library/<name>/page/`. A ca
 in the plugin. The build finds those names in `index.html` and embeds the `page/` folder of each
 library it names, and no others; one with no files stops the build. Only `index.html` is searched,
 so a library that a script or style sheet loads has to be named there too.
+
+A page that loads anything from a library's `vintage/` folder gets that too, at `library/<name>/vintage/`. The rendered
+pictures are large, so a page can name the ones it uses, and only those are embedded:
+`<!-- pictures: knob_small vintage_dial vintage_screw -->`. Without that line, all of them are.
 
 ### Every page
 
