@@ -1,5 +1,6 @@
-==> bad-channel f98a219, 24 Dec 18:40
-HEAD is now at f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
+==> bad-channel 2d3f8dd, 24 Dec 20:32
+Previous HEAD position was f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
+HEAD is now at 2d3f8dd 0.1.1: the screen and the capacitors take turns on Linux [package]
 ==> Building the test host
 HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
 -- Configuring juceaide
@@ -12,7 +13,7 @@ HEAD is now at a60cb33 The panel check fails a filter over a big part of a panel
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-HEAD is now at f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
+HEAD is now at 2d3f8dd 0.1.1: the screen and the capacitors take turns on Linux [package]
 ==> Building the unit tests
 -- Version: 0.1.1
 -- CMake version: 4.5.1
@@ -39,20 +40,27 @@ HEAD is now at f98a219 0.1.1: its version everywhere a release has it, and the M
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/bad-channel-auto/Builds/local
 [0/2] Re-checking globbed directories...
-ninja: no work to do.
+[1/19] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
+[2/9] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp.o
+[3/9] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp.o
+[4/9] Building CXX object CMakeFiles/Tests.dir/tests/PageFiles.cpp.o
+[5/9] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
+[6/9] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
+[7/9] Linking CXX static library libCapsulePage.a
+[8/9] Linking CXX executable Tests
 ==> Unit tests
-Randomness seeded to: 2250092490
+Randomness seeded to: 3216803622
 ===============================================================================
 All tests passed (145039 assertions in 98 test cases)
 
 Filters: [.write-controls-doc] [.write-controls-doc]
-Randomness seeded to: 948570634
+Randomness seeded to: 1290329858
 ===============================================================================
 All tests passed (2 assertions in 1 test case)
 
 ==> docs/CONTROLS.md is up to date
 ==> Building and installing the plugin
-==> Building f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
+==> Building 2d3f8dd 0.1.1: the screen and the capacitors take turns on Linux [package]
 -- Version: 0.1.1
 -- CMake version: 4.5.1
 -- CMAKE_BUILD_TYPE: Release
@@ -74,15 +82,50 @@ All tests passed (2 assertions in 1 test case)
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.6s)
+-- Configuring done (1.7s)
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/bad-channel-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/2] Building VST3 manifest helper for Pamplejuce
--- Configuring done (0.0s)
+[1/6] Building VST3 manifest helper for Pamplejuce
+-- Configuring done (0.1s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/bad-channel-auto/Builds/local/vst3_helpers/Pamplejuce
 ninja: no work to do.
+[2/6] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[3/6] Linking CXX static library "Pamplejuce_artefacts/Release/libBad Channel_SharedCode.a"
+[4/6] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Bad Channel.component/Contents/MacOS/Bad Channel"
+~/src/bad-channel-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Bad Channel.component: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+~/src/bad-channel-auto/Builds/local/Pamplejuce_artefacts/Release/AU/Bad Channel.component: replacing existing signature
+-- Destination ~/Library/Audio/Plug-Ins/Components/Bad Channel.component exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/MacOS/Bad Channel
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/PkgInfo
+[5/6] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Bad Channel.vst3/Contents/MacOS/Bad Channel"
+~/src/bad-channel-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Bad Channel.vst3: code has no resources but signature indicates they must be present
+-- Replacing invalid signature with ad-hoc signature
+~/src/bad-channel-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Bad Channel.vst3: replacing existing signature
+removing moduleinfo.json
+creating ~/src/bad-channel-auto/Builds/local/Pamplejuce_artefacts/Release/VST3/Bad Channel.vst3/Contents/Resources/moduleinfo.json
+-- Destination ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3 exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/MacOS/Bad Channel
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/Resources/moduleinfo.json
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/PkgInfo
 ==> Installed ~/Library/Audio/Plug-Ins/Components/Bad Channel.component
 ==> Installed ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3
 ==> Running auval aumf BdCh Rmlb (try 1)
@@ -91,8 +134,8 @@ ninja: no work to do.
 ==> Building the test host
 [0/2] Re-checking globbed directories...
 ninja: no work to do.
-==> Playing Bad Channel, installed 24 Dec 18:36, 1 script(s) of its own
-Bad Channel 0.1.1, AudioUnit, 24 Dec 2026 6:40:46pm
+==> Playing Bad Channel, installed 24 Dec 20:33, 1 script(s) of its own
+Bad Channel 0.1.1, AudioUnit, 24 Dec 2026 8:33:07pm
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -139,13 +182,54 @@ PASS  Every plugin: a project loaded while it is playing
 -- Generating done (0.2s)
 -- Build files have been written to: ~/src/bad-channel-auto/Builds/package
 [0/2] Re-checking globbed directories...
-[1/2] Building VST3 manifest helper for Pamplejuce
+[1/22] Building VST3 manifest helper for Pamplejuce
 -- Configuring done (0.0s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/bad-channel-auto/Builds/package/vst3_helpers/Pamplejuce
 ninja: no work to do.
+[2/22] Generating juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_CapsulePage/JuceLibraryCode/CapsulePage.h
+[3/12] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData3.cpp.o
+[4/12] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData5.cpp.o
+[5/12] Building CXX object CMakeFiles/Pamplejuce.dir/source/PluginEditor.cpp.o
+[6/12] Building CXX object CMakeFiles/CapsulePage.dir/juce_binarydata_CapsulePage/JuceLibraryCode/BinaryData1.cpp.o
+[7/12] Linking CXX static library libCapsulePage.a
+[8/12] Linking CXX static library "Pamplejuce_artefacts/Release/libBad Channel_SharedCode.a"
+[9/12] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/AU/Bad Channel.component/Contents/MacOS/Bad Channel"
+~/src/bad-channel-auto/Builds/package/Pamplejuce_artefacts/Release/AU/Bad Channel.component: code object is not signed at all
+-- Replacing invalid signature with ad-hoc signature
+~/src/bad-channel-auto/Builds/package/Pamplejuce_artefacts/Release/AU/Bad Channel.component: replacing existing signature
+-- Destination ~/Library/Audio/Plug-Ins/Components/Bad Channel.component exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/MacOS/Bad Channel
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/Components/Bad Channel.component/Contents/PkgInfo
+[10/12] Linking CXX CFBundle shared module "Pamplejuce_artefacts/Release/VST3/Bad Channel.vst3/Contents/MacOS/Bad Channel"
+~/src/bad-channel-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Bad Channel.vst3: code object is not signed at all
+-- Replacing invalid signature with ad-hoc signature
+~/src/bad-channel-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Bad Channel.vst3: replacing existing signature
+removing moduleinfo.json
+creating ~/src/bad-channel-auto/Builds/package/Pamplejuce_artefacts/Release/VST3/Bad Channel.vst3/Contents/Resources/moduleinfo.json
+-- Destination ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3 exists, overwriting
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/_CodeSignature
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/_CodeSignature/CodeResources
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/MacOS
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/MacOS/Bad Channel
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/Resources
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/Resources/AppIcon.icns
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/Resources/moduleinfo.json
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/Info.plist
+-- Installing: ~/Library/Audio/Plug-Ins/VST3/Bad Channel.vst3/Contents/PkgInfo
+[11/12] Linking CXX executable "Pamplejuce_artefacts/Release/Standalone/Bad Channel.app/Contents/MacOS/Bad Channel"
 Builds/package/zip/AU/Bad Channel.component: replacing existing signature
 Builds/package/zip/VST3/Bad Channel.vst3: replacing existing signature
 Builds/package/zip/Standalone/Bad Channel.app: replacing existing signature
-PACKAGED: ~/Desktop/Bad Channel-0.1.1-macOS.zip,  96M, 457bc1be09a532d4c3ca5181ec0a3a7bc554754b80ab619718ef6296f0c3d8d5
-==> ALL PASSED: f98a219 0.1.1: its version everywhere a release has it, and the Mac zip's script [package]
+PACKAGED: ~/Desktop/Bad Channel-0.1.1-macOS.zip,  97M, 995e6f40ce8dd06cebbfad6b3e6467a3da7d0649f71f778dc50752875020df66
+==> ALL PASSED: 2d3f8dd 0.1.1: the screen and the capacitors take turns on Linux [package]
