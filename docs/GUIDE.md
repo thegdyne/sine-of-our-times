@@ -54,13 +54,13 @@ It’s laid out like a modular synth: separate parts, each with one job, wired t
 
 Read it from the top down. The grey arrows carry sound. The blue ones carry movement, and that only turns dials.
 
-![Signal flow: tones, tube, bell and voice meet at two faders, then Sift, Room and Volume. Modulation only turns dials](images/guide-signal-flow.png)
+<img src="images/guide-signal-flow.svg" width="400" alt="Signal flow: tones, tube, bell and voice meet at two faders, then Sift, Room and Volume. Modulation only turns dials">
 
 A few short cuts aren’t drawn. Strike’s knock and your voice both go into the drone’s tube as well, and your voice rings the bell a little. The drone ducks under each of them to make room.
 
 The parts below are in the order the sound meets them. The first three are the drone itself, and these four pictures show what each does to the wave.
 
-![Four waves: one sine, two almost the same added, a folded sine, and a wave held in a tube](images/guide-waves.png)
+<img src="images/guide-waves.svg" width="400" alt="Four waves: one sine, two almost the same added, a folded sine, and a wave held in a tube">
 
 ### Three sine waves (Tones)
 
@@ -142,15 +142,13 @@ The traditional source on a synth is an **LFO**, a low-frequency oscillator: a w
 
 It isn’t a regular wave, though. It’s the Lorenz system, three equations that came out of weather modelling. The dot on the screen circles one side for a while, then crosses to the other, and never repeats. Nothing about it is random: each position follows exactly from the last. That’s chaos in the strict sense. One circle takes about three and a half seconds, and there’s no speed dial.
 
-| Source | What makes it move | Good for |
-| --- | --- | --- |
-| **Drift** | Itself | Slow, constant movement anywhere |
-| **Tones beating** | The swell between the first two tones, at the speed of **Beat** | The nearest thing to a plain LFO, in time with the throb |
-| **Memory steps** | A step at a time, at the speed of **Rate** | Jumps and patterns, such as steps in Pitch |
-| **Tube level** | The tube ringing louder or softer than in the last few seconds | Feedback |
-| **Overtones bright** | The sound getting brighter or duller than in the last few seconds | Feedback |
-| **Input level** | How loud you are | Words that push a dial or ring the bell |
-| **Input bright** | “S” pushes up, “ooo” pulls down | Consonants that change the sound |
+- **Drift** moves by itself. Good for slow, constant movement anywhere.
+- **Tones beating** is the swell between the first two tones, at the speed of **Beat**. It’s the nearest thing to a plain LFO, in time with the throb.
+- **Memory steps** moves a step at a time, at the speed of **Rate**. Good for jumps and patterns, such as steps in Pitch.
+- **Tube level** is the tube ringing louder or softer than in the last few seconds. Good for feedback.
+- **Overtones bright** is the sound getting brighter or duller than in the last few seconds. Good for feedback too.
+- **Input level** is how loud you are. Good for words that push a dial or ring the bell.
+- **Input bright** goes up for “s” and down for “ooo”. Good for consonants that change the sound.
 
 **Memory** is an eight-bit shift register with its end joined to its start. On each step the eight lights move along one place, and the one that falls off the end comes back in at the front. **Hold** is how faithfully it comes back. Fully up, the loop of eight never changes. Lower, some lights get flipped, and the sound in the tube at that instant decides which. The last three lights, in red, set one of eight levels, and that’s what the grid follows. **Step by** can hand its clock to the beating or to your voice.
 
@@ -167,7 +165,7 @@ Put Drift in a second column and you don’t get a copy. Each column gets its ow
 
 The circle is the dot’s own. 0° is how far right it is, 90° is how high it is, and other angles mix the two. Every column follows the same dot, so the movements belong together without matching.
 
-![Drift in all four columns, at 0, 90, 180 and 270 degrees](images/guide-drift-phases.png)
+<img src="images/guide-drift-phases.svg" width="400" alt="Drift in all four columns, at 0, 90, 180 and 270 degrees">
 
 **Send each phase to a different control.** Turned up equally into the same row, they cancel out and nothing moves.
 

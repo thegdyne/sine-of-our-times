@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 760" width="400" height="760" role="img" aria-label="Signal flow: tones, tube, bell and voice meet at two faders, then Sift, Room and Volume" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif">
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0969da"/></marker></defs>
+<rect width="400" height="760" rx="8" fill="#ffffff"/>
+<rect x="28" y="20" width="104" height="98" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="37" y="41" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Three tones</text>
+<text x="37" y="60" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Pitch</text>
+<text x="37" y="76" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Interval</text>
+<text x="37" y="92" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Beat</text>
+<rect x="148" y="20" width="104" height="98" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="157" y="41" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Fold</text>
+<text x="157" y="60" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">bends the</text>
+<text x="157" y="76" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">tops over</text>
+<rect x="268" y="20" width="104" height="98" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="277" y="41" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">The tube</text>
+<text x="277" y="60" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Length, Ends</text>
+<text x="277" y="76" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Ring, Strain</text>
+<text x="277" y="92" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Listen</text>
+<path d="M132 69H146" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M252 69H266" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="28" y="162" width="104" height="66" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="37" y="183" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Strike</text>
+<text x="37" y="202" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">a noisy knock</text>
+<rect x="268" y="162" width="104" height="66" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="277" y="183" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">The bell</text>
+<text x="277" y="202" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">nine notes,</text>
+<text x="277" y="218" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">in pairs</text>
+<path d="M132 195H266" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="28" y="248" width="104" height="82" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="37" y="269" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Your voice</text>
+<text x="37" y="288" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Input, Mute</text>
+<text x="37" y="304" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">From input</text>
+<rect x="148" y="248" width="104" height="82" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="157" y="269" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">22 bands</text>
+<text x="157" y="288" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">your words,</text>
+<text x="157" y="304" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">its notes</text>
+<rect x="268" y="248" width="104" height="82" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="277" y="269" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Its own tube</text>
+<text x="277" y="288" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Length, Ends</text>
+<text x="277" y="304" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">Ring, Listen</text>
+<path d="M132 289H146" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M252 289H266" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M200 118V140H14V372H60V386" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M372 69H386V360H270V386" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M372 195H386" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<path d="M372 289H386" fill="none" stroke="#8c959f" stroke-width="1.5"/>
+<rect x="28" y="388" width="112" height="40" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="84" y="413" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Tones fader</text>
+<rect x="164" y="388" width="208" height="40" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="268" y="413" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Tube fader</text>
+<path d="M84 428V450" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M268 428V450" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<rect x="28" y="452" width="344" height="40" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="40" y="477" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Sift</text>
+<text x="112" y="477" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">drops the quieter overtones</text>
+<rect x="28" y="516" width="344" height="40" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="40" y="541" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Room</text>
+<text x="112" y="541" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Space sets how much reverb</text>
+<rect x="28" y="580" width="344" height="40" rx="7" fill="none" stroke="#8c959f" stroke-width="1.25"/>
+<text x="40" y="605" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start">Volume</text>
+<text x="112" y="605" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">then a limiter, then out</text>
+<path d="M200 492V514" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M200 556V578" fill="none" stroke="#8c959f" stroke-width="1.5" marker-end="url(#g)"/>
+<path d="M90 678V634" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#b)"/>
+<path d="M310 634V678" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#b)"/>
+<text x="100" y="660" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="start">turns the dials</text>
+<text x="300" y="660" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="end">follows the sound</text>
+<rect x="28" y="682" width="344" height="58" rx="7" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+<text x="200" y="706" font-size="14" font-weight="600" fill="#1f2328" text-anchor="middle">Modulation (the white panel)</text>
+<text x="200" y="726" font-size="12.5" font-weight="400" fill="#59636e" text-anchor="middle">Drift and Memory feed it too. No sound goes through</text>
+</svg>
