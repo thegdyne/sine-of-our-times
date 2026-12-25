@@ -54,6 +54,8 @@ window's header.
 
 Rest the pointer on anything to see what it does.
 
+There is a full guide, from first sound to what every part does: [docs/GUIDE.md](docs/GUIDE.md).
+
 ## The grid
 
 Four columns are what moves. Five rows are what gets moved. A knob where they cross says how far. It carries no sound, only
