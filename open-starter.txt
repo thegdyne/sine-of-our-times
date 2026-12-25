@@ -1,6 +1,6 @@
-==> open-starter 340dcfc, 24 Dec 21:03
-Previous HEAD position was 6ec12f4 scripts/publish.sh: puts out plugins that have passed, all checked before any goes [skip ci]
-HEAD is now at 340dcfc Sketch: loads the light library [skip ci]
+==> open-starter c63abe7, 25 Dec 09:15
+Previous HEAD position was 340dcfc Sketch: loads the light library [skip ci]
+HEAD is now at c63abe7 Tube: as much memory as the sketch's, so a leap leaves the same wave behind [skip ci]
 ==> Building the library's unit tests
 -- Version: 0.2.0
 -- CMake version: 4.5.1
@@ -23,15 +23,19 @@ HEAD is now at 340dcfc Sketch: loads the light library [skip ci]
 -- Setting "Always split block" to OFF
 -- Setting "Use JUCE parameter ranges" to OFF
 -- Copy After Build
--- Configuring done (1.6s)
--- Generating done (0.1s)
+-- Configuring done (1.8s)
+-- Generating done (0.2s)
 -- Build files have been written to: ~/src/open-starter-next-auto/Builds/local
 [0/2] Re-checking globbed directories...
-[1/3] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
-[2/3] Linking CXX executable Tests
+[1/7] Building CXX object CMakeFiles/Tests.dir/tests/InstrumentParts.cpp.o
+[2/7] Building CXX object CMakeFiles/Tests.dir/tests/Clock.cpp.o
+[3/7] Building CXX object CMakeFiles/Tests.dir/tests/DeckClock.cpp.o
+[4/7] Building CXX object CMakeFiles/Tests.dir/source/PluginEditor.cpp.o
+[5/7] Building CXX object CMakeFiles/Tests.dir/tests/Library.cpp.o
+[6/7] Linking CXX executable Tests
 ==> Unit tests
-Randomness seeded to: 3367591028
+Randomness seeded to: 3317023420
 ===============================================================================
-All tests passed (608591 assertions in 171 test cases)
+All tests passed (608619 assertions in 173 test cases)
 
-==> ALL PASSED: 340dcfc Sketch: loads the light library [skip ci]
+==> ALL PASSED: c63abe7 Tube: as much memory as the sketch's, so a leap leaves the same wave behind [skip ci]
