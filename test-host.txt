@@ -1,13 +1,13 @@
-==> test-host 340dcfc, 24 Dec 21:06
+==> test-host c63abe7, 25 Dec 09:31
 ==> Building the test host
-Previous HEAD position was a60cb33 The panel check fails a filter over a big part of a panel; the vintage set is light on Linux; scripts/roll-out.sh [skip ci]
-HEAD is now at 340dcfc Sketch: loads the light library [skip ci]
+Previous HEAD position was 340dcfc Sketch: loads the light library [skip ci]
+HEAD is now at c63abe7 Tube: as much memory as the sketch's, so a leap leaves the same wave behind [skip ci]
 -- Configuring juceaide
 -- Building juceaide
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (0.4s)
+-- Configuring done (0.5s)
 -- Generating done (0.0s)
 -- Build files have been written to: ~/src/open-starter-auto/Builds/play-test
 [0/2] Re-checking globbed directories...
@@ -37,7 +37,7 @@ PROVED  expect nothing between beats: hears one 28 dB under the tone
           prove  expect nothing between beats: no beats heard
 NOT ALL PROVED
 ==> Playing Bad Channel as installed
-Bad Channel 0.1.1, AudioUnit, 24 Dec 2026 9:06:21pm
+Bad Channel 0.1.1, AudioUnit, 25 Dec 2026 9:31:38am
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -58,7 +58,7 @@ PASS  Every plugin: a project loaded while it is playing
 
 6 passed, 1 failed
 ==> Playing Sloth No More as installed
-Sloth No More 0.1.1, AudioUnit, 24 Dec 2026 9:06:28pm
+Sloth No More 0.1.1, AudioUnit, 25 Dec 2026 9:31:45am
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -78,7 +78,7 @@ PASS  Every plugin: a project loaded while it is playing
 
 7 passed, 0 failed
 ==> Playing Spectral Five as installed
-Spectral Five 0.2.1, AudioUnit, 24 Dec 2026 9:06:36pm
+Spectral Five 0.2.1, AudioUnit, 25 Dec 2026 9:31:54am
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -99,7 +99,7 @@ PASS  Every plugin: a project loaded while it is playing
 
 6 passed, 1 failed
 ==> Playing ForeHead Looper as installed
-ForeHead Looper 1.2.1, AudioUnit, 24 Dec 2026 9:06:43pm
+ForeHead Looper 1.2.1, AudioUnit, 25 Dec 2026 9:32:00am
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
@@ -119,7 +119,7 @@ PASS  Every plugin: a project loaded while it is playing
 
 7 passed, 0 failed
 ==> Playing Hold Music as installed
-Hold Music 0.1.1, AudioUnit, 24 Dec 2026 9:06:52pm
+Hold Music 0.1.1, AudioUnit, 25 Dec 2026 9:32:10am
       Every plugin: opens, and drums come through
 PASS  Every plugin: opens, and drums come through
       Every plugin: any sample rate and block size
