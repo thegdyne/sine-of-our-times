@@ -7,6 +7,9 @@ anything that moves in it move almost any control. It plays by itself. Give it a
 
 For macOS (AU, VST3 and a standalone app) and Linux (VST3 and a standalone app). Free and open source.
 
+Its bigger relation, with an 8 x 8 matrix that carries sound as well as movement, is
+[Times of Our Sines](https://github.com/thegdyne/times-of-our-sines). It is in the making.
+
 ## Install
 
 ### macOS 11 or newer, Apple Silicon or Intel
