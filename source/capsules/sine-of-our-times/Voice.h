@@ -100,6 +100,9 @@ public:
             const auto from = static_cast<double> (b) - throat, whole = std::floor (from);
             const auto i = static_cast<int> (whole);
             const auto a = loudAt (i), v = a + (loudAt (i + 1) - a) * (from - whole);
+            // With nobody speaking there is nothing to say: more than 120 dB down, and the power is the slow part.
+            if (v < 1e-9)
+                continue;
             const auto g = v / (std::pow (under[b], 0.8) * 0.5 + 0.0006);
             sumLeft += l * g;
             sumRight += r * g;

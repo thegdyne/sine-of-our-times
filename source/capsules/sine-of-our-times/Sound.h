@@ -155,6 +155,7 @@ public:
             past.assign (static_cast<std::size_t> (std::max (1L, std::lround (0.3 * rate / static_cast<double> (blockSize)))), 0.0);
         for (auto& reverb : rooms)
             reverb.prepare (rate);
+        emptyIn = static_cast<int> (30.0 * rate);
         onset.prepare (rate);
         speech.prepare (rate);
 
@@ -755,7 +756,8 @@ private:
     }
 
     // The room, the volume and the ceiling. There are two rooms, so that a change crosses over in half a second. The next
-    // change waits for it.
+    // change waits for it. Once it has gone, the old room hears nothing for longer than any of them rings, so its tail dies
+    // away as it would and is never heard again later. Then it rests: a room is as much work as all the rest together.
     void finish (Block& left, Block& right, const Controls& c) noexcept
     {
         if (roomTypes[0] < 0)
@@ -772,7 +774,18 @@ private:
         for (std::size_t i = 0; i < blockSize; ++i)
         {
             const rumination::Frame in { static_cast<float> (busLeft[i]), static_cast<float> (busRight[i]) };
-            const auto goes = rooms[1 - roomIn].tick (in), comes = rooms[roomIn].tick (in);
+            const auto comes = rooms[roomIn].tick (in);
+            rumination::Frame goes {};
+            if (roomFade < 1.0)
+            {
+                goes = rooms[1 - roomIn].tick (in);
+                emptying = emptyIn;
+            }
+            else if (emptying > 0)
+            {
+                --emptying;
+                rooms[1 - roomIn].tick ({});
+            }
             roomFade = std::min (1.0, roomFade + 2.0 / rate);
             // The first 0.15 s is silent, for the new one to settle in.
             const auto x = std::max (0.0, (roomFade - 0.3) / 0.7), a = std::sin (x * pi / 2.0), b = x < 1.0 ? std::cos (x * pi / 2.0) : 0.0;
@@ -873,6 +886,7 @@ private:
     std::array<rumination::Reverb, 2> rooms;
     std::array<int, 2> roomTypes { -1, -1 };
     std::size_t roomIn = 0;
+    int emptyIn = 1440000, emptying = 0;   // samples the old room is given to die away, and how many are left
     int room = -1;
     double roomFade = 1.0, volume = 1.0, wet = 0.0, power = 0.0;
     int sincePicture = 0;
