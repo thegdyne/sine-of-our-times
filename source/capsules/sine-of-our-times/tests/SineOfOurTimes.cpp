@@ -552,7 +552,7 @@ TEST_CASE ("Back in a room left long ago, nothing of what was played in it then 
     for (const auto old : { 6, 2, 4 })
     {
         INFO ("room " << old);
-        const auto heard = through (c, { { 3.0, old, bursts }, { 33.0, old == 2 ? 3 : 0, silence }, { 3.0, old, silence } });
+        const auto heard = through (c, { { 3.0, old, bursts }, { 43.0, old == 2 ? 3 : 0, silence }, { 3.0, old, silence } });
         const auto third = static_cast<std::size_t> (3.0 * rate) - 2 * capsule::blockSize;
         CHECK (loudness (heard, third / 2, third / 2) > 0.01);
         CHECK (loudness (heard, heard.size() - third, third) < 1e-5);
@@ -572,10 +572,10 @@ TEST_CASE ("The room changes without a click, there and back, and as loud as if 
     };
     // To the Room and back soon, while the Hall is still dying away, and again once it rests.
     const auto still = through (c, { { 50.0, 2, silence } });
-    const auto moved = through (c, { { 4.0, 2, silence }, { 2.0, 0, silence }, { 4.0, 2, silence }, { 34.0, 0, silence }, { 6.0, 2, silence } });
+    const auto moved = through (c, { { 4.0, 2, silence }, { 2.0, 0, silence }, { 4.0, 2, silence }, { 44.0, 0, silence }, { 6.0, 2, silence } });
     const auto usual = sharpest (still, 3.0, 40.0);
     CHECK (sharpest (moved, 3.9, 11.0) < 1.5 * usual);
-    CHECK (sharpest (moved, 43.9, 45.0) < 1.5 * usual);
+    CHECK (sharpest (moved, 53.9, 55.0) < 1.5 * usual);
     const auto last = static_cast<std::size_t> (2.0 * rate);
     const auto was = loudness (still, still.size() - 2 * last, last), now = loudness (moved, moved.size() - last, last);
     INFO (20.0 * std::log10 (now / was) << " dB from the Hall that never left");

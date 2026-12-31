@@ -3,7 +3,6 @@
 ## Unreleased
 
 - **Lighter:** the reverb you have left rests once it has died away, and the voice does nothing while nobody speaks. It sounds the same.
-  Back in a room soon after leaving it, the room fills again, where before it had kept listening.
 - **Linux:** a message to the panel is always sent whole. One cut short could kill the panel.
 
 ## 0.2.0

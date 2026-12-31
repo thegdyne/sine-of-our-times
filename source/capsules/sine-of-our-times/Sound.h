@@ -155,7 +155,8 @@ public:
             past.assign (static_cast<std::size_t> (std::max (1L, std::lround (0.3 * rate / static_cast<double> (blockSize)))), 0.0);
         for (auto& reverb : rooms)
             reverb.prepare (rate);
-        emptyIn = static_cast<int> (30.0 * rate);
+        listening = listenFor = static_cast<int> (10.0 * rate);
+        emptying = emptyIn = static_cast<int> (30.0 * rate);
         onset.prepare (rate);
         speech.prepare (rate);
 
@@ -435,6 +436,7 @@ private:
         }
         shownPlaces[toStrike] = flash;
 
+        roomPushed = std::abs (push[toRoom]) > 1e-9;
         // Room goes to another once it is well past halfway there, so it doesn't flicker between two.
         if (room < 0 || std::abs (push[toRoom]) < 1e-9)
             room = static_cast<int> (std::lround (c.set[toRoom]));
@@ -756,8 +758,9 @@ private:
     }
 
     // The room, the volume and the ceiling. There are two rooms, so that a change crosses over in half a second. The next
-    // change waits for it. Once it has gone, the old room hears nothing for longer than any of them rings, so its tail dies
-    // away as it would and is never heard again later. Then it rests: a room is as much work as all the rest together.
+    // change waits for it. The old room listens on for 10 seconds, and for as long as the grid moves Room, so going back
+    // to it finds it full. Then it hears nothing for longer than any of them rings, so what was in it dies away and never comes
+    // back later, and then it rests: some rooms are more work than all the rest together.
     void finish (Block& left, Block& right, const Controls& c) noexcept
     {
         if (roomTypes[0] < 0)
@@ -769,6 +772,11 @@ private:
             setRoom (roomIn, room);
             roomFade = 0.0;
         }
+        if (roomFade < 1.0 || roomPushed)
+        {
+            listening = listenFor;
+            emptying = emptyIn;
+        }
         const auto much = now[toSpaceLevel] * 1.2, volumeTo = c.volumeDb <= -59.9 ? 0.0 : std::pow (10.0, c.volumeDb / 20.0);
         auto sum = 0.0;
         for (std::size_t i = 0; i < blockSize; ++i)
@@ -776,10 +784,10 @@ private:
             const rumination::Frame in { static_cast<float> (busLeft[i]), static_cast<float> (busRight[i]) };
             const auto comes = rooms[roomIn].tick (in);
             rumination::Frame goes {};
-            if (roomFade < 1.0)
+            if (listening > 0)
             {
+                --listening;
                 goes = rooms[1 - roomIn].tick (in);
-                emptying = emptyIn;
             }
             else if (emptying > 0)
             {
@@ -886,7 +894,9 @@ private:
     std::array<rumination::Reverb, 2> rooms;
     std::array<int, 2> roomTypes { -1, -1 };
     std::size_t roomIn = 0;
-    int emptyIn = 1440000, emptying = 0;   // samples the old room is given to die away, and how many are left
+    // Samples the old room listens on for, and is then given to die away in, and how many are left of each. It starts listening.
+    int listenFor = 480000, emptyIn = 1440000, listening = 480000, emptying = 1440000;
+    bool roomPushed = false;   // the grid is moving Room
     int room = -1;
     double roomFade = 1.0, volume = 1.0, wet = 0.0, power = 0.0;
     int sincePicture = 0;
