@@ -1,0 +1,400 @@
+ 33/187 Test  #33: Deck in time: at Speed 2 a one bar loop comes round twice in a bar, each hit once, on its half beat ...................   Passed    0.13 sec
+        Start  34: Deck in time: Position moving doesn't lose the beat, and slides over the sound in beats
+ 34/187 Test  #34: Deck in time: Position moving doesn't lose the beat, and slides over the sound in beats ...............................   Passed    0.09 sec
+        Start  35: Deck in time: SYNC off is free, and turned on later finds the beats that were recorded
+ 35/187 Test  #35: Deck in time: SYNC off is free, and turned on later finds the beats that were recorded ................................   Passed    0.07 sec
+        Start  36: Deck in time: SYNC turned on bars later puts the loop where it was recorded in the song
+ 36/187 Test  #36: Deck in time: SYNC turned on bars later puts the loop where it was recorded in the song ...............................   Passed    0.10 sec
+        Start  37: Deck in time: with no beat to record, or none given, a loop is free
+ 37/187 Test  #37: Deck in time: with no beat to record, or none given, a loop is free ...................................................   Passed    0.06 sec
+        Start  38: Deck in time: the host stops and the loop plays on; it starts and the loop is on its bar
+ 38/187 Test  #38: Deck in time: the host stops and the loop plays on; it starts and the loop is on its bar ..............................   Passed    0.08 sec
+        Start  39: Deck in time: Speed 0 holds, and back at 1 it joins the song on the next bar
+ 39/187 Test  #39: Deck in time: Speed 0 holds, and back at 1 it joins the song on the next bar ..........................................   Passed    0.09 sec
+        Start  40: Deck in time: it says whether its grains are at work, so the page can say when Grain does nothing
+ 40/187 Test  #40: Deck in time: it says whether its grains are at work, so the page can say when Grain does nothing .....................   Passed    0.10 sec
+        Start  41: Deck in time: it says when RTZ is waiting for the bar, and not while it is stopped
+ 41/187 Test  #41: Deck in time: it says when RTZ is waiting for the bar, and not while it is stopped ....................................   Passed    0.08 sec
+        Start  42: Deck in time: kept with a project, a loop comes back with its beats, at another rate too
+ 42/187 Test  #42: Deck in time: kept with a project, a loop comes back with its beats, at another rate too ..............................   Passed    0.09 sec
+        Start  43: Deck in time: Rec pressed before the host plays, sound coming in or not: the loop is the host's, from its first bar
+ 43/187 Test  #43: Deck in time: Rec pressed before the host plays, sound coming in or not: the loop is the host's, from its first bar ...   Passed    0.06 sec
+        Start  44: Deck in time: a loop let go of past the end of the host's cycle still fits it
+ 44/187 Test  #44: Deck in time: a loop let go of past the end of the host's cycle still fits it .........................................   Passed    0.18 sec
+        Start  45: Deck in time: Size steps through 1, 2, 4 and 8 bars, and never past what was recorded
+ 45/187 Test  #45: Deck in time: Size steps through 1, 2, 4 and 8 bars, and never past what was recorded .................................   Passed    0.11 sec
+        Start  46: Deck in time: Position at either end keeps the loop's length and its beats
+ 46/187 Test  #46: Deck in time: Position at either end keeps the loop's length and its beats ............................................   Passed    0.09 sec
+        Start  47: Deck in time: with more recorded than the loop, Position reaches all of it and no further
+ 47/187 Test  #47: Deck in time: with more recorded than the loop, Position reaches all of it and no further .............................   Passed    0.07 sec
+        Start  48: Library: the effects sound, and stay in bounds
+ 48/187 Test  #48: Library: the effects sound, and stay in bounds ........................................................................   Passed    0.02 sec
+        Start  49: Library: the looper plays back what it recorded
+ 49/187 Test  #49: Library: the looper plays back what it recorded .......................................................................   Passed    0.01 sec
+        Start  50: Library: a looper head's window starts at Position, and Size grows it to the right
+ 50/187 Test  #50: Library: a looper head's window starts at Position, and Size grows it to the right ....................................   Passed    0.02 sec
+        Start  51: Library: a looper head fades in over 15 ms, and its joins are even on the whole loop and equal power on less
+ 51/187 Test  #51: Library: a looper head fades in over 15 ms, and its joins are even on the whole loop and equal power on less ..........   Passed    0.02 sec
+        Start  52: Library: the Lorenz sources move, and a capacitor fires
+ 52/187 Test  #52: Library: the Lorenz sources move, and a capacitor fires ...............................................................   Passed    0.01 sec
+        Start  53: Library: drive is untouched at 0 dB, turns down below it, and stays under its ceiling above
+ 53/187 Test  #53: Library: drive is untouched at 0 dB, turns down below it, and stays under its ceiling above ...........................   Passed    0.01 sec
+        Start  54: Library: the drive's harmonics don't fold back as wrong notes
+ 54/187 Test  #54: Library: the drive's harmonics don't fold back as wrong notes .........................................................   Passed    0.01 sec
+        Start  55: Library: a spectrum left alone gives the sound back, its size late
+ 55/187 Test  #55: Library: a spectrum left alone gives the sound back, its size late ....................................................   Passed    0.01 sec
+        Start  56: Library: the spectral gate shuts, and the freeze holds after the sound stops
+ 56/187 Test  #56: Library: the spectral gate shuts, and the freeze holds after the sound stops ..........................................   Passed    0.01 sec
+        Start  57: Library: a frozen spectrum is still held when a host prepares it again at the same rate
+ 57/187 Test  #57: Library: a frozen spectrum is still held when a host prepares it again at the same rate ...............................   Passed    0.01 sec
+        Start  58: Library: freeze loops what was just played, each side its own, and the joins don't click
+ 58/187 Test  #58: Library: freeze loops what was just played, each side its own, and the joins don't click ..............................   Passed    0.02 sec
+        Start  59: Library: freeze at 30 s stereo copies out before the spare is recorded over
+ 59/187 Test  #59: Library: freeze at 30 s stereo copies out before the spare is recorded over ...........................................   Passed    0.09 sec
+        Start  60: Library: Onset hears each hit once, within a few ms of its start
+ 60/187 Test  #60: Library: Onset hears each hit once, within a few ms of its start ......................................................   Passed    0.01 sec
+        Start  61: Library: freeze snaps the loop's start to a hit, and restart sends the playhead back
+ 61/187 Test  #61: Library: freeze snaps the loop's start to a hit, and restart sends the playhead back ..................................   Passed    0.01 sec
+        Start  62: Library: freeze from the newest sound: Position 0 ends the loop at the freeze, and never squeezes it
+ 62/187 Test  #62: Library: freeze from the newest sound: Position 0 ends the loop at the freeze, and never squeezes it ..................   Passed    0.02 sec
+        Start  63: Library: freeze clear fades a playing loop out, empties the buffer and waits for Freeze to be let go
+ 63/187 Test  #63: Library: freeze clear fades a playing loop out, empties the buffer and waits for Freeze to be let go ..................   Passed    0.02 sec
+        Start  64: Library: freeze Size of the room is never dead, and peaks show every hit in a close-up
+ 64/187 Test  #64: Library: freeze Size of the room is never dead, and peaks show every hit in a close-up ................................   Passed    0.03 sec
+        Start  65: Library: a window plays the frozen buffer as recorded, each side its own, without clicks going round
+ 65/187 Test  #65: Library: a window plays the frozen buffer as recorded, each side its own, without clicks going round ..................   Passed    0.02 sec
+        Start  66: Library: a window is a loop of exactly its length: nothing past its end is heard, and the join doesn't click
+ 66/187 Test  #66: Library: a window is a loop of exactly its length: nothing past its end is heard, and the join doesn't click ..........   Passed    0.02 sec
+        Start  67: Library: a window's transport: stopped it fades out and holds still, played it starts again from its start
+ 67/187 Test  #67: Library: a window's transport: stopped it fades out and holds still, played it starts again from its start ............   Passed    0.01 sec
+        Start  68: Library: a frozen buffer saved with a project comes back frozen, at another rate, playing as it was
+ 68/187 Test  #68: Library: a frozen buffer saved with a project comes back frozen, at another rate, playing as it was ...................   Passed    0.02 sec
+        Start  69: Library: the Clean engine stretches a held chord without beating, at any speed, forwards and backwards
+ 69/187 Test  #69: Library: the Clean engine stretches a held chord without beating, at any speed, forwards and backwards ................   Passed    0.17 sec
+        Start  70: Library: the Clean engine plays each hit once and on time, slower or faster
+ 70/187 Test  #70: Library: the Clean engine plays each hit once and on time, slower or faster ...........................................   Passed    0.20 sec
+        Start  71: Library: a window's speed is apart from its pitch: slower, held and backwards keep the pitch
+ 71/187 Test  #71: Library: a window's speed is apart from its pitch: slower, held and backwards keep the pitch ..........................   Passed    0.11 sec
+        Start  72: Library: Grains on, at Cloud, Shimmer and Width 0, a window is as clean as with Grains off, at any grain size
+ 72/187 Test  #72: Library: Grains on, at Cloud, Shimmer and Width 0, a window is as clean as with Grains off, at any grain size .........   Passed    0.34 sec
+        Start  73: Library: pitched up, a window doesn't alias
+ 73/187 Test  #73: Library: pitched up, a window doesn't alias ...........................................................................   Passed    0.04 sec
+        Start  74: Library: Cloud, Shimmer and Width keep a window about as loud, and Width moves it across
+ 74/187 Test  #74: Library: Cloud, Shimmer and Width keep a window about as loud, and Width moves it across ..............................   Passed    0.09 sec
+        Start  75: Library: an off slice is never heard, its neighbours are, and the cuts don't click
+ 75/187 Test  #75: Library: an off slice is never heard, its neighbours are, and the cuts don't click ....................................   Passed    0.16 sec
+        Start  76: Library: RTZ sends a window back to its start, forwards or backwards, without a click
+ 76/187 Test  #76: Library: RTZ sends a window back to its start, forwards or backwards, without a click .................................   Passed    0.05 sec
+        Start  77: Library: a slice's own Pitch, Level, Reverse and Retrig, and nothing else changes
+ 77/187 Test  #77: Library: a slice's own Pitch, Level, Reverse and Retrig, and nothing else changes .....................................   Passed    0.03 sec
+        Start  78: Library: Nudge moves where a slot starts: late, the one before plays on; early, it cuts in
+ 78/187 Test  #78: Library: Nudge moves where a slot starts: late, the one before plays on; early, it cuts in ............................   Passed    0.03 sec
+        Start  79: Library: following, a window plays where it is told, catches up when it is a little out, and cuts when it is far
+ 79/187 Test  #79: Library: following, a window plays where it is told, catches up when it is a little out, and cuts when it is far ......   Passed    0.01 sec
+        Start  80: Library: Vary moves a slice by a new roll each time round, within its amount, and leaves the others alone
+ 80/187 Test  #80: Library: Vary moves a slice by a new roll each time round, within its amount, and leaves the others alone .............   Passed    0.15 sec
+        Start  81: Library: Pitch Vary is whole semitones from 1 up, and a detune below
+ 81/187 Test  #81: Library: Pitch Vary is whole semitones from 1 up, and a detune below ..................................................   Passed    0.27 sec
+        Start  82: Library: Grains on at 0.0427 s, with nothing else, is Grains off sample for sample
+ 82/187 Test  #82: Library: Grains on at 0.0427 s, with nothing else, is Grains off sample for sample ....................................   Passed    0.05 sec
+        Start  83: Library: a slice's Send sends only it, as loud as it is heard, and nothing else changes
+ 83/187 Test  #83: Library: a slice's Send sends only it, as loud as it is heard, and nothing else changes ...............................   Passed    0.03 sec
+        Start  84: Library: a slice's Chance is rolled each time round: never at 0, always at 1, sometimes at a half
+ 84/187 Test  #84: Library: a slice's Chance is rolled each time round: never at 0, always at 1, sometimes at a half .....................   Passed    0.11 sec
+        Start  85: Library: a buffer holds 10 minutes of stereo, its window is Position then a part of the rest, and clear forgets
+ 85/187 Test  #85: Library: a buffer holds 10 minutes of stereo, its window is Position then a part of the rest, and clear forgets .......   Passed    0.03 sec
+        Start  86: Library: freeze with nothing recorded is safe, and preparing again the same way keeps the loop
+ 86/187 Test  #86: Library: freeze with nothing recorded is safe, and preparing again the same way keeps the loop ........................   Passed    0.01 sec
+        Start  87: Library: modulation pushed past an end turns back
+ 87/187 Test  #87: Library: modulation pushed past an end turns back .....................................................................   Passed    0.01 sec
+        Start  88: Library: the sloths wander, stay in bounds, and two seeds go their own ways
+ 88/187 Test  #88: Library: the sloths wander, stay in bounds, and two seeds go their own ways ...........................................   Passed    0.01 sec
+        Start  89: Library: the break-up leaves a delay alone up to its line, and breaks it past it
+ 89/187 Test  #89: Library: the break-up leaves a delay alone up to its line, and breaks it past it ......................................   Passed    0.01 sec
+        Start  90: Library: the Rossler loops smoothly through its whole range, at about the turns a second it is given
+ 90/187 Test  #90: Library: the Rossler loops smoothly through its whole range, at about the turns a second it is given ..................   Passed    0.01 sec
+        Start  91: Library: four modulated controls are in quadrature, and more spread evenly round
+ 91/187 Test  #91: Library: four modulated controls are in quadrature, and more spread evenly round ......................................   Passed    0.01 sec
+        Start  92: Library: an attenuverter moves its control along its travel, both ways, turning back at the ends
+ 92/187 Test  #92: Library: an attenuverter moves its control along its travel, both ways, turning back at the ends ......................   Passed    0.01 sec
+        Start  93: Library: the input stage sets the level, mutes, and lets nothing strange in
+ 93/187 Test  #93: Library: the input stage sets the level, mutes, and lets nothing strange in ...........................................   Passed    0.01 sec
+        Start  94: Library: each reverb space rings for as long as its space does, in the lows, mids and highs
+ 94/187 Test  #94: Library: each reverb space rings for as long as its space does, in the lows, mids and highs ...........................   Passed    0.29 sec
+        Start  95: Library: a plate starts at once, a room within a few milliseconds, a hall and a spring after their gaps
+ 95/187 Test  #95: Library: a plate starts at once, a room within a few milliseconds, a hall and a spring after their gaps ...............   Passed    0.02 sec
+        Start  96: Library: the spring drips: on each trip its highs come back after its lows
+ 96/187 Test  #96: Library: the spring drips: on each trip its highs come back after its lows ............................................   Passed    0.01 sec
+        Start  97: Library: a reverb space holds when frozen, and stays in bounds at its extremes
+ 97/187 Test  #97: Library: a reverb space holds when frozen, and stays in bounds at its extremes ........................................   Passed    0.45 sec
+        Start  98: Library: Shimmer climbs: its octaves overtake the note
+ 98/187 Test  #98: Library: Shimmer climbs: its octaves overtake the note ................................................................   Passed    0.03 sec
+        Start  99: Library: Bright takes every space from dark to fully open
+ 99/187 Test  #99: Library: Bright takes every space from dark to fully open .............................................................   Passed    0.14 sec
+        Start 100: Library: moving Size, Decay and Pre-delay, or changing type, makes no crackle
+100/187 Test #100: Library: moving Size, Decay and Pre-delay, or changing type, makes no crackle .........................................   Passed    0.49 sec
+        Start 101: Library: Space swells in over a second, hangs for about 18 seconds, wider than the speakers
+101/187 Test #101: Library: Space swells in over a second, hangs for about 18 seconds, wider than the speakers ...........................   Passed    0.11 sec
+        Start 102: Library: a plate's sheet carries highs ahead of lows, so every hit arrives as a falling whoosh
+102/187 Test #102: Library: a plate's sheet carries highs ahead of lows, so every hit arrives as a falling whoosh ........................   Passed    0.02 sec
+        Start 103: Library: a room's first reflections are strong and spread through its first 15 ms
+103/187 Test #103: Library: a room's first reflections are strong and spread through its first 15 ms .....................................   Passed    0.01 sec
+        Start 104: Library: every reverb space is stereo in: a sound from one side is answered first from that side
+104/187 Test #104: Library: every reverb space is stereo in: a sound from one side is answered first from that side ......................   Passed    0.41 sec
+        Start 105: Library: Deck, free, Size is any length
+105/187 Test #105: Library: Deck, free, Size is any length ...............................................................................   Passed    0.03 sec
+        Start 106: Library: Deck, Eject empties the buffer once per press
+106/187 Test #106: Library: Deck, Eject empties the buffer once per press ................................................................   Passed    0.03 sec
+        Start 107: Library: Deck, stopped is silent from the window, and the ceiling never reaches 1
+107/187 Test #107: Library: Deck, stopped is silent from the window, and the ceiling never reaches 1 .....................................   Passed    0.03 sec
+        Start 108: Library: Deck, a broken value coming in never comes out, and is recorded as silence
+108/187 Test #108: Library: Deck, a broken value coming in never comes out, and is recorded as silence ...................................   Passed    0.03 sec
+        Start 109: Library: each seed has its own rolls and its own place on the Rossler, and the same seed the same
+109/187 Test #109: Library: each seed has its own rolls and its own place on the Rossler, and the same seed the same .....................   Passed    0.06 sec
+        Start 110: MIDI learn: arm a control, move a hardware control, mapped
+110/187 Test #110: MIDI learn: arm a control, move a hardware control, mapped ............................................................   Passed    0.01 sec
+        Start 111: MIDI learn: first CC wins, cancel, re-learn replaces, forget
+111/187 Test #111: MIDI learn: first CC wins, cancel, re-learn replaces, forget ..........................................................   Passed    0.01 sec
+        Start 112: MIDI learn: works while the plugin is bypassed
+112/187 Test #112: MIDI learn: works while the plugin is bypassed ........................................................................   Passed    0.01 sec
+        Start 113: MIDI learn: a CC flood keeps the latest value and never blocks
+113/187 Test #113: MIDI learn: a CC flood keeps the latest value and never blocks ........................................................   Passed    0.09 sec
+        Start 114: MIDI learn: changing mappings while CCs arrive is safe
+114/187 Test #114: MIDI learn: changing mappings while CCs arrive is safe ................................................................   Passed    0.03 sec
+        Start 115: MIDI learn: mappings are saved with the project, and controls jump to the hardware after a load
+115/187 Test #115: MIDI learn: mappings are saved with the project, and controls jump to the hardware after a load .......................   Passed    0.02 sec
+        Start 116: MIDI learn: bad mapping entries in a saved state are skipped
+116/187 Test #116: MIDI learn: bad mapping entries in a saved state are skipped ..........................................................   Passed    0.01 sec
+        Start 117: MIDI learn engine: one CC can drive several controls
+117/187 Test #117: MIDI learn engine: one CC can drive several controls ..................................................................   Passed    0.01 sec
+        Start 118: MIDI learn engine: a control can be finer than a twelfth, never coarser
+118/187 Test #118: MIDI learn engine: a control can be finer than a twelfth, never coarser ...............................................   Passed    0.01 sec
+        Start 119: MIDI learn engine: fine moves a knob a twelfth as far, and letting go jumps nothing
+119/187 Test #119: MIDI learn engine: fine moves a knob a twelfth as far, and letting go jumps nothing ...................................   Passed    0.01 sec
+        Start 120: MIDI learn engine: arming another control disarms the first
+120/187 Test #120: MIDI learn engine: arming another control disarms the first ...........................................................   Passed    0.01 sec
+        Start 121: MIDI learn engine: on/off controls flip on each press
+121/187 Test #121: MIDI learn engine: on/off controls flip on each press .................................................................   Passed    0.01 sec
+        Start 122: MIDI learn engine: a momentary control follows the button while held
+122/187 Test #122: MIDI learn engine: a momentary control follows the button while held ..................................................   Passed    0.01 sec
+        Start 123: MIDI learn engine: a trigger fires on 64 and up and ignores the release
+123/187 Test #123: MIDI learn engine: a trigger fires on 64 and up and ignores the release ...............................................   Passed    0.01 sec
+        Start 124: MIDI learn engine: 3-way switches take 0-1 / 2 / above 2, or step on a button
+124/187 Test #124: MIDI learn engine: 3-way switches take 0-1 / 2 / above 2, or step on a button .........................................   Passed    0.01 sec
+        Start 125: MIDI learn engine: a button steps a pedal choice of any size; values split evenly past 3
+125/187 Test #125: MIDI learn engine: a button steps a pedal choice of any size; values split evenly past 3 ..............................   Passed    0.01 sec
+        Start 126: MIDI learn engine: a choice splits 0-127 evenly between its positions
+126/187 Test #126: MIDI learn engine: a choice splits 0-127 evenly between its positions .................................................   Passed    0.01 sec
+        Start 127: MIDI learn engine: a learned CC is taken over on its channel; the default still works on others
+127/187 Test #127: MIDI learn engine: a learned CC is taken over on its channel; the default still works on others .......................   Passed    0.01 sec
+        Start 128: MIDI learn engine: controls past the first 64 learn, share a CC and keep their defaults
+128/187 Test #128: MIDI learn engine: controls past the first 64 learn, share a CC and keep their defaults ...............................   Passed    0.01 sec
+        Start 129: MIDI map: every host parameter has exactly one entry, and every entry is a host parameter
+129/187 Test #129: MIDI map: every host parameter has exactly one entry, and every entry is a host parameter .............................   Passed    0.01 sec
+        Start 130: MIDI map: no CC is used twice, and every CC is 0-127
+130/187 Test #130: MIDI map: no CC is used twice, and every CC is 0-127 ..................................................................   Passed    0.01 sec
+        Start 131: MIDI map: continuous controls follow 0-127 across the range
+131/187 Test #131: MIDI map: continuous controls follow 0-127 across the range ...........................................................   Passed    0.01 sec
+        Start 132: MIDI map: a CC on any channel reaches the mapped parameter
+132/187 Test #132: MIDI map: a CC on any channel reaches the mapped parameter ............................................................   Passed    0.01 sec
+        Start 133: MIDI map: a learned mapping overrides the default, and forgetting brings it back
+133/187 Test #133: MIDI map: a learned mapping overrides the default, and forgetting brings it back ......................................   Passed    0.01 sec
+        Start 134: MIDI map: Note messages are not part of the map
+134/187 Test #134: MIDI map: Note messages are not part of the map .......................................................................   Passed    0.01 sec
+        Start 135: MIDI threads: a CC moves its parameter on the audio thread, never the message thread
+135/187 Test #135: MIDI threads: a CC moves its parameter on the audio thread, never the message thread ..................................   Passed    0.62 sec
+        Start 136: MIDI threads: a learned CC also moves its parameter on the audio thread
+136/187 Test #136: MIDI threads: a learned CC also moves its parameter on the audio thread ...............................................   Passed    0.50 sec
+        Start 137: Page files: each path goes with its own data
+137/187 Test #137: Page files: each path goes with its own data ..........................................................................   Passed    0.02 sec
+        Start 138: Page files: a capsule's own page is served whole, folders, images and fonts
+138/187 Test #138: Page files: a capsule's own page is served whole, folders, images and fonts ...........................................   Passed    0.01 sec
+        Start 139: Page files: an HTML page is sent as UTF-8, marked once; other files as they are
+139/187 Test #139: Page files: an HTML page is sent as UTF-8, marked once; other files as they are .......................................   Passed    0.01 sec
+        Start 140: Page files: addresses are read as a browser writes them
+140/187 Test #140: Page files: addresses are read as a browser writes them ...............................................................   Passed    0.01 sec
+        Start 141: Page files: the framework is at /plugin/, and at / only for a capsule with no page
+141/187 Test #141: Page files: the framework is at /plugin/, and at / only for a capsule with no page ....................................   Passed    0.01 sec
+        Start 142: Page files: this plugin's page opens, linked to the plugin
+142/187 Test #142: Page files: this plugin's page opens, linked to the plugin ............................................................   Passed    0.01 sec
+        Start 143: one is equal to one
+143/187 Test #143: one is equal to one ...................................................................................................   Passed    0.01 sec
+        Start 144: Plugin instance
+144/187 Test #144: Plugin instance .......................................................................................................   Passed    0.01 sec
+        Start 145: Stereo out, from a mono or stereo input
+145/187 Test #145: Stereo out, from a mono or stereo input ...............................................................................   Passed    0.01 sec
+        Start 146: Bypassed, the plugin passes the dry input and duplicates mono
+146/187 Test #146: Bypassed, the plugin passes the dry input and duplicates mono .........................................................   Passed    0.02 sec
+        Start 147: An automatable parameter roundtrips in versioned processor state
+147/187 Test #147: An automatable parameter roundtrips in versioned processor state ......................................................   Passed    0.01 sec
+        Start 148: Corrupt or non-finite state preserves the current values
+148/187 Test #148: Corrupt or non-finite state preserves the current values ..............................................................   Passed    0.01 sec
+        Start 149: Reset puts its knobs back where they start, Reset Mod sends its attenuverters to 0, each once a press
+149/187 Test #149: Reset puts its knobs back where they start, Reset Mod sends its attenuverters to 0, each once a press .................   Passed    0.01 sec
+        Start 150: A Reset held down when a project loads moves nothing
+150/187 Test #150: A Reset held down when a project loads moves nothing ..................................................................   Passed    0.01 sec
+        Start 151: Reset buttons are added to notSaved
+151/187 Test #151: Reset buttons are added to notSaved ...................................................................................   Passed    0.01 sec
+        Start 152: The host is told the latency the capsule has
+152/187 Test #152: The host is told the latency the capsule has ..........................................................................   Passed    0.01 sec
+        Start 153: Every parameter survives save and reload
+153/187 Test #153: Every parameter survives save and reload ..............................................................................   Passed    0.01 sec
+        Start 154: A control the capsule doesn't save is left alone by a project
+154/187 Test #154: A control the capsule doesn't save is left alone by a project .........................................................   Passed    0.01 sec
+        Start 155: A capsule's data comes back from after the state's XML, and a state without it has none
+155/187 Test #155: A capsule's data comes back from after the state's XML, and a state without it has none ...............................   Passed    0.01 sec
+        Start 156: The plugin's state still saves and loads with the capsule's data
+156/187 Test #156: The plugin's state still saves and loads with the capsule's data ......................................................   Passed    0.01 sec
+        Start 157: Typed values: default readouts show the value in its unit
+157/187 Test #157: Typed values: default readouts show the value in its unit .............................................................   Passed    0.01 sec
+        Start 158: Typed values: every readout a knob shows types back to itself
+158/187 Test #158: Typed values: every readout a knob shows types back to itself .........................................................   Passed    1.06 sec
+        Start 159: Typed values: units convert, bare numbers read in the shown unit, out of range goes to the end
+159/187 Test #159: Typed values: units convert, bare numbers read in the shown unit, out of range goes to the end ........................   Passed    0.01 sec
+        Start 160: Typed values: step names, words that must match, and text that matches nothing
+160/187 Test #160: Typed values: step names, words that must match, and text that matches nothing ........................................   Passed    0.01 sec
+        Start 161: Typed values: every control the plugin has reads back what it shows
+161/187 Test #161: Typed values: every control the plugin has reads back what it shows ...................................................   Passed    1.41 sec
+        Start 162: UI sync: a burst of 1000 changes sends nothing until the frame, then each control once
+162/187 Test #162: UI sync: a burst of 1000 changes sends nothing until the frame, then each control once ................................   Passed    0.01 sec
+        Start 163: UI sync: the next frame waits until the page has handled the last, or a second has passed
+163/187 Test #163: UI sync: the next frame waits until the page has handled the last, or a second has passed .............................   Passed    1.07 sec
+        Start 164: UI sync: when the page answers late, the waiting frame goes with the answer
+164/187 Test #164: UI sync: when the page answers late, the waiting frame goes with the answer ...........................................   Passed    0.07 sec
+        Start 165: UI sync: changes from another thread are noted on the message thread and coalesce too
+165/187 Test #165: UI sync: changes from another thread are noted on the message thread and coalesce too .................................   Passed    0.07 sec
+        Start 166: UI sync: a move made on the page is not sent back to it
+166/187 Test #166: UI sync: a move made on the page is not sent back to it ...............................................................   Passed    0.02 sec
+        Start 167: UI sync: a MIDI flood moving every mapped control sends each at most once a frame
+167/187 Test #167: UI sync: a MIDI flood moving every mapped control sends each at most once a frame .....................................   Passed    0.02 sec
+        Start 168: It plays what the sketch plays
+168/187 Test #168: It plays what the sketch plays ........................................................................................   Passed    1.47 sec
+        Start 169: With Sift off the same sound comes 85 ms sooner
+169/187 Test #169: With Sift off the same sound comes 85 ms sooner .......................................................................   Passed    0.20 sec
+        Start 170: Strike is heard within 10 ms, and Sift comes and goes without a click
+170/187 Test #170: Strike is heard within 10 ms, and Sift comes and goes without a click .................................................   Passed    0.21 sec
+        Start 171: The host's buffer size changes nothing
+171/187 Test #171: The host's buffer size changes nothing ................................................................................   Passed    0.14 sec
+        Start 172: With Coupling at None the grid moves nothing, whatever is patched
+172/187 Test #172: With Coupling at None the grid moves nothing, whatever is patched .....................................................   Passed    0.14 sec
+        Start 173: Two columns on one source are opposites
+173/187 Test #173: Two columns on one source are opposites ...............................................................................   Passed    0.12 sec
+        Start 174: Strike rings the tube, and the grid can hit it
+174/187 Test #174: Strike rings the tube, and the grid can hit it ........................................................................   Passed    0.12 sec
+        Start 175: Strike stands clear of the drone, and Damp chokes it
+175/187 Test #175: Strike stands clear of the drone, and Damp chokes it ..................................................................   Passed    0.27 sec
+        Start 176: A voice is heard over the drone, and every dial has a hand in it
+176/187 Test #176: A voice is heard over the drone, and every dial has a hand in it ......................................................   Passed    0.94 sec
+        Start 177: Voice at 0 is the voice as it came, and does nothing with nothing coming in
+177/187 Test #177: Voice at 0 is the voice as it came, and does nothing with nothing coming in ...........................................   Passed    0.20 sec
+        Start 178: The grid's buttons work with the window closed
+178/187 Test #178: The grid's buttons work with the window closed ........................................................................   Passed    0.01 sec
+        Start 179: A column's button goes round all the sources
+179/187 Test #179: A column's button goes round all the sources ..........................................................................   Passed    0.01 sec
+        Start 180: The grid's targets and sources are in the sound's order
+180/187 Test #180: The grid's targets and sources are in the sound's order ...............................................................   Passed    0.01 sec
+        Start 181: It carries on when the host prepares it again
+181/187 Test #181: It carries on when the host prepares it again .........................................................................   Passed    0.14 sec
+        Start 182: Volume all the way down is silent
+182/187 Test #182: Volume all the way down is silent .....................................................................................   Passed    0.04 sec
+        Start 183: Back in a room left long ago, nothing of what was played in it then is heard
+183/187 Test #183: Back in a room left long ago, nothing of what was played in it then is heard ..........................................   Passed    5.20 sec
+        Start 184: The room changes without a click, there and back, and as loud as if it had always been there
+184/187 Test #184: The room changes without a click, there and back, and as loud as if it had always been there ..........................   Passed    2.28 sec
+        Start 185: Nothing makes it blow up
+185/187 Test #185: Nothing makes it blow up ..............................................................................................   Passed    1.57 sec
+        Start 186: RotaryControlJS
+186/187 Test #186: RotaryControlJS .......................................................................................................   Passed    1.76 sec
+        Start 187: PageLinkJS
+187/187 Test #187: PageLinkJS ............................................................................................................   Passed    0.15 sec
+
+100% tests passed out of 187
+
+Total Test time (real) =  34.16 sec
+Cloning into '~/src/open-starter-tests/JUCE'...
+Cloning into '~/src/open-starter-tests/cmake'...
+Cloning into '~/src/open-starter-tests/modules/clap-juce-extensions'...
+Cloning into '~/src/open-starter-tests/modules/melatonin_inspector'...
+Submodule path 'JUCE': checked out '620b879ef7aaba832c5a36d9040ac54ed29025c1'
+Submodule path 'cmake': checked out '5d75b1f77180c181fc0a85d8d80d7d34341fda51'
+Submodule path 'modules/clap-juce-extensions': checked out 'c1a5ad025f95d01e03267857fa8276ebeed16500'
+Submodule 'clap-libs/clap' (https://github.com/free-audio/clap.git) registered for path 'modules/clap-juce-extensions/clap-libs/clap'
+Submodule 'clap-libs/clap-helpers' (https://github.com/free-audio/clap-helpers.git) registered for path 'modules/clap-juce-extensions/clap-libs/clap-helpers'
+Cloning into '~/src/open-starter-tests/modules/clap-juce-extensions/clap-libs/clap'...
+Cloning into '~/src/open-starter-tests/modules/clap-juce-extensions/clap-libs/clap-helpers'...
+Submodule path 'modules/clap-juce-extensions/clap-libs/clap': checked out '29ffcc273be7c7c651f6c9953b99e69700e2387a'
+Submodule path 'modules/clap-juce-extensions/clap-libs/clap-helpers': checked out 'a61bcdf0ecc2c8db1e80bfe8bf9cb7e8d9fd2bbc'
+Submodule path 'modules/melatonin_inspector': checked out '9c483f865854d83fe9873e1c20e3fd772f695f80'
+==> Building the test host
+[0/2] Re-checking globbed directories...
+[1/27] Building C object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[2/27] Building C object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_graphics/juce_graphics_libjpg_2.c.o
+[3/27] Building C object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_graphics/juce_graphics_libjpg_3.c.o
+[4/27] Building C object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_graphics/juce_graphics_libjpg_1.c.o
+[5/27] Building CXX object CMakeFiles/PlayTest.dir/Main.cpp.o
+In file included from ~/src/open-starter-tests/tools/play-test/Main.cpp:13:
+In file included from ~/src/open-starter-tests/tools/play-test/Script.h:3:
+In file included from ~/src/open-starter-tests/tools/play-test/Listen.h:3:
+In file included from ~/src/open-starter-tests/tools/play-test/Song.h:3:
+In file included from ~/src/open-starter-tests/JUCE/modules/juce_audio_processors/juce_audio_processors.h:64:
+In file included from ~/src/open-starter-tests/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:66:
+In file included from ~/src/open-starter-tests/JUCE/modules/juce_audio_basics/juce_audio_basics.h:114:
+~/src/open-starter-tests/JUCE/modules/juce_audio_basics/audio_play_head/juce_AudioPlayHead.h:57:13: warning: definition of implicit copy constructor for 'AudioPlayHead' is deprecated because it has a user-declared destructor [-Wdeprecated-copy-with-dtor]
+   57 |     virtual ~AudioPlayHead() = default;
+      |             ^
+~/src/open-starter-tests/tools/play-test/Song.h:11:7: note: in implicit copy constructor for 'juce::AudioPlayHead' first required here
+   11 | class Song final : public juce::AudioPlayHead
+      |       ^
+~/src/open-starter-tests/tools/play-test/Rig.h:212:22: note: in implicit copy constructor for 'playtest::Song' first required here
+  212 |         auto ahead = song;
+      |                      ^
+1 warning generated.
+[6/27] Building C object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_graphics/juce_graphics_libpng.c.o
+[7/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_core/juce_core_CompilationTime.cpp.o
+[8/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[9/27] Building C object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_core/juce_core_zlib.c.o
+[10/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[11/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[12/27] Building C object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_graphics/juce_graphics_lunasvg.c.o
+[13/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[14/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_gui_extra/juce_gui_extra.mm.o
+[15/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[16/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_events/juce_events.mm.o
+[17/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_data_structures/juce_data_structures.mm.o
+[18/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_audio_processors/juce_audio_processors.mm.o
+[19/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[20/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_gui_basics/juce_gui_basics.mm.o
+[21/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_audio_basics/juce_audio_basics.mm.o
+[22/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_core/juce_core.mm.o
+[23/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_audio_processors_headless/juce_audio_processors_headless.mm.o
+[24/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[25/27] Building CXX object CMakeFiles/PlayTest.dir~/src/open-starter-tests/JUCE/modules/juce_graphics/juce_graphics.mm.o
+[26/27] Linking CXX executable PlayTest_artefacts/Release/PlayTest
+==> Playing Sine of Our Times, installed 31 Dec 22:02, 1 script(s) of its own
+Sine of Our Times 0.2.0, AudioUnit, 31 Dec 2026 10:04:27pm
+      Every plugin: opens, and drums come through
+PASS  Every plugin: opens, and drums come through
+      Every plugin: any sample rate and block size
+PASS  Every plugin: any sample rate and block size
+      Every plugin: play, stop, cycle, jump, tempo, meter
+PASS  Every plugin: play, stop, cycle, jump, tempo, meter
+      Every plugin: each control, end to end
+PASS  Every plugin: each control, end to end
+      Every plugin: controls thrown about at once
+PASS  Every plugin: controls thrown about at once
+      Every plugin: a project saved and opened again
+PASS  Every plugin: a project saved and opened again
+        note: switches not saved, fine if they are only presses: Fine, Row 3 Patch, Tube Reset, Row 4 Patch, Strike, Column 1 Next Source
+      Every plugin: a project loaded while it is playing
+PASS  Every plugin: a project loaded while it is playing
+        note: turned off: nothing; the project is 3 KB
+      It sounds with nothing coming in, playing or not
+PASS  It sounds with nothing coming in, playing or not
+      Volume all the way down is silent
+PASS  Volume all the way down is silent
+      What the grid is patched to comes back with the project
+PASS  What the grid is patched to comes back with the project
+
+10 passed, 0 failed
+==> ALL PASSED
+EVERYTHING PASSED
